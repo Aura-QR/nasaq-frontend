@@ -74,7 +74,16 @@ import {
 const PAGE_LIMIT = 10;
 const pct = (value) => value == null ? "—" : `${value}%`;
 const band = (value) => value == null ? "#708198" : value >= 95 ? "#4f9a7e" : value >= 90 ? "#c9a227" : "#c0533f";
-const absenceBand = (value) => value == null ? "#708198" : value <= 5 ? "#4f9a7e" : value <= 10 ? "#c9a227" : "#c0533f";
+const attendanceBand = (value) => value == null ? "#708198" : value >= 95 ? "#4f9a7e" : "#a87b12";
+const absenceBand = (value) => value == null ? "#708198" : "#c0533f";
+// Compatibility with the daily endpoint until it exposes absenceRate.
+const dailyAbsenceRate = (stats) => {
+  if (stats?.isWorkingDay !== true || stats?.dayEnded !== true) return null;
+  if (typeof stats.absenceRate === "number" && Number.isFinite(stats.absenceRate)) return stats.absenceRate;
+  const { absent, expected } = stats;
+  if (!Number.isFinite(absent) || !Number.isFinite(expected) || expected <= 0 || absent < 0 || absent > expected) return null;
+  return Math.round((absent / expected) * 1000) / 10;
+};
 const weekdays = { sunday: "الأحد", monday: "الإثنين", tuesday: "الثلاثاء", wednesday: "الأربعاء", thursday: "الخميس", friday: "الجمعة", saturday: "السبت" };
 function Tiles({ items }) {
   return <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2,minmax(0,1fr))", sm: "repeat(3,minmax(0,1fr))", lg: `repeat(${items.length},minmax(0,1fr))` }, gap: 1 }}>{items.map(([label, value, hint, color]) => <Paper key={label} variant="outlined" sx={{ p: 1.5, minWidth: 0 }}><Typography color="text.secondary" variant="body2">{label}</Typography><Typography fontWeight={900} fontSize={21} color={color || "text.primary"}>{value ?? "—"}</Typography>{hint && <Typography variant="caption">{hint}</Typography>}</Paper>)}</Box>;
@@ -1093,7 +1102,7 @@ const TeacherAttendanceAdmin = () => {
     <Stack spacing={1.5}>
       <TextField type="date" label="تاريخ السجل" size="small" value={dailyDate} onChange={e => { setDailyDate(e.target.value || todayKey()); setPage(1); }} InputLabelProps={{ shrink: true }} />
       {dailyStats?.isWorkingDay === false ? <Alert severity="info">لا دوام في هذا اليوم</Alert> : dailyStats?.isWorkingDay === true && <Tiles items={[
-        ["الحضور", `${dailyStats.present} من ${dailyStats.expected}`], ["نسبة الحضور", pct(dailyStats.attendanceRate)], ["نسبة الغياب", pct(dailyStats.dayEnded ? dailyStats.absenceRate : null), dailyStats.dayEnded ? null : "بعد انتهاء الدوام", absenceBand(dailyStats.dayEnded ? dailyStats.absenceRate : null)], ["المتأخرون", dailyStats.late], [dailyStats.dayEnded ? "الغائبون" : "لم يسجّلوا بعد", dailyStats.dayEnded ? dailyStats.absent : dailyStats.notCheckedIn, dailyStats.dayEnded ? `${dailyStats.absentExcused ?? 0} بعذر` : null, dailyStats.dayEnded ? "#c0533f" : "#708198"], ["الانضباط بالموعد", pct(dailyStats.punctualityRate)]
+        ["الحضور", `${dailyStats.present} من ${dailyStats.expected}`, null, attendanceBand(dailyStats.attendanceRate)], ["نسبة الحضور", pct(dailyStats.attendanceRate), null, attendanceBand(dailyStats.attendanceRate)], ["نسبة الغياب", pct(dailyAbsenceRate(dailyStats)), dailyStats.dayEnded ? null : "بعد انتهاء الدوام", absenceBand(dailyAbsenceRate(dailyStats))], ["المتأخرون", dailyStats.late], [dailyStats.dayEnded ? "الغائبون" : "لم يسجّلوا بعد", dailyStats.dayEnded ? dailyStats.absent : dailyStats.notCheckedIn, dailyStats.dayEnded ? `${dailyStats.absentExcused ?? 0} بعذر` : null, dailyStats.dayEnded ? "#c0533f" : "#708198"], ["الانضباط بالموعد", pct(dailyStats.punctualityRate)]
       ]} />}
       <Paper elevation={0} sx={{ ...pageCardSx, p: { xs: 1.5, md: 2 } }}>
         <Stack
@@ -1548,7 +1557,7 @@ const TeacherAttendanceAdmin = () => {
       </Paper>
 
       <Tiles items={[
-        ["متوسط نسبة الحضور", pct(overview?.attendanceRate), null, band(overview?.attendanceRate)],
+        ["متوسط نسبة الحضور", pct(overview?.attendanceRate), null, attendanceBand(overview?.attendanceRate)],
         ["متوسط نسبة الغياب", pct(overview?.absenceRate), null, absenceBand(overview?.absenceRate)],
         ["نسبة الانضباط بالموعد", pct(overview?.punctualityRate), null, band(overview?.punctualityRate)],
         ["الغياب بغير عذر", overview?.totalAbsentUnexcused, overview?.totalAbsentDays != null ? `من أصل ${overview.totalAbsentDays} يوم غياب` : null],
@@ -1557,8 +1566,8 @@ const TeacherAttendanceAdmin = () => {
       <Typography variant="body2">حضور كامل: {overview?.perfectAttendanceCount ?? "—"} · أيام الحضور: {summaryTotals.daysPresent} · أيام التأخير: {summaryTotals.daysLate} · المعلمون: {summaryTotalTeachers}</Typography>
       {!!overview?.overLimit?.length && <Alert severity="warning">بلغ حد الغياب: {overview.overLimit.map(t => <Button key={t.teacherId} size="small" onClick={() => setTableTeacher(normalizeId(t.teacherId))}>{t.teacherName} ({t.daysAbsentUnexcused} أيام بغير عذر)</Button>)}</Alert>}
       {tableTeacher && <Button onClick={() => setTableTeacher("")}>إلغاء تصفية المعلم</Button>}
-      {!!overview?.daily?.length && <Paper variant="outlined" sx={{ p: 2 }}><Typography fontWeight={800}>نسبة الحضور حسب اليوم (%)</Typography><Box sx={{ overflowX: "auto" }}><Box sx={{ display: "flex", alignItems: "end", gap: 1, minWidth: Math.max(300, overview.daily.length * 42) }}>{overview.daily.map(d => <Tooltip key={d.date} title={`${d.date} · الحضور ${d.present}/${d.expected} · التأخير ${d.late} · الغياب ${d.absent ?? "—"} · بعذر ${d.absentExcused ?? "—"} · الانضباط ${pct(d.punctualityRate)} · الحضور ${pct(d.attendanceRate)} · نسبة الغياب ${pct(d.absenceRate)}`}><Box component="button" aria-label={`${d.date} ${pct(d.attendanceRate)}`} onClick={() => { setDailyDate(d.date); setPage(1); setTab(1); }} sx={{ cursor: "pointer", border: 0, bgcolor: "transparent", flex: 1, minWidth: 34, p: 0 }}><Box sx={{ height: 125, display: "flex", alignItems: "end" }}><Box sx={{ width: "100%", height: `${d.attendanceRate ?? 0}%`, minHeight: 2, bgcolor: band(d.attendanceRate), borderRadius: "4px 4px 0 0" }} /></Box><Typography variant="caption">{d.date.slice(5)}</Typography></Box></Tooltip>)}</Box></Box></Paper>}
-      {!!overview?.byWeekday?.length && <Stack direction="row" flexWrap="wrap" gap={1}>{overview.byWeekday.map(d => <Chip key={d.weekday} label={`${weekdays[d.weekday] || d.weekday} · حضور ${pct(d.attendanceRate)} · غياب ${pct(d.absenceRate)}`} sx={{ bgcolor: d.attendanceRate != null && d.attendanceRate === Math.min(...overview.byWeekday.filter(x => x.attendanceRate != null).map(x => x.attendanceRate)) ? "#fbeeee" : undefined, color: band(d.attendanceRate) }} />)}</Stack>}
+      {!!overview?.daily?.length && <Paper variant="outlined" sx={{ p: 2 }}><Typography fontWeight={800}>نسبة الحضور حسب اليوم (%)</Typography><Stack direction="row" gap={2} flexWrap="wrap" sx={{ mt: 0.5 }}><Typography variant="caption" sx={{ color: attendanceBand(95) }}>حضور 95% فأكثر</Typography><Typography variant="caption" sx={{ color: attendanceBand(0) }}>حضور أقل من 95%</Typography></Stack><Box sx={{ overflowX: "auto" }}><Box sx={{ display: "flex", alignItems: "end", gap: 1, minWidth: Math.max(300, overview.daily.length * 42) }}>{overview.daily.map(d => <Tooltip key={d.date} title={`${d.date} · الحضور ${d.present}/${d.expected} · التأخير ${d.late} · الغياب ${d.absent ?? "—"} · بعذر ${d.absentExcused ?? "—"} · الانضباط ${pct(d.punctualityRate)} · الحضور ${pct(d.attendanceRate)} · نسبة الغياب ${pct(d.absenceRate)}`}><Box component="button" aria-label={`${d.date} ${pct(d.attendanceRate)}`} onClick={() => { setDailyDate(d.date); setPage(1); setTab(1); }} sx={{ cursor: "pointer", border: 0, bgcolor: "transparent", flex: 1, minWidth: 34, p: 0 }}><Box sx={{ height: 125, display: "flex", alignItems: "end" }}><Box sx={{ width: "100%", height: `${d.attendanceRate ?? 0}%`, minHeight: 2, bgcolor: attendanceBand(d.attendanceRate), borderRadius: "4px 4px 0 0" }} /></Box><Typography variant="caption">{d.date.slice(5)}</Typography></Box></Tooltip>)}</Box></Box></Paper>}
+      {!!overview?.byWeekday?.length && <Stack direction="row" flexWrap="wrap" gap={1}>{overview.byWeekday.map(d => <Chip key={d.weekday} label={<Box component="span">{weekdays[d.weekday] || d.weekday} · <Box component="span" sx={{ color: attendanceBand(d.attendanceRate) }}>حضور {pct(d.attendanceRate)}</Box> · <Box component="span" sx={{ color: absenceBand(d.absenceRate) }}>غياب {pct(d.absenceRate)}</Box></Box>} sx={{ bgcolor: d.attendanceRate != null && d.attendanceRate === Math.min(...overview.byWeekday.filter(x => x.attendanceRate != null).map(x => x.attendanceRate)) ? "#fbeeee" : undefined, color: "text.secondary" }} />)}</Stack>}
 
       <Alert severity="info" sx={{ borderRadius: "14px" }}>
         "غير مقاس" لا يعني أن المعلم حضر أو انصرف في الموعد؛ بل يعني أن جدول
@@ -1658,7 +1667,7 @@ const TeacherAttendanceAdmin = () => {
 
                       <TableCell align="center">{row.workingDays ?? "—"}</TableCell>
                       <TableCell align="center">{Number(row?.daysPresent) || 0}</TableCell>
-                      <TableCell align="center"><Rate value={row.attendanceRate} bar /></TableCell>
+                      <TableCell align="center"><Rate value={row.attendanceRate} bar colorFor={attendanceBand} /></TableCell>
                       <TableCell align="center"><Rate value={row.absenceRate} bar colorFor={absenceBand} /></TableCell>
                       <TableCell align="center"><Rate value={row.punctualityRate} /></TableCell>
 
