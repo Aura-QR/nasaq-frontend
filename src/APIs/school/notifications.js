@@ -27,6 +27,7 @@ const normalizeFailure = (error, fallback) => ({
 
 /** ما يتعرضش للمستخدم — نستخدمه لبناء النص بالعربي من النوع والبيانات. */
 export const NOTIFICATION_ICONS = {
+  homework_submitted: "note",
   leave_requested: "eventBusy",
   leave_returned: "check",
   staff_leave_returned: "check",

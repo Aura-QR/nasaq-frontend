@@ -97,11 +97,14 @@ const DESTINATIONS = {
   STUDENT: {
     student_absent: "/student-dashboard/attendance",
     absence_excuse_reviewed: "/student-dashboard/attendance",
+    homework_reviewed: "/student-dashboard/assignments",
   },
 };
 
 /** Null when this notice has nowhere useful to send this person. */
 const destinationFor = (type, role, data) => {
+  if (type === "homework_submitted" && role === "TEACHER" && data?.resourceId)
+    return `/teacher/homework-submissions/${encodeURIComponent(data.resourceId)}`;
   if (type === "makeup_exam_scheduled" && role === "STUDENT" && data?.examId) return `/student-dashboard/exams/${encodeURIComponent(data.examId)}/quiz`;
   if (type === "exam_graded" && role === "STUDENT" && data?.examId) return `/student-dashboard/exams/${encodeURIComponent(data.examId)}/quiz/grade`;
   if (role === "STUDENT") return DESTINATIONS.STUDENT[type] ?? null;
