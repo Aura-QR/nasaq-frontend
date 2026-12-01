@@ -2455,7 +2455,7 @@ const StructuredPreparationForm = ({ mode = "create" }) => {
   };
 
   const refreshResourceState = useCallback(
-    async (idValue, { preserveExistingOnEmpty = false } = {}) => {
+    async (idValue, { preserveExistingOnEmpty = false, forceDraft = false } = {}) => {
       const id = normalizeId(idValue);
       if (!id) return false;
 
@@ -2494,7 +2494,7 @@ const StructuredPreparationForm = ({ mode = "create" }) => {
       }
 
       setPreparationStatus(
-        getStatus(entity)
+        forceDraft ? "draft" : getStatus(entity)
       );
 
       return entity;
@@ -2670,6 +2670,15 @@ const StructuredPreparationForm = ({ mode = "create" }) => {
     }
   };
 
+  const notifyResourceDraft = () => {
+    if (preparationStatus !== "pending" && preparationStatus !== "approved") {
+      return false;
+    }
+    setPreparationStatus("draft");
+    toast.warning("رجع التحضير مسودة. اضغط «حفظ التحضير» ليظهر للطالبات من جديد.");
+    return true;
+  };
+
   const addExistingExam = async (exam) => {
     if (resourceSaving) return;
 
@@ -2699,6 +2708,7 @@ const StructuredPreparationForm = ({ mode = "create" }) => {
       return;
     }
 
+    const forceDraft = notifyResourceDraft();
     applyCreatedResource(
       response,
       "exams",
@@ -2708,7 +2718,7 @@ const StructuredPreparationForm = ({ mode = "create" }) => {
         title: getName(exam, exam?.examTitle || "اختبار"),
       }
     );
-    await refreshResourceState(id, { preserveExistingOnEmpty: true });
+    await refreshResourceState(id, { preserveExistingOnEmpty: true, forceDraft });
     setAssignmentDialog(null);
     toast.success(
       "تمت إضافة الاختبار للتحضير"
@@ -2744,6 +2754,7 @@ const StructuredPreparationForm = ({ mode = "create" }) => {
       return;
     }
 
+    const forceDraft = notifyResourceDraft();
     applyCreatedResource(
       response,
       "activities",
@@ -2753,7 +2764,7 @@ const StructuredPreparationForm = ({ mode = "create" }) => {
         title: getName(project, "نشاط / مشروع"),
       }
     );
-    await refreshResourceState(id, { preserveExistingOnEmpty: true });
+    await refreshResourceState(id, { preserveExistingOnEmpty: true, forceDraft });
     setAssignmentDialog(null);
     toast.success(
       "تمت إضافة النشاط للتحضير"
@@ -2805,6 +2816,12 @@ const StructuredPreparationForm = ({ mode = "create" }) => {
       return;
     }
 
+    const type = RESOURCE_TYPE_BY_GROUP[group.key];
+    if (type === "homework" && !String(assignmentDraft.description || "").trim()) {
+      toast.error("اكتب نص الواجب");
+      return;
+    }
+
     if (
       assignmentDraft.startDate &&
       assignmentDraft.endDate &&
@@ -2822,10 +2839,7 @@ const StructuredPreparationForm = ({ mode = "create" }) => {
     if (!id) return;
 
     const payload = {
-      type:
-        RESOURCE_TYPE_BY_GROUP[
-          group.key
-        ],
+      type,
       title,
       ...(String(
         assignmentDraft.description || ""
@@ -2902,6 +2916,7 @@ const StructuredPreparationForm = ({ mode = "create" }) => {
       return;
     }
 
+    const forceDraft = notifyResourceDraft();
     // POST نجح بالفعل؛ اعرض التكليف فورًا بدل انتظار GET detail.
     applyCreatedResource(
       createResponse,
@@ -2918,7 +2933,7 @@ const StructuredPreparationForm = ({ mode = "create" }) => {
 
       if (!deleteResponse?.status) {
         setResourceSaving(false);
-        await refreshResourceState(id);
+        await refreshResourceState(id, { forceDraft });
         toast.warning(
           "تم إنشاء النسخة الجديدة، لكن تعذر حذف التكليف القديم"
         );
@@ -2929,7 +2944,7 @@ const StructuredPreparationForm = ({ mode = "create" }) => {
     }
 
     setResourceSaving(false);
-    await refreshResourceState(id, { preserveExistingOnEmpty: true });
+    await refreshResourceState(id, { preserveExistingOnEmpty: true, forceDraft });
     setAssignmentDialog(null);
     setAssignmentEditIndex(null);
     toast.success(
@@ -2975,8 +2990,10 @@ const StructuredPreparationForm = ({ mode = "create" }) => {
       return;
     }
 
+    const forceDraft = notifyResourceDraft();
     await refreshResourceState(
-      preparationId
+      preparationId,
+      { forceDraft }
     );
     toast.success(
       "تم حذف التكليف"
@@ -4106,8 +4123,10 @@ const StructuredPreparationForm = ({ mode = "create" }) => {
                 fullWidth
                 size="small"
                 multiline
-                minRows={2}
-                label="الوصف (اختياري)"
+                minRows={RESOURCE_TYPE_BY_GROUP[assignmentDialog] === "homework" ? 4 : 2}
+                required={RESOURCE_TYPE_BY_GROUP[assignmentDialog] === "homework"}
+                label={RESOURCE_TYPE_BY_GROUP[assignmentDialog] === "homework" ? "نص الواجب" : "الوصف (اختياري)"}
+                helperText={RESOURCE_TYPE_BY_GROUP[assignmentDialog] === "homework" ? "اكتب المطلوب من الطالب كما سيقرؤه" : undefined}
                 value={assignmentDraft.description}
                 onChange={(event) => setAssignmentDraft((current) => ({ ...current, description: event.target.value }))}
               />

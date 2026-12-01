@@ -316,6 +316,11 @@ const PreparationView = () => {
                         <Typography sx={{ fontWeight: 900, fontSize: 12.5 }}>
                           {toArabicDigits(item.title) || RESOURCE_LABELS[item.type] || "مرفق"}
                         </Typography>
+                        {item.type === "homework" && item.description && (
+                          <Typography sx={{ mt: 0.5, fontSize: 13, lineHeight: 1.9, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+                            {toArabicDigits(item.description)}
+                          </Typography>
+                        )}
                         <Stack direction="row" gap={0.5} sx={{ mt: 0.5, flexWrap: "wrap" }}>
                           <Chip size="small" label={RESOURCE_LABELS[item.type] || item.type} />
                           {item.dueAt && (
