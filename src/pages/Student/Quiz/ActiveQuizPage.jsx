@@ -1,3 +1,4 @@
+import { toArabicDigits } from "@/utils/arabicDigits";
 import {
   useEffect,
   useMemo,
@@ -666,7 +667,7 @@ const ActiveQuizPage = () => {
 
           <h3 className="text-lg sm:text-xl font-extrabold text-[#1E293B] leading-relaxed mb-5">
 
-            {currentQuestion?.text || ""}
+            {toArabicDigits(currentQuestion?.text || "")}
             {currentQuestion?.marks != null && <span className="text-sm font-normal"> ({currentQuestion.marks} درجات)</span>}
 
           </h3>
@@ -752,7 +753,7 @@ const ActiveQuizPage = () => {
                       `}
                     >
 
-                      {choice}
+                      {toArabicDigits(choice)}
 
                     </span>
 

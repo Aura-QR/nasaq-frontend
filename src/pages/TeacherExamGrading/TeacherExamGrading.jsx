@@ -1,3 +1,4 @@
+import { toArabicDigits } from "@/utils/arabicDigits";
 import EssayReview from "@/components/ExamQuestions/EssayReview";
 import {
   Alert,
@@ -1949,13 +1950,13 @@ const TeacherExamGrading = () => {
                   }}
                 >
                   <Typography sx={{ fontSize: "10px", fontWeight: 900 }}>
-                    {index + 1}. {row.question}
+                    {index + 1}. {toArabicDigits(row.question)}
                   </Typography>
                   <Typography sx={{ mt: 0.7, color: COLORS.muted, fontSize: "9px", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
-                    إجابة الطالب: <b>{row.studentAnswer}</b>
+                    إجابة الطالب: <b>{toArabicDigits(row.studentAnswer)}</b>
                   </Typography>
                   <Typography sx={{ mt: 0.35, color: COLORS.green, fontSize: "9px", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
-                    {row.essay ? "الإجابة النموذجية" : "الإجابة الصحيحة"}: <b>{row.correctAnswer}</b>
+                    {row.essay ? "الإجابة النموذجية" : "الإجابة الصحيحة"}: <b>{toArabicDigits(row.correctAnswer)}</b>
                   </Typography>
                   {row.score && (
                     <Typography sx={{ mt: 0.35, fontSize: "9px", fontWeight: 800 }}>

@@ -1,3 +1,4 @@
+import { toArabicDigits } from "@/utils/arabicDigits";
 import {
   Alert,
   Box,
@@ -280,7 +281,7 @@ const TextBlock = ({ label, value }) => (
           overflowWrap: "anywhere",
         }}
       >
-        {valueOrDash(value)}
+        {toArabicDigits(valueOrDash(value))}
       </Typography>
     </Box>
   </Box>
@@ -716,7 +717,7 @@ const PreparationDocumentView = ({
                     {index + 1}.
                   </Typography>
                   <Typography sx={{ color: "var(--color-navy-deep)", fontSize: 12, lineHeight: 1.8 }}>
-                    {objective}
+                    {toArabicDigits(objective)}
                   </Typography>
                 </Stack>
               ))}
@@ -805,11 +806,11 @@ const PreparationDocumentView = ({
                       {group.items.map((item, index) => (
                         <Box key={item.resourceId || item.id || `${group.key}-${index}`} sx={{ p: 0.8, bgcolor: "#fff", borderRadius: "10px" }}>
                           <Typography sx={{ color: "var(--color-navy-deep)", fontSize: 11.5, fontWeight: 900 }}>
-                            {item.title || `${group.singular} ${index + 1}`}
+                            {toArabicDigits(item.title) || `${group.singular} ${index + 1}`}
                           </Typography>
                           {item.description ? (
                             <Typography sx={{ mt: 0.3, color: "var(--color-muted)", fontSize: 10.5, whiteSpace: "pre-wrap" }}>
-                              {item.description}
+                              {toArabicDigits(item.description)}
                             </Typography>
                           ) : null}
                           {(item.startDate || item.endDate || item.totalGrade !== "") && (

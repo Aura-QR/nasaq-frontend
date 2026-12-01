@@ -1,3 +1,4 @@
+import { toArabicDigits } from "@/utils/arabicDigits";
 import { useEffect, useMemo, useState } from "react";
 import {
   Box,
@@ -122,14 +123,14 @@ function HomeworkCard({ item, today, onChange }) {
       </Stack>
 
       <Typography sx={{ mt: 1, fontSize: 15, fontWeight: 900, color: COLORS.deepNavy }}>
-        {item.title}
+        {toArabicDigits(item.title)}
       </Typography>
 
       {item.description && (
         <>
           <Collapse in={open || !long} collapsedSize={long ? 64 : undefined}>
             <Typography sx={{ mt: 0.5, fontSize: 13, lineHeight: 1.9, color: "#4d5b68", whiteSpace: "pre-line" }}>
-              {item.description}
+              {toArabicDigits(item.description)}
             </Typography>
           </Collapse>
           {long && (

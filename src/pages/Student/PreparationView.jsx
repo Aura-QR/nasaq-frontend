@@ -1,3 +1,4 @@
+import { toArabicDigits } from "@/utils/arabicDigits";
 import {
   ArrowBackRounded,
   AutoStoriesRounded,
@@ -97,7 +98,7 @@ const TextSection = ({ title, value, icon }) => {
         </Typography>
       </Stack>
       <Typography sx={{ whiteSpace: "pre-wrap", lineHeight: 1.9, fontSize: 13 }}>
-        {value}
+        {toArabicDigits(value)}
       </Typography>
     </Paper>
   );
@@ -237,7 +238,7 @@ const PreparationView = () => {
             <Stack spacing={0.55}>
               {preparation.objectives.map((objective, index) => (
                 <Typography key={`${index}-${objective}`} sx={{ fontSize: 13, lineHeight: 1.8 }}>
-                  • {objective}
+                  • {toArabicDigits(objective)}
                 </Typography>
               ))}
             </Stack>
@@ -313,7 +314,7 @@ const PreparationView = () => {
                     >
                       <Box>
                         <Typography sx={{ fontWeight: 900, fontSize: 12.5 }}>
-                          {item.title || RESOURCE_LABELS[item.type] || "مرفق"}
+                          {toArabicDigits(item.title) || RESOURCE_LABELS[item.type] || "مرفق"}
                         </Typography>
                         <Stack direction="row" gap={0.5} sx={{ mt: 0.5, flexWrap: "wrap" }}>
                           <Chip size="small" label={RESOURCE_LABELS[item.type] || item.type} />

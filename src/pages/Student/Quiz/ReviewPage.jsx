@@ -1,3 +1,4 @@
+import { toArabicDigits } from "@/utils/arabicDigits";
 import {
   useMemo,
 } from "react";
@@ -156,7 +157,7 @@ const ReviewPage = () => {
               );
 
 
-            if (question.type === "essay" || result?.type === "essay") return <div key={question.id} className="rounded-3xl border bg-white p-5"><h3>{question.text}</h3><p>{result?.earned ?? "—"} من {result?.marks ?? question.marks}</p><p className="whitespace-pre-wrap break-words">إجابتك: {studentAnswer || "—"}</p>{result?.feedback && <p className="whitespace-pre-wrap">ملاحظة: {result.feedback}</p>}{result?.modelAnswer && <p className="whitespace-pre-wrap">الإجابة النموذجية: {result.modelAnswer}</p>}</div>;
+            if (question.type === "essay" || result?.type === "essay") return <div key={question.id} className="rounded-3xl border bg-white p-5"><h3>{toArabicDigits(question.text)}</h3><p>{result?.earned ?? "—"} من {result?.marks ?? question.marks}</p><p className="whitespace-pre-wrap break-words">إجابتك: {toArabicDigits(studentAnswer || "—")}</p>{result?.feedback && <p className="whitespace-pre-wrap">ملاحظة: {result.feedback}</p>}{result?.modelAnswer && <p className="whitespace-pre-wrap">الإجابة النموذجية: {toArabicDigits(result.modelAnswer)}</p>}</div>;
             return (
               <div
                 key={
@@ -194,7 +195,7 @@ const ReviewPage = () => {
 
                   <h3 className="text-base font-bold text-[#1E293B] leading-relaxed flex-1">
 
-                    {question.text} {result?.earned !== undefined && `(${result.earned ?? "—"} من ${result.marks})`}
+                    {toArabicDigits(question.text)} {result?.earned !== undefined && `(${result.earned ?? "—"} من ${result.marks})`}
 
                   </h3>
 
@@ -288,7 +289,7 @@ const ReviewPage = () => {
 
                           <span className="flex-1">
 
-                            {choice}
+                            {toArabicDigits(choice)}
 
                           </span>
 
