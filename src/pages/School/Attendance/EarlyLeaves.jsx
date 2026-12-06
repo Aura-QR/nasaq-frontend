@@ -23,7 +23,7 @@ import { getStudentName } from "@/utils/school/studentData";
 import { toArabicDigits } from "@/utils/arabicDigits";
 import { formatEarlyLeaveTime } from "@/utils/earlyLeaveTime";
 
-const emptyForm = { classId: "", student: null, fromSlot: "", reason: "", receivedBy: "" };
+const emptyForm = { classId: "", student: null, fromSlot: "", reason: "", pickedUpBy: "" };
 const columns = ["الطالب", "الفصل", "من الحصة", "وقت الخروج", "السبب", "المستلم", "سجّله"];
 
 const getPeriodCount = async (classResponse) => {
@@ -169,7 +169,7 @@ export default function EarlyLeaves() {
       studentId: getEntityId(form.student),
       fromSlot: Number(form.fromSlot),
       reason: form.reason.trim(),
-      ...(form.receivedBy.trim() && { receivedBy: form.receivedBy.trim() }),
+      ...(form.pickedUpBy.trim() && { pickedUpBy: form.pickedUpBy.trim() }),
     });
   };
 
@@ -262,7 +262,7 @@ export default function EarlyLeaves() {
                       <TableCell>{toArabicDigits(row.fromSlot)}</TableCell>
                       <TableCell sx={{ whiteSpace: "nowrap" }}>{formatEarlyLeaveTime(row.leftAt)}</TableCell>
                       <TableCell sx={{ overflowWrap: "anywhere", minWidth: 140, maxWidth: 320 }}>{row.reason}</TableCell>
-                      <TableCell>{row.receivedBy || "—"}</TableCell>
+                      <TableCell>{row.pickedUpBy || "—"}</TableCell>
                       <TableCell>{row.recordedByName || personName(row.recordedBy || row.recordedById)}</TableCell>
                       <TableCell>
                         <Tooltip title="حذف الاستئذان">
@@ -309,8 +309,8 @@ export default function EarlyLeaves() {
                     <MenuItem key={index + 1} value={index + 1}>{toArabicDigits(index + 1)}</MenuItem>
                   ))}
                 </TextField>
-                <TextField fullWidth label="المستلم (اختياري)" placeholder="الأب، الأم، السائق" value={form.receivedBy}
-                  disabled={busy} onChange={(event) => changeForm({ receivedBy: event.target.value })} />
+                <TextField fullWidth label="المستلم (اختياري)" placeholder="الأب، الأم، السائق" value={form.pickedUpBy} inputProps={{ maxLength: 120 }}
+                  disabled={busy} onChange={(event) => changeForm({ pickedUpBy: event.target.value })} />
               </Stack>
               <TextField required multiline minRows={3} label="السبب" value={form.reason}
                 disabled={busy} inputProps={{ maxLength: 300 }}
