@@ -48,6 +48,7 @@ export const NOTIFICATION_ICONS = {
   staff_leave_approved: "check",
   staff_leave_rejected: "close",
   student_absent: "eventBusy",
+  student_early_leave: "schedule",
 };
 
 export const NOTIFICATION_COLORS = {

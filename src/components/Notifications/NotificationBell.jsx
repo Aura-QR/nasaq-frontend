@@ -96,6 +96,7 @@ const DESTINATIONS = {
   },
   STUDENT: {
     student_absent: "/student-dashboard/attendance",
+    student_early_leave: "/student-dashboard/attendance",
     absence_excuse_reviewed: "/student-dashboard/attendance",
     homework_reviewed: "/student-dashboard/assignments",
   },

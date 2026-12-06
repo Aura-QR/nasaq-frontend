@@ -27,6 +27,8 @@ import {
   Typography,
 
 } from "@mui/material";
+import { toArabicDigits } from "@/utils/arabicDigits";
+import { formatEarlyLeaveTime } from "@/utils/earlyLeaveTime";
 
 import {
 
@@ -384,6 +386,8 @@ const serializeRows = (rows) =>
 const TrackingRow = memo(function TrackingRow({ row, index, disabled, onChange, quizMaxScore }) {
 
   const absent = row.absent === true;
+  const onLeave = row.onLeave;
+  const rowDisabled = disabled || onLeave;
 
   const quizTitle = row.quiz === null
 
@@ -419,7 +423,7 @@ const TrackingRow = memo(function TrackingRow({ row, index, disabled, onChange, 
 
         overflow: "hidden",
 
-        backgroundColor: absent ? "rgba(196,69,69,.035)" : "#fff",
+        backgroundColor: onLeave ? "#f7f9fb" : absent ? "rgba(196,69,69,.035)" : "#fff",
 
       }}
 
@@ -427,11 +431,21 @@ const TrackingRow = memo(function TrackingRow({ row, index, disabled, onChange, 
 
       <Box sx={{ px: 1.4, py: 1.1, minWidth: 0 }}>
 
-        <Typography noWrap sx={{ fontSize: "11px", fontWeight: 900, color: "#122F4D" }}>
-
-          {index + 1}. {row.name}
-
-        </Typography>
+        <Stack direction="row" alignItems="center" spacing={0.75} flexWrap="wrap" useFlexGap>
+          <Typography noWrap sx={{ fontSize: "11px", fontWeight: 900, color: "#122F4D" }}>
+            {index + 1}. {row.name}
+          </Typography>
+          {onLeave && (
+            <Tooltip describeChild title={[formatEarlyLeaveTime(row.earlyLeave.leftAt), row.earlyLeave.reason].filter(Boolean).join(" · ")}>
+              <Chip label="مستأذن" size="small" tabIndex={0} />
+            </Tooltip>
+          )}
+        </Stack>
+        {row.earlyLeave && !onLeave && (
+          <Typography variant="caption" color="text.secondary">
+            يستأذن من الحصة {toArabicDigits(row.earlyLeave.fromSlot)}
+          </Typography>
+        )}
 
         <Typography noWrap sx={{ mt: .2, color: "#8B96A3", fontSize: "8.5px" }}>
 
@@ -447,9 +461,9 @@ const TrackingRow = memo(function TrackingRow({ row, index, disabled, onChange, 
 
         <Checkbox
 
-          checked={!absent}
+          checked={!onLeave && !absent}
 
-          disabled={disabled}
+          disabled={rowDisabled}
 
           onChange={(event) => onChange(row.studentId, "attendance", event.target.checked)}
 
@@ -467,7 +481,7 @@ const TrackingRow = memo(function TrackingRow({ row, index, disabled, onChange, 
 
           checked={row.participation === true}
 
-          disabled={disabled || absent}
+          disabled={rowDisabled || absent}
 
           onChange={(event) => onChange(row.studentId, "participation", event.target.checked)}
 
@@ -483,7 +497,7 @@ const TrackingRow = memo(function TrackingRow({ row, index, disabled, onChange, 
 
           checked={row.homework === true}
 
-          disabled={disabled || absent}
+          disabled={rowDisabled || absent}
 
           onChange={(event) => onChange(row.studentId, "homework", event.target.checked)}
 
@@ -495,7 +509,7 @@ const TrackingRow = memo(function TrackingRow({ row, index, disabled, onChange, 
 
       <Box sx={{ display: "grid", placeItems: "center", px: .5 }}>
         <TextField size="small" type="number" value={row.quizScore ?? ""}
-          disabled={disabled || absent} onChange={(e) => onChange(row.studentId, "quizScore", e.target.value === "" ? null : Number(e.target.value))}
+          disabled={rowDisabled || absent} onChange={(e) => onChange(row.studentId, "quizScore", e.target.value === "" ? null : Number(e.target.value))}
           inputProps={{ min: 0, max: quizMaxScore === "" ? undefined : Number(quizMaxScore), step: "any", "aria-label": `درجة اختبار ${row.name}` }}
           sx={{ maxWidth: 90 }} />
       </Box>
@@ -545,6 +559,7 @@ const TeacherAttendance = () => {
   const [rows, setRows] = useState([]);
 
   const initialRowsRef = useRef("[]");
+  const sheetRequestRef = useRef(0);
 
   const [loadingLectures, setLoadingLectures] = useState(true);
 
@@ -565,6 +580,7 @@ const TeacherAttendance = () => {
     [lectures, selectedLectureId]
 
   );
+  const selectedSlot = selectedLecture?.slot ?? selectedLecture?.period ?? selectedLecture?.slotNumber;
 
 
 
@@ -590,9 +606,10 @@ const TeacherAttendance = () => {
 
     const total = rows.length;
 
-    const absent = rows.filter((row) => row.absent === true).length;
+    const absent = rows.filter((row) => !row.onLeave && row.absent === true).length;
+    const onLeave = rows.filter((row) => row.onLeave).length;
 
-    return { total, absent, present: total - absent };
+    return { total, absent, present: total - absent - onLeave };
 
   }, [rows]);
 
@@ -689,8 +706,10 @@ const TeacherAttendance = () => {
 
 
   const loadSheet = useCallback(async ({ silent = false } = {}) => {
+    const requestId = ++sheetRequestRef.current;
 
     if (!isMongoId(selectedLectureId) || !selectedDate) {
+      setLoadingSheet(false);
 
       setSheet(null);
 
@@ -709,28 +728,28 @@ const TeacherAttendance = () => {
     try {
 
       const response = await fetchLectureAttendanceSheet(selectedLectureId, selectedDate);
+      if (requestId !== sheetRequestRef.current) return;
 
       if (isFailedResponse(response)) throw new Error(getErrorMessage(response, "تعذر تحميل كشف المتابعة"));
 
       const data = normalizeSheet(response);
+      const slot = Number(data?.lecture?.slot ?? data?.slot ?? selectedSlot);
 
-      const nextRows = (Array.isArray(data?.students) ? data.students : []).map((student) => ({
-
-        studentId: normalizeId(student),
-
-        name: student?.name || student?.fullName || "طالب",
-
-        schoolEmail: student?.schoolEmail || student?.email || "",
-
-        absent: student?.absent,
-
-        participation: student?.participation,
-
-        homework: student?.homework,
-
-        quizScore: student?.quizScore ?? null,
-
-      }));
+      const nextRows = (Array.isArray(data?.students) ? data.students : []).map((student) => {
+        const earlyLeave = student?.earlyLeave;
+        const onLeave = Number(earlyLeave?.fromSlot) > 0 && slot >= Number(earlyLeave.fromSlot);
+        return {
+          studentId: normalizeId(student),
+          name: student?.name || student?.fullName || "طالب",
+          schoolEmail: student?.schoolEmail || student?.email || "",
+          earlyLeave,
+          onLeave,
+          absent: onLeave ? false : student?.absent,
+          participation: onLeave ? false : student?.participation,
+          homework: onLeave ? false : student?.homework,
+          quizScore: onLeave ? null : student?.quizScore ?? null,
+        };
+      });
 
       setSheet(data);
 
@@ -741,6 +760,7 @@ const TeacherAttendance = () => {
       initialRowsRef.current = serializeRows(nextRows);
 
     } catch (requestError) {
+      if (requestId !== sheetRequestRef.current) return;
 
       setSheet(null);
 
@@ -752,17 +772,20 @@ const TeacherAttendance = () => {
 
     } finally {
 
-      setLoadingSheet(false);
+      if (requestId === sheetRequestRef.current) setLoadingSheet(false);
 
     }
 
-  }, [selectedLectureId, selectedDate]);
+  }, [selectedLectureId, selectedDate, selectedSlot]);
 
 
 
   useEffect(() => { loadLectures(); }, [loadLectures]);
 
-  useEffect(() => { loadSheet(); }, [loadSheet]);
+  useEffect(() => {
+    loadSheet();
+    return () => { sheetRequestRef.current += 1; };
+  }, [loadSheet]);
 
 
 
@@ -818,7 +841,7 @@ const TeacherAttendance = () => {
 
     setRows((current) => current.map((row) => {
 
-      if (row.studentId !== studentId) return row;
+      if (row.studentId !== studentId || row.onLeave) return row;
 
       if (field === "attendance") {
 
@@ -894,13 +917,13 @@ const TeacherAttendance = () => {
 
           studentId: row.studentId,
 
-          absent: row.absent === true,
+          absent: !row.onLeave && row.absent === true,
 
-          participation: row.participation,
+          participation: row.onLeave ? false : row.participation,
 
-          homework: row.homework,
+          homework: row.onLeave ? false : row.homework,
 
-          quizScore: row.absent === true ? null : row.quizScore,
+          quizScore: row.onLeave || row.absent === true ? null : row.quizScore,
 
         })),
 
@@ -910,9 +933,15 @@ const TeacherAttendance = () => {
 
 
 
-      const data = response?.data ?? response;
+      const body = response?.data ?? response;
+      const data = body?.data ?? body;
+      const attendance = data?.attendance ?? body?.attendance;
+      const onLeave = data?.onLeave ?? body?.onLeave ?? response?.onLeave ?? attendance?.onLeave;
+      if (Array.isArray(onLeave) && onLeave.length > 0) {
+        toast.info(`لم يُسجَّل غياب لـ ${toArabicDigits(onLeave.length)} طالب مستأذن`);
+      }
 
-      const failed = Number(data?.data?.attendance?.failed ?? data?.attendance?.failed ?? 0);
+      const failed = Number(attendance?.failed ?? 0);
 
       if (failed > 0) {
 

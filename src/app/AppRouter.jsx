@@ -65,6 +65,7 @@ import SchoolPermissions from "@/pages/SchoolPermissions/SchoolPermissions";
 import SubjectOfferings from "@/pages/SubjectOfferings/SubjectOfferings";
 import TeacherConstraints from "@/pages/TeacherConstraints/TeacherConstraints";
 import AbsenceExcuses from "@/pages/AbsenceExcuses/AbsenceExcuses";
+import EarlyLeaves from "@/pages/School/Attendance/EarlyLeaves";
 import LateReasons from "@/pages/LateReasons/LateReasons";
 import TeacherAbsenceExcuses from "@/pages/TeacherAbsenceExcuses/TeacherAbsenceExcuses";
 import ClassRound from "@/pages/ClassRound/ClassRound";
@@ -347,6 +348,14 @@ const AppRouter = () => {
             element={
               <RequirePermission module="teacherAttendance" operation="read">
                 <LateReasons />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="/school/early-leaves"
+            element={
+              <RequirePermission module="attendance" operation="update">
+                <EarlyLeaves />
               </RequirePermission>
             }
           />

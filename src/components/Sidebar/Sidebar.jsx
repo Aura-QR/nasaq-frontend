@@ -88,6 +88,7 @@ import preparationIcon from "@/icons/preparation.json";
 import HoverLottie from "../HoverLottie";
 import NotificationBell from "../Notifications/NotificationBell";
 import usePermissions from "@/utils/hooks/usePermissions";
+import { isSchoolAdminRole } from "@/shared/auth/roles";
 
 const normalizeRole = (role) =>
   String(role || "")
@@ -480,6 +481,13 @@ const Sidebar = ({ active, setActive }) => {
             iconType: "mui",
             to: "/school/absence-excuses",
             show: attendancePermissions.read,
+          },
+          {
+            name: "استئذان الطلاب",
+            Icon: ScheduleRounded,
+            iconType: "mui",
+            to: "/school/early-leaves",
+            show: attendancePermissions.update && isSchoolAdminRole(role),
           },
           {
             name: "سجل الفصل",
@@ -930,6 +938,7 @@ const Sidebar = ({ active, setActive }) => {
     examsPermissions.read,
     projectsPermissions.read,
     attendancePermissions.read,
+    attendancePermissions.update,
     dailyTrackingPermissions.read,
     preparationPermissions.read,
     libraryPermissions.read,

@@ -185,7 +185,7 @@ const SchoolClassDetails = () => {
       return;
     }
 
-    setClassStudents(extractClassStudents(response?.data));
+    setClassStudents(extractClassStudents(response));
     setStudentsLoading(false);
   }, [classId]);
 

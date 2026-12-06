@@ -34,6 +34,7 @@ import {
 } from "date-fns";
 
 import {
+  useEffect,
   useMemo,
   useState,
 } from "react";
@@ -43,6 +44,10 @@ import {
 } from "react-router-dom";
 
 import Container from "@/components/Container/Container";
+import { fetchMyEarlyLeaves } from "@/APIs/school/studentEarlyLeaves";
+import { extractApiList, getEntityId } from "@/utils/school/classData";
+import { toArabicDigits } from "@/utils/arabicDigits";
+import { formatEarlyLeaveTime } from "@/utils/earlyLeaveTime";
 
 import {
   useStudentAttendance,
@@ -285,6 +290,17 @@ const getDayTheme = (
 // =====================================================
 
 const Attendance = () => {
+  const [earlyLeaves, setEarlyLeaves] = useState([]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchMyEarlyLeaves(controller.signal).then((response) => {
+      if (!controller.signal.aborted && response?.status !== false) {
+        setEarlyLeaves(extractApiList(response, ["earlyLeaves", "studentEarlyLeaves", "leaves"]));
+      }
+    });
+    return () => controller.abort();
+  }, []);
   const navigate =
     useNavigate();
 
@@ -888,6 +904,28 @@ const Attendance = () => {
             />
           </Stack>
         </Paper>
+
+        {earlyLeaves.length > 0 && (
+          <Paper component="section" elevation={0} sx={{ p: 2, mb: 1.25, borderRadius: "16px" }}>
+            <Typography component="h2" fontWeight={900} color={COLORS.deepNavy}>
+              الاستئذانات
+            </Typography>
+            <Stack divider={<Box sx={{ borderBottom: "1px solid #e8edf2" }} />}>
+              {earlyLeaves.map((leave) => (
+                <Box key={getEntityId(leave)} sx={{ py: 1 }}>
+                  <Stack direction="row" gap={1.5} flexWrap="wrap" sx={{ color: COLORS.navy }}>
+                    <Typography variant="body2">{normalizeAttendanceDate(leave.date)}</Typography>
+                    <Typography variant="body2">من الحصة {toArabicDigits(leave.fromSlot)}</Typography>
+                    <Typography variant="body2">{formatEarlyLeaveTime(leave.leftAt)}</Typography>
+                  </Stack>
+                  <Typography variant="body2" sx={{ mt: 0.5, overflowWrap: "anywhere" }}>
+                    {leave.reason}
+                  </Typography>
+                </Box>
+              ))}
+            </Stack>
+          </Paper>
+        )}
 
         {/* =============================================
             MONTH BAR

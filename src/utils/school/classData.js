@@ -35,6 +35,17 @@ const populated = (primary, fallback) =>
       ? fallback
       : null;
 
+export const extractClassStudents = (response) =>
+  extractApiList(response, ["students", "enrollments", "studentEnrollments"])
+    .map((row) => {
+      const student = populated(row?.studentId, row?.student);
+      if (student) return student;
+      if (typeof row === "string") return { _id: row };
+      const id = row?.studentId || row?.student || row?._id || row?.id;
+      return id ? { ...row, _id: getEntityId(id) } : null;
+    })
+    .filter(Boolean);
+
 /* =========================================================
    Basic class data
 ========================================================= */
