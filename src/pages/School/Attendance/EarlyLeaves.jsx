@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import {
-  Alert, Autocomplete, Button, Dialog, DialogActions, DialogContent,
-  DialogTitle, IconButton, MenuItem, Paper, Stack, Table, TableBody,
-  TableCell, TableContainer, TableHead, TableRow, TextField, Typography,
+  Alert, Autocomplete, Box, Button, CircularProgress, Dialog, DialogActions, DialogContent,
+  DialogTitle, IconButton, LinearProgress, MenuItem, Paper, Stack, Table, TableBody,
+  TableCell, TableContainer, TableHead, TableRow, TextField, Tooltip, Typography,
+  useMediaQuery,
 } from "@mui/material";
-import { AddRounded, DeleteOutlineRounded } from "@mui/icons-material";
+import { AddRounded, DeleteOutlineRounded, EventAvailableOutlined } from "@mui/icons-material";
 import { toast } from "react-toastify";
 import Container from "@/components/Container/Container";
 import { getSchoolClassById, getSchoolClassesList, getSchoolClassStudents } from "@/APIs/school/classes";
@@ -50,6 +51,7 @@ const personName = (person) =>
   person && typeof person === "object" ? getStudentName(person) : "—";
 
 export default function EarlyLeaves() {
+  const compact = useMediaQuery((theme) => theme.breakpoints.down("sm"));
   const [date, setDate] = useState(() => toDateInput());
   const [classFilter, setClassFilter] = useState("");
   const [classes, setClasses] = useState([]);
@@ -190,61 +192,104 @@ export default function EarlyLeaves() {
 
   return (
     <Container>
-      <Stack spacing={2} dir="rtl">
-        <Typography variant="h5" component="h1" fontWeight={800}>استئذان الطلاب</Typography>
-        {classesError && <Alert severity="error">{classesError}</Alert>}
-        <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
-          <TextField label="التاريخ" type="date" size="small" value={date}
-            InputLabelProps={{ shrink: true }} onChange={(event) => setDate(event.target.value)} />
-          <TextField select label="الفصل" size="small" value={classFilter} sx={{ minWidth: 180 }}
-            onChange={(event) => setClassFilter(event.target.value)}>
-            <MenuItem value="">كل الفصول</MenuItem>
-            {classOptions}
-          </TextField>
-          <Button variant="contained" startIcon={<AddRounded />} disabled={!date || !classes.length} onClick={openForm}>
+      <Stack gap={2.5} dir="rtl" sx={{ minWidth: 0, "@media (max-width: 768px)": { pt: 6.5 } }}>
+        <Stack direction={{ xs: "column", sm: "row" }} gap={2} justifyContent="space-between"
+          alignItems={{ xs: "stretch", sm: "center" }}>
+          <Typography variant="h5" component="h1" fontWeight={800}>استئذان الطلاب</Typography>
+          <Button variant="contained" disableElevation disabled={!date || !classes.length} onClick={openForm}
+            sx={{ gap: 1, px: 2.5, minHeight: 44 }}>
+            <AddRounded fontSize="small" />
             تسجيل استئذان
           </Button>
         </Stack>
-        {listError && <Alert severity="error" action={<Button onClick={reload}>إعادة المحاولة</Button>}>{listError}</Alert>}
-        <TableContainer component={Paper} aria-busy={loading}>
-          <Table size="small" aria-label="استئذان الطلاب">
-            <TableHead><TableRow>
-              {columns.map((label) => <TableCell key={label}>{label}</TableCell>)}
-              <TableCell>الإجراء</TableCell>
-            </TableRow></TableHead>
-            <TableBody>
-              {!listError && !rows.length && <TableRow><TableCell colSpan={8}>
-                {loading ? "جاري التحميل…" : date ? "لا توجد استئذانات في التاريخ المحدد" : "اختر تاريخًا"}
-              </TableCell></TableRow>}
-              {rows.map((row) => (
-                <TableRow key={getEntityId(row)}>
-                  <TableCell>{row.studentName || personName(row.student || row.studentId)}</TableCell>
-                  <TableCell>{row.className || getClassName(row.class || row.classId)
-                    || getClassName(classes.find((item) => getEntityId(item) === getEntityId(row.classId))) || "—"}</TableCell>
-                  <TableCell>{toArabicDigits(row.fromSlot)}</TableCell>
-                  <TableCell>{formatEarlyLeaveTime(row.leftAt)}</TableCell>
-                  <TableCell sx={{ overflowWrap: "anywhere", minWidth: 140 }}>{row.reason}</TableCell>
-                  <TableCell>{row.receivedBy || "—"}</TableCell>
-                  <TableCell>{row.recordedByName || personName(row.recordedBy || row.recordedById)}</TableCell>
-                  <TableCell>
-                    <IconButton aria-label="حذف الاستئذان" color="error" onClick={() => setDeleting(row)}>
-                      <DeleteOutlineRounded />
-                    </IconButton>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
+        {classesError && <Alert severity="error">{classesError}</Alert>}
+        <Paper variant="outlined" sx={{ overflow: "hidden", borderRadius: 3 }}>
+          <Stack direction={{ xs: "column", md: "row" }} alignItems={{ xs: "stretch", md: "center" }}
+            justifyContent="space-between" gap={2} sx={{ p: { xs: 2, md: 2.5 } }}>
+            <Stack gap={0.5}>
+              <Typography component="h2" fontWeight={800}>سجل الاستئذانات</Typography>
+              {!loading && !listError && date && (
+                <Typography variant="body2" color="text.secondary" role="status">
+                  عدد الاستئذانات {toArabicDigits(rows.length)}
+                </Typography>
+              )}
+            </Stack>
+            <Stack direction={{ xs: "column", sm: "row" }} gap={1.5}>
+              <TextField label="التاريخ" type="date" size="small" value={date}
+                sx={{ minWidth: { sm: 180 } }} InputLabelProps={{ shrink: true }}
+                onChange={(event) => setDate(event.target.value)} />
+              <TextField select label="الفصل" size="small" value={classFilter} sx={{ minWidth: { sm: 190 } }}
+                InputLabelProps={{ shrink: true }} SelectProps={{ displayEmpty: true }}
+                onChange={(event) => setClassFilter(event.target.value)}>
+                <MenuItem value="">كل الفصول</MenuItem>
+                {classOptions}
+              </TextField>
+            </Stack>
+          </Stack>
+          {loading && <LinearProgress aria-label="جاري تحميل الاستئذانات" />}
+          {listError && (
+            <Alert severity="error" sx={{ mx: 2, mb: 2 }}
+              action={<Button onClick={reload}>إعادة المحاولة</Button>}>{listError}</Alert>
+          )}
+          {!loading && !listError && !rows.length && (
+            <Stack alignItems="center" gap={1} sx={{ px: 2, py: 5, borderTop: 1, borderColor: "divider" }}>
+              <EventAvailableOutlined color="action" sx={{ fontSize: 36 }} />
+              <Typography color="text.secondary">
+                {date ? "لا توجد استئذانات في التاريخ المحدد" : "اختر تاريخًا لعرض الاستئذانات"}
+              </Typography>
+            </Stack>
+          )}
+          {rows.length > 0 && (
+            <TableContainer tabIndex={0} role="region" aria-label="سجل الاستئذانات">
+              <Table size="small" aria-label="استئذان الطلاب" sx={{
+                minWidth: 740,
+                "& .MuiTableCell-root": { textAlign: "start", py: 1.5 },
+                "& .MuiTableCell-head": { bgcolor: "action.hover", fontWeight: 700, whiteSpace: "nowrap" },
+                "& .MuiTableRow-root:last-child .MuiTableCell-body": { borderBottom: 0 },
+              }}>
+                <TableHead><TableRow>
+                  {columns.map((label) => <TableCell key={label} scope="col">{label}</TableCell>)}
+                  <TableCell scope="col">الإجراء</TableCell>
+                </TableRow></TableHead>
+                <TableBody>
+                  {rows.map((row) => (
+                    <TableRow key={getEntityId(row)} hover>
+                      <TableCell component="th" scope="row" sx={{ fontWeight: 700, minWidth: 130 }}>
+                        {row.studentName || personName(row.student || row.studentId)}
+                      </TableCell>
+                      <TableCell>{row.className || getClassName(row.class || row.classId)
+                        || getClassName(classes.find((item) => getEntityId(item) === getEntityId(row.classId))) || "—"}</TableCell>
+                      <TableCell>{toArabicDigits(row.fromSlot)}</TableCell>
+                      <TableCell sx={{ whiteSpace: "nowrap" }}>{formatEarlyLeaveTime(row.leftAt)}</TableCell>
+                      <TableCell sx={{ overflowWrap: "anywhere", minWidth: 140, maxWidth: 320 }}>{row.reason}</TableCell>
+                      <TableCell>{row.receivedBy || "—"}</TableCell>
+                      <TableCell>{row.recordedByName || personName(row.recordedBy || row.recordedById)}</TableCell>
+                      <TableCell>
+                        <Tooltip title="حذف الاستئذان">
+                          <IconButton aria-label="حذف الاستئذان" color="error" onClick={() => setDeleting(row)}>
+                            <DeleteOutlineRounded fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          )}
+        </Paper>
       </Stack>
 
-      <Dialog open={open} onClose={() => { if (!busy) setOpen(false); }} fullWidth maxWidth="sm" dir="rtl">
-        <form onSubmit={submit}>
-          <DialogTitle>تسجيل استئذان</DialogTitle>
-          <DialogContent>
-            <Stack spacing={2} sx={{ pt: 1 }}>
+      <Dialog open={open} onClose={() => { if (!busy) setOpen(false); }} fullWidth fullScreen={compact}
+        maxWidth="sm" dir="rtl" aria-labelledby="early-leave-dialog-title">
+        <Box component="form" onSubmit={submit} sx={{ display: "flex", flexDirection: "column", flex: 1, minHeight: 0 }}>
+          <DialogTitle id="early-leave-dialog-title" sx={{ fontWeight: 800 }}>تسجيل استئذان</DialogTitle>
+          <DialogContent dividers>
+            <Stack gap={2} sx={{ pt: 0.5 }}>
+              <Typography variant="body2" color="text.secondary">تاريخ الاستئذان <bdi>{date}</bdi></Typography>
               {formError && <Alert severity="error">{formError}</Alert>}
               {classError && <Alert severity="error">{classError}</Alert>}
+              {loadingClass && <LinearProgress aria-label="جاري تحميل بيانات الفصل" />}
               <TextField select required label="الفصل" value={classId} disabled={busy}
                 onChange={(event) => changeForm({ classId: event.target.value, student: null, fromSlot: "" })}>
                 {classOptions}
@@ -254,26 +299,34 @@ export default function EarlyLeaves() {
                 getOptionLabel={getStudentName} getOptionKey={getEntityId}
                 isOptionEqualToValue={(option, selected) => getEntityId(option) === getEntityId(selected)}
                 onChange={(_, student) => changeForm({ student })}
-                renderInput={(params) => <TextField {...params} required label="الطالب" />} />
-              <TextField select required label="من الحصة" value={form.fromSlot} disabled={!periodCount || loadingClass || busy}
-                onChange={(event) => changeForm({ fromSlot: event.target.value })}>
-                {Array.from({ length: periodCount }, (_, index) => (
-                  <MenuItem key={index + 1} value={index + 1}>{toArabicDigits(index + 1)}</MenuItem>
-                ))}
-              </TextField>
-              <TextField required multiline minRows={2} label="السبب" value={form.reason}
+                renderInput={(params) => <TextField {...params} required label="الطالب"
+                  helperText={!classId ? "اختَر الفصل أولًا" : undefined}
+                  placeholder={classId ? "ابحث باسم الطالب" : undefined} />} />
+              <Stack direction={{ xs: "column", sm: "row" }} gap={2}>
+                <TextField select fullWidth required label="من الحصة" value={form.fromSlot} disabled={!periodCount || loadingClass || busy}
+                  onChange={(event) => changeForm({ fromSlot: event.target.value })}>
+                  {Array.from({ length: periodCount }, (_, index) => (
+                    <MenuItem key={index + 1} value={index + 1}>{toArabicDigits(index + 1)}</MenuItem>
+                  ))}
+                </TextField>
+                <TextField fullWidth label="المستلم (اختياري)" placeholder="الأب، الأم، السائق" value={form.receivedBy}
+                  disabled={busy} onChange={(event) => changeForm({ receivedBy: event.target.value })} />
+              </Stack>
+              <TextField required multiline minRows={3} label="السبب" value={form.reason}
                 disabled={busy} inputProps={{ maxLength: 300 }}
+                helperText={`${toArabicDigits(form.reason.length)} / ${toArabicDigits(300)} حرف`}
                 onChange={(event) => changeForm({ reason: event.target.value })} />
-              <TextField label="المستلم" placeholder="الأب، الأم، السائق" value={form.receivedBy}
-                disabled={busy} onChange={(event) => changeForm({ receivedBy: event.target.value })} />
             </Stack>
           </DialogContent>
-          <DialogActions>
+          <DialogActions sx={{ gap: 1, px: 3, py: 2 }}>
             <Button disabled={busy} onClick={() => setOpen(false)}>إلغاء</Button>
             <Button type="submit" variant="contained" disabled={busy || loadingClass || !form.student
-              || !form.fromSlot || Number(form.fromSlot) > periodCount || !form.reason.trim()}>تسجيل استئذان</Button>
+              || !form.fromSlot || Number(form.fromSlot) > periodCount || !form.reason.trim()} sx={{ gap: 1 }}>
+              {busy && <CircularProgress size={16} color="inherit" />}
+              {busy ? "جاري التسجيل…" : "تسجيل استئذان"}
+            </Button>
           </DialogActions>
-        </form>
+        </Box>
       </Dialog>
 
       <Dialog open={Boolean(conflict)} onClose={() => { if (!busy) setConflict(null); }} dir="rtl">
