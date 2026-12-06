@@ -49,6 +49,7 @@ import {
   toDateInput,
 } from "@/APIs/school/duty";
 import { getSchoolTeachersList } from "@/APIs/school/teachers";
+import { toArabicDigits } from "@/utils/arabicDigits";
 
 /**
  * لوحة الاحتياطي — مين غايب النهارده، وحصصه راحت لمين.
@@ -219,17 +220,16 @@ const CoverageBoard = () => {
       substituteTeacherId: teacherId,
       reason: target.reason,
     });
-    setBusy(false);
-
     if (response.status) {
       toast.success(response.message);
       setTarget(null);
-      load({ silent: true });
+      await load({ silent: true });
     } else {
       // الباك بيقول السبب بالظبط — "مشغول في نفس الخانة" مثلًا. أوضح من أي
       // رسالة عامة نكتبها هنا.
       toast.error(response.message);
     }
+    setBusy(false);
   };
 
   const handleRemove = async (substitutionId) => {
@@ -438,6 +438,7 @@ const CoverageBoard = () => {
                   <UncoveredCard
                     key={item.lectureId}
                     item={item}
+                    busy={busy}
                     onPick={() => setTarget(item)}
                   />
                 ))}
@@ -701,7 +702,7 @@ const LectureLine = ({ item }) => (
   </Box>
 );
 
-const UncoveredCard = ({ item, onPick }) => (
+const UncoveredCard = ({ item, busy, onPick }) => (
   <Paper
     variant="outlined"
     sx={{
@@ -729,7 +730,7 @@ const UncoveredCard = ({ item, onPick }) => (
         size="small"
         startIcon={<PersonAddAlt1Rounded />}
         onClick={onPick}
-        disabled={!item.suggestions?.length}
+        disabled={busy || !item.suggestions?.length}
       >
         اختر بديل
       </Button>
@@ -784,10 +785,14 @@ const CoveredCard = ({ item, busy, onRemove }) => (
   </Paper>
 );
 
-/**
- * المقترحين بييجوا مرتّبين من الباك — المتخصص في المادة الأول — فمش بنعيد
- * ترتيبهم هنا.
- */
+const coverLoadFields = [
+  ["periodsToday", "حصصه اليوم"],
+  ["coversToday", "احتياط اليوم"],
+  ["coversThisWeek", "الأسبوع"],
+  ["coversThisTerm", "الترم"],
+  ["weeklyPeriods", "النصاب"],
+];
+
 const PickSubstituteDialog = ({ target, busy, onClose, onPick }) => (
   <Dialog
     open={Boolean(target)}
@@ -798,7 +803,7 @@ const PickSubstituteDialog = ({ target, busy, onClose, onPick }) => (
     PaperProps={{ sx: { borderRadius: "18px" } }}
   >
     <DialogTitle>
-      اختر بديل — الحصة {target?.slot} · {target?.className}
+      اختر بديل — الحصة {toArabicDigits(target?.slot)} · {target?.className}
     </DialogTitle>
     <DialogContent dividers>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
@@ -808,47 +813,77 @@ const PickSubstituteDialog = ({ target, busy, onClose, onPick }) => (
       <Stack spacing={1}>
         {(() => {
           const suggestions = target?.suggestions ?? [];
+          // Preserve the server's ranking within each group.
           const teachers = suggestions.filter((item) => item.type !== "Admin");
           const admins = suggestions.filter((item) => item.type === "Admin");
 
-          const renderSuggestion = (suggestion) => (
-            <Paper
-              key={suggestion.teacherId}
-              variant="outlined"
-              sx={{
-                p: 1.5,
-                borderRadius: 2,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 2,
-              }}
-            >
-              <Box>
-                <Typography sx={{ color: "var(--color-navy-deep)", fontSize: "12px", fontWeight: 800 }}>
-                  {suggestion.name}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {suggestion.type === "Admin"
-                    ? adminRoleLabel(suggestion.role)
-                    : suggestion.specialization || "بدون تخصص"}
-                </Typography>
-              </Box>
-              <Stack direction="row" spacing={1} alignItems="center">
-                {suggestion.sameSubject && (
-                  <Chip size="small" color="success" label="نفس التخصص" />
-                )}
-                <Button
-                  size="small"
-                  variant="contained"
-                  disabled={busy}
-                  onClick={() => onPick(suggestion.teacherId)}
+          const renderSuggestion = (suggestion) => {
+            const { load } = suggestion;
+            const loadSummary = load && coverLoadFields
+              .filter(([field]) => load[field] != null)
+              .map(([field, label]) => `${label} ${toArabicDigits(load[field])}`)
+              .join(" · ");
+
+            return (
+              <Paper
+                key={suggestion.teacherId}
+                variant="outlined"
+                sx={{
+                  p: 1.5,
+                  borderRadius: 2,
+                  display: "flex",
+                  flexDirection: load ? { xs: "column", sm: "row" } : "row",
+                  alignItems: load ? { xs: "stretch", sm: "center" } : "center",
+                  justifyContent: "space-between",
+                  gap: 2,
+                }}
+              >
+                <Box>
+                  <Typography sx={{ color: "var(--color-navy-deep)", fontSize: "12px", fontWeight: 800 }}>
+                    {suggestion.name}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {suggestion.type === "Admin"
+                      ? adminRoleLabel(suggestion.role)
+                      : suggestion.specialization || "بدون تخصص"}
+                  </Typography>
+                  {loadSummary && (
+                    <Typography variant="body2" color="text.secondary">
+                      {loadSummary}
+                    </Typography>
+                  )}
+                </Box>
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  spacing={load ? 0 : 1}
+                  gap={load ? 1 : undefined}
+                  flexWrap={load ? "wrap" : undefined}
                 >
-                  كلّفه
-                </Button>
-              </Stack>
-            </Paper>
-          );
+                  {suggestion.sameSubject && (
+                    <Chip size="small" color="success" label="نفس التخصص" />
+                  )}
+                  {load?.busyBefore && load?.busyAfter && (
+                    <Chip size="small" color="warning" label="حصة قبلها وبعدها" />
+                  )}
+                  {load?.heavy && (
+                    <Chip size="small" color="error" variant="outlined" label="الأكثر تكليفًا" />
+                  )}
+                  {load?.coversToday > 0 && (
+                    <Chip size="small" label="مكلّف اليوم" />
+                  )}
+                  <Button
+                    size="small"
+                    variant="contained"
+                    disabled={busy}
+                    onClick={() => onPick(suggestion.teacherId)}
+                  >
+                    كلّفه
+                  </Button>
+                </Stack>
+              </Paper>
+            );
+          };
 
           return (
             <>
