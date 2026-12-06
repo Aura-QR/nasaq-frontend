@@ -243,7 +243,9 @@ const List = () => {
     setLoading(true);
     setError("");
     const response = await getSchoolClasses(
-      { page: page + 1, limit, academicYearId: yearId || undefined, gradeLevelId: gradeId || undefined },
+      // No year picked: every year's classes. The server's default is the
+      // active year only, which suits pickers but not this management page.
+      { page: page + 1, limit, academicYearId: yearId || "all", gradeLevelId: gradeId || undefined },
       { force }
     );
     if (response?.status === false) {

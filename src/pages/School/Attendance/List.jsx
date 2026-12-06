@@ -661,6 +661,8 @@ const List = () => {
           fetchClasses({
             page: 1,
             limit: 1000,
+            // Old records name last year's classes too.
+            academicYearId: "all",
           }),
           fetchAcademicYears(),
         ]);
