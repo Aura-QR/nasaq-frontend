@@ -487,7 +487,7 @@ const Sidebar = ({ active, setActive }) => {
             Icon: ScheduleRounded,
             iconType: "mui",
             to: "/school/early-leaves",
-            show: attendancePermissions.update && isSchoolAdminRole(role),
+            show: attendancePermissions.edit && isSchoolAdminRole(role),
           },
           {
             name: "سجل الفصل",
@@ -938,7 +938,7 @@ const Sidebar = ({ active, setActive }) => {
     examsPermissions.read,
     projectsPermissions.read,
     attendancePermissions.read,
-    attendancePermissions.update,
+    attendancePermissions.edit,
     dailyTrackingPermissions.read,
     preparationPermissions.read,
     libraryPermissions.read,
