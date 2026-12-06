@@ -164,7 +164,6 @@ export default function EarlyLeaves() {
       || !form.fromSlot || Number(form.fromSlot) > periodCount) return;
     save({
       date,
-      classId,
       studentId: getEntityId(form.student),
       fromSlot: Number(form.fromSlot),
       reason: form.reason.trim(),
