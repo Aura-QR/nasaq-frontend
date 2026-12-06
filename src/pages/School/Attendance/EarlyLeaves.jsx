@@ -11,6 +11,7 @@ import Container from "@/components/Container/Container";
 import { getSchoolClassById, getSchoolClassesList, getSchoolClassStudents } from "@/APIs/school/classes";
 import { fetchSchoolSettings } from "@/APIs/school/schoolSettings";
 import { fetchStageById } from "@/APIs/school/stages";
+import { fetchActiveAcademicYear } from "@/APIs/school/academicYears";
 import { toDateInput } from "@/APIs/school/duty";
 import {
   createStudentEarlyLeave, deleteStudentEarlyLeave, fetchStudentEarlyLeaves,
@@ -73,11 +74,18 @@ export default function EarlyLeaves() {
 
   useEffect(() => {
     let active = true;
-    getSchoolClassesList().then((response) => {
-      if (!active) return;
-      if (response?.status === false) setClassesError(response.message);
-      else setClasses(extractApiList(response));
-    });
+    // Only this year's classes: a leave is recorded today, and last year's
+    // classes share this year's names. No active year: every class.
+    fetchActiveAcademicYear()
+      .then((year) => {
+        const yearId = year?.status === false ? "" : getEntityId(unwrapApiData(year));
+        return getSchoolClassesList(yearId ? { academicYearId: yearId } : undefined);
+      })
+      .then((response) => {
+        if (!active) return;
+        if (response?.status === false) setClassesError(response.message);
+        else setClasses(extractApiList(response));
+      });
     return () => { active = false; };
   }, []);
 

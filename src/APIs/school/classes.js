@@ -629,12 +629,17 @@ export const getSchoolClasses =
    Classes list
 ========================================================= */
 
+/*
+ * params.academicYearId: only that year's classes. Without it the server
+ * returns every year's, archived ones included.
+ */
 export const getSchoolClassesList =
-  async () => {
+  async (params) => {
     try {
       const response =
         await api.get(
-          `${ENDPOINT}/list`
+          `${ENDPOINT}/list`,
+          { params }
         );
 
       return successResult(response);
