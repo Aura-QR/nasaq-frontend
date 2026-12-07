@@ -71,7 +71,6 @@ function RemoteSummary({ summary }) {
       headline: ["إجمالي الحصص", value("lessons")],
       details: [
         ["أيام الدراسة", value("days")],
-        ["حصص عن بُعد", value("remoteLessons")],
         ...(summary.lessonsWithLink == null ? [] : [["حصص بها رابط", value("lessonsWithLink")]]),
       ],
     },
