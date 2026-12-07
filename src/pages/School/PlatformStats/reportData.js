@@ -144,14 +144,12 @@ export function remoteTable(report, breakdown, view = "all") {
   return { rows, columns };
 }
 
-export function preparationTable(teachers, selected, includeExams, search, sort) {
-  const query = search.trim().toLocaleLowerCase("ar");
+export function preparationTable(teachers, selected, includeExams, sort) {
   const rows = teachers.map((teacher) => {
     const teacherName = teacher.name ?? "";
     const row = {
       teacherName: teacherName + (teacher.left ? " (منتهية خدمتها)" : ""),
       specialization: teacher.specialization ?? "",
-      matchesSearch: teacherName.toLocaleLowerCase("ar").includes(query),
     };
     for (const key of Object.keys(preparationMetrics)) {
       row[key] = selected.reduce((sum, status) =>
@@ -161,7 +159,7 @@ export function preparationTable(teachers, selected, includeExams, search, sort)
     row.examQuizzes = Number(teacher.exams?.quiz ?? 0) + Number(teacher.exams?.final ?? 0);
     if (includeExams) row.quizzes += row.examQuizzes;
     return row;
-  }).filter((row) => row.matchesSearch);
+  });
 
   rows.sort((a, b) => {
     const first = a[sort.key];

@@ -39,9 +39,9 @@ const optionsFrom = (result, key) => {
   return Array.isArray(data) ? data : data?.[key] ?? data?.items ?? data?.docs ?? data?.results ?? [];
 };
 
-function Select({ label, value, onChange, children }) {
+function Select({ label, value, onChange, children, disabled = false }) {
   return (
-    <TextField select size="small" label={label} value={value}
+    <TextField select size="small" label={label} value={value} disabled={disabled}
       onChange={(event) => onChange(event.target.value)} sx={{ minWidth: 180 }}>
       {children}
     </TextField>
@@ -184,7 +184,7 @@ export default function PlatformStats() {
   const [metricView, setMetricView] = useState("overview");
   const [selected, setSelected] = useState(["approved", "pending"]);
   const [includeExams, setIncludeExams] = useState(true);
-  const [search, setSearch] = useState("");
+  const [teacherId, setTeacherId] = useState("");
   const [sort, setSort] = useState({ key: "teacherName", direction: "asc" });
   const [stages, setStages] = useState([]);
   const [terms, setTerms] = useState([]);
@@ -256,8 +256,12 @@ export default function PlatformStats() {
   const range = report ? "من " + formatDate(report.period.from) + " إلى " + formatDate(report.period.to) : "";
   const isPreparation = tab === "preparation";
   const emptyRemote = tab === "remote" && scope === "remote" && report?.summary.days === 0;
+  const teachers = report?.teachers ?? [];
+  const selectedTeacher = teachers.find((teacher) => teacher.teacherId === teacherId);
+  const teacherOptions = teachers.filter((teacher) => teacher.teacherId).sort((first, second) =>
+    (first.name ?? "").localeCompare(second.name ?? "", "ar"));
   const table = isPreparation
-    ? preparationTable(report?.teachers ?? [], selected, includeExams, search, sort)
+    ? preparationTable(selectedTeacher ? [selectedTeacher] : teachers, selected, includeExams, sort)
     : remoteTable(report, breakdown, metricView);
   const selectedTerm = terms.find((term) => getId(term) === termId);
   const termLabel = report?.period.termName ?? (mode === "term" ? selectedTerm?.name : "");
@@ -280,7 +284,7 @@ export default function PlatformStats() {
         ? [
           "حالة التحضير — " + Object.keys(statuses).filter((key) => selected.includes(key)).map((key) => statuses[key]).join("، "),
           includeExams ? "مع اختبارات صفحة الاختبارات" : "اختبارات التحضير فقط",
-          search.trim() && "المعلمة — " + search.trim(),
+          selectedTeacher && "المعلمة — " + selectedTeacher.name,
         ].filter(Boolean).join(" · ")
         : [scope === "all" ? allDays : "أيام التعليم عن بُعد فقط",
           stages.find((stage) => getId(stage) === stageId)?.name ?? "جميع المراحل",
@@ -367,8 +371,16 @@ export default function PlatformStats() {
                   </>
                 )}
                 {isPreparation && (
-                  <TextField size="small" label="البحث باسم المعلمة" type="search" value={search}
-                    onChange={(event) => setSearch(event.target.value)} />
+                  <Select label="المعلمة" value={selectedTeacher?.teacherId ?? "all"}
+                    onChange={(value) => setTeacherId(value === "all" ? "" : value)} disabled={!teacherOptions.length}>
+                    <MenuItem value="all">جميع المعلمات</MenuItem>
+                    {teacherOptions.map((teacher) => (
+                      <MenuItem key={teacher.teacherId} value={teacher.teacherId}>
+                        {toArabicDigits([teacher.name, teacher.specialization].filter(Boolean).join(" — "))}
+                        {teacher.left && " (منتهية خدمتها)"}
+                      </MenuItem>
+                    ))}
+                  </Select>
                 )}
               </Stack>
               {invalidDates && <Alert severity="warning">تاريخ نهاية الفترة يجب أن يكون في تاريخ البدء أو بعده</Alert>}
