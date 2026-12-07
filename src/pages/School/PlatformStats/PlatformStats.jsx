@@ -6,7 +6,10 @@ import {
   TableHead, TableRow, TableSortLabel, Tabs, TextField, ToggleButton,
   ToggleButtonGroup, Tooltip, Typography,
 } from "@mui/material";
-import { AssessmentOutlined, CalendarMonthOutlined, DownloadOutlined, PrintOutlined, RefreshRounded } from "@mui/icons-material";
+import {
+  AssessmentOutlined, CalendarMonthOutlined, DownloadOutlined, FactCheckOutlined,
+  PlayLessonOutlined, PrintOutlined, RefreshRounded, ShowChartRounded,
+} from "@mui/icons-material";
 import Container from "@/components/Container/Container";
 import { fetchAcademicYears } from "@/APIs/school/academicYears";
 import { fetchStages } from "@/APIs/school/stages";
@@ -16,7 +19,7 @@ import { downloadXlsx } from "@/utils/exportXlsx";
 import { getSchoolSessionInfo } from "@/utils/school/schoolSession";
 import {
   breakdowns, displayCell, fetchPlatformReport, formatDate, formatRate, formatValue,
-  monthRange, preparationTable, remoteTable, statuses,
+  metricViews, monthRange, preparationTable, remoteTable, statuses,
 } from "./reportData";
 import "./platformStats.css";
 
@@ -63,45 +66,69 @@ function ReportStatus({ heading, description, action, onAction }) {
 function RemoteSummary({ summary }) {
   const value = (key) => formatValue(summary[key]);
   const cards = [
-    ["الحصص", [
-      "عدد الحصص " + value("lessons"),
-      summary.lessonsWithLink != null && "بها رابط " + value("lessonsWithLink"),
-    ]],
-    ["الحضور", [
-      "حضور المعلمات " + value("teacherPresentDays") + " من " + value("teacherExpectedDays") +
-        " يومًا (" + formatRate(summary.teacherAttendanceRate) + ")",
-      "منها عن بُعد " + value("teacherRemoteDays"),
-      "نسبة حضور الطالبات " + formatRate(summary.studentAttendanceRate),
-    ]],
-    ["التفاعل", [
-      "الواجبات المسلّمة " + value("homeworkSubmitted") + " من " + value("homeworkStudents") + " طالبات",
-      "الاختبارات المُنجزة " + value("quizzesCompleted"),
-      "نسبة المشاركة " + formatRate(summary.participationRate),
-    ]],
+    {
+      key: "lessons", label: "الحصص", icon: <PlayLessonOutlined />,
+      headline: ["إجمالي الحصص", value("lessons")],
+      details: [
+        ["أيام الدراسة", value("days")],
+        ["حصص عن بُعد", value("remoteLessons")],
+        ...(summary.lessonsWithLink == null ? [] : [["حصص بها رابط", value("lessonsWithLink")]]),
+      ],
+    },
+    {
+      key: "attendance", label: "الحضور", icon: <FactCheckOutlined />,
+      headline: ["حضور الطالبات", formatRate(summary.studentAttendanceRate)],
+      details: [
+        ["حضور المعلمات", formatRate(summary.teacherAttendanceRate)],
+        ["أيام حضور المعلمات", value("teacherDaysCheckedIn") + " من " + value("teacherDaysExpected")],
+        ["تسجيل الحضور عن بُعد", value("remoteCheckIns")],
+      ],
+    },
+    {
+      key: "engagement", label: "التفاعل", icon: <ShowChartRounded />,
+      headline: ["نسبة المشاركة", formatRate(summary.participationRate)],
+      details: [
+        ["الواجبات المسلّمة", value("homeworkSubmissions")],
+        ["الطالبات المسلّمات للواجبات", value("homeworkSubmitters")],
+        ["محاولات الاختبارات", value("examAttempts")],
+      ],
+    },
   ];
   return (
     <>
       <Box className="platform-stats-cards">
-        {cards.map(([label, lines]) => (
-          <Paper key={label} variant="outlined" sx={{ p: 2 }}>
-            <Typography component="h3" variant="subtitle1" fontWeight={800} gutterBottom>{label}</Typography>
-            {lines.filter(Boolean).map((line) => <Typography key={line} variant="body2">{line}</Typography>)}
+        {cards.map(({ key, label, icon, headline, details }) => (
+          <Paper key={key} component="section" variant="outlined" className="platform-stats-metric" data-metric={key}>
+            <Stack direction="row" alignItems="center" gap={1}>
+              <Box className="platform-stats-metric-icon">{icon}</Box>
+              <Typography component="h2" variant="subtitle1" fontWeight={800}>{label}</Typography>
+            </Stack>
+            <Typography component="p" className="platform-stats-metric-value">{headline[1]}</Typography>
+            <Typography variant="body2" color="text.secondary">{headline[0]}</Typography>
+            <Box component="dl" className="platform-stats-metric-details">
+              {details.map(([detail, amount]) => (
+                <div key={detail}><dt>{detail}</dt><dd>{amount}</dd></div>
+              ))}
+            </Box>
           </Paper>
         ))}
       </Box>
-      <Typography variant="body2" color="text.secondary">
-        روابط الحصص محسوبة وفق الروابط الحالية للمعلمات
-      </Typography>
+      {summary.lessonsWithLink != null && (
+        <Typography variant="body2" color="text.secondary">
+          روابط الحصص محسوبة وفق الروابط الحالية للمعلمات
+        </Typography>
+      )}
     </>
   );
 }
 
 function ReportTable({ table, sort, changeSort, includeExams }) {
   const { rows, columns, totals } = table;
-  const renderCells = (row, tooltips) => columns.map(({ key }) => {
+  const renderCells = (row, tooltips) => columns.map(({ key }, index) => {
     const value = displayCell(key, row[key]);
     return (
-      <TableCell key={key} align="right">
+      <TableCell key={key} align={index === 0 || key === "specialization" ? "right" : "center"}
+        component={index === 0 ? "th" : "td"} scope={index === 0 ? "row" : undefined}>
         {tooltips && key === "quizzes" && includeExams ? (
           <Tooltip title={"من التحضير " + formatValue(row.preparationQuizzes) +
             " · من صفحة الاختبارات " + formatValue(row.examQuizzes)}>
@@ -112,12 +139,14 @@ function ReportTable({ table, sort, changeSort, includeExams }) {
     );
   });
   return (
-    <TableContainer component={Paper} variant="outlined" className="platform-stats-table">
+    <TableContainer component={Paper} variant="outlined" className="platform-stats-table"
+      role="region" aria-label="جدول الإحصائيات" tabIndex={0}>
       <Table size="small">
         <TableHead>
           <TableRow>
-            {columns.map(({ key, header }) => (
-              <TableCell key={key} align="right" sortDirection={sort?.key === key ? sort.direction : false}>
+            {columns.map(({ key, header }, index) => (
+              <TableCell key={key} align={index === 0 || key === "specialization" ? "right" : "center"}
+                sortDirection={sort?.key === key ? sort.direction : false}>
                 {changeSort ? (
                   <TableSortLabel active={sort.key === key} direction={sort.key === key ? sort.direction : "asc"}
                     onClick={() => changeSort(key)}>{header}</TableSortLabel>
@@ -152,6 +181,7 @@ export default function PlatformStats() {
   const [scope, setScope] = useState("remote");
   const [stageId, setStageId] = useState("");
   const [breakdown, setBreakdown] = useState("byDay");
+  const [metricView, setMetricView] = useState("overview");
   const [selected, setSelected] = useState(["approved", "pending"]);
   const [includeExams, setIncludeExams] = useState(true);
   const [search, setSearch] = useState("");
@@ -228,7 +258,7 @@ export default function PlatformStats() {
   const emptyRemote = tab === "remote" && scope === "remote" && report?.summary.days === 0;
   const table = isPreparation
     ? preparationTable(report?.teachers ?? [], selected, includeExams, search, sort)
-    : remoteTable(report, breakdown);
+    : remoteTable(report, breakdown, metricView);
   const selectedTerm = terms.find((term) => getId(term) === termId);
   const termLabel = report?.period.termName ?? (mode === "term" ? selectedTerm?.name : "");
   const reportTitle = toArabicDigits((isPreparation ? "إحصائية تحضير المعلمات" : tabs.remote) +
@@ -254,7 +284,7 @@ export default function PlatformStats() {
         ].filter(Boolean).join(" · ")
         : [scope === "all" ? allDays : "أيام التعليم عن بُعد فقط",
           stages.find((stage) => getId(stage) === stageId)?.name ?? "جميع المراحل",
-          breakdowns[breakdown].label].join(" · ");
+          breakdowns[breakdown].label, metricViews[metricView].label].join(" · ");
       await downloadXlsx({
         fileName: title + " - " + tabs[tab],
         sheetName: tabs[tab],
@@ -403,12 +433,23 @@ export default function PlatformStats() {
                   {!isPreparation && (
                     <>
                       <RemoteSummary summary={report.summary} />
-                      <ToggleButtonGroup size="small" exclusive value={breakdown} className="platform-stats-controls"
-                        aria-label="عرض تفاصيل التقرير" onChange={(_, value) => { if (value) setBreakdown(value); }}>
-                        {Object.entries(breakdowns).map(([key, item]) => (
-                          <ToggleButton key={key} value={key}>{item.label}</ToggleButton>
-                        ))}
-                      </ToggleButtonGroup>
+                      <Stack direction="row" alignItems="center" justifyContent="space-between" flexWrap="wrap"
+                        gap={1.5} className="platform-stats-controls platform-stats-details">
+                        <Typography component="h2" variant="subtitle1" fontWeight={800}>تفاصيل الإحصائيات</Typography>
+                        <Stack direction="row" alignItems="center" flexWrap="wrap" gap={1.5}>
+                          <ToggleButtonGroup size="small" exclusive value={breakdown}
+                            aria-label="عرض تفاصيل التقرير" onChange={(_, value) => { if (value) setBreakdown(value); }}>
+                            {Object.entries(breakdowns).map(([key, item]) => (
+                              <ToggleButton key={key} value={key}>{item.label}</ToggleButton>
+                            ))}
+                          </ToggleButtonGroup>
+                          <Select label="المؤشرات" value={metricView} onChange={setMetricView}>
+                            {Object.entries(metricViews).map(([key, view]) => (
+                              <MenuItem key={key} value={key}>{view.label}</MenuItem>
+                            ))}
+                          </Select>
+                        </Stack>
+                      </Stack>
                     </>
                   )}
                   <ReportTable table={table} sort={isPreparation ? sort : undefined}
