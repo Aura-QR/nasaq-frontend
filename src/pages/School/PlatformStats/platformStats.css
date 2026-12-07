@@ -1,0 +1,57 @@
+.platform-stats-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.platform-stats-table thead {
+  background: #f3f5f7;
+}
+
+.platform-stats-table tfoot td {
+  font-weight: 800;
+  color: inherit;
+}
+
+.platform-stats-print-heading {
+  display: none;
+}
+
+@media print {
+  :is(body, body *):has(.platform-stats) > :not(:has(.platform-stats), .platform-stats),
+  .platform-stats .platform-stats-controls {
+    display: none !important;
+  }
+
+  body:has(.platform-stats),
+  body :has(.platform-stats) {
+    position: static !important;
+    overflow: visible !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  .platform-stats {
+    padding: 0 !important;
+    color: black;
+  }
+
+  .platform-stats-print-heading {
+    display: block;
+    text-align: center;
+  }
+
+  .platform-stats-table {
+    overflow: visible !important;
+  }
+
+  .platform-stats-cards,
+  .platform-stats-table tr {
+    break-inside: avoid;
+  }
+}
