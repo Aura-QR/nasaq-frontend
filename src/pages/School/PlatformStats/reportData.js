@@ -23,24 +23,58 @@ export const preparationColumns = [
 ];
 
 const remoteMetrics = {
+  remote: "تعليم عن بُعد",
   days: "الأيام",
   lessons: "عدد الحصص",
+  remoteLessons: "الحصص عن بُعد",
   lessonsWithLink: "الحصص التي بها رابط",
-  teacherPresentDays: "أيام حضور المعلمات",
-  teacherExpectedDays: "أيام الحضور المتوقعة",
-  teacherRemoteDays: "أيام حضور المعلمات عن بُعد",
-  teacherAttendanceRate: "نسبة حضور المعلمات",
+  teachersExpected: "المعلمات المتوقع حضورهن",
+  teacherDaysExpected: "أيام الحضور المتوقعة",
+  teacherDaysCheckedIn: "أيام حضور المعلمات",
+  daysExpected: "أيام الحضور المتوقعة",
+  daysCheckedIn: "أيام الحضور المسجّلة",
+  remoteCheckIns: "مرات تسجيل الحضور عن بُعد",
+  students: "عدد الطالبات",
+  studentDays: "أيام الطالبات",
+  studentAbsences: "غياب الطالبات",
   studentAttendanceRate: "نسبة حضور الطالبات",
-  homeworkSubmitted: "الواجبات المسلّمة",
-  homeworkStudents: "الطالبات المشاركات في الواجبات",
-  quizzesCompleted: "الاختبارات المُنجزة",
+  participationRows: "سجلات المشاركة",
   participationRate: "نسبة المشاركة",
+  homeworkAssigned: "الواجبات المكلّف بها",
+  homeworkSubmissions: "الواجبات المسلّمة",
+  homeworkSubmitters: "الطالبات المشاركات في الواجبات",
+  examsOpen: "الاختبارات المتاحة",
+  examAttempts: "محاولات الاختبارات",
+  examTakers: "الطالبات المشاركات في الاختبارات",
 };
 
 export const breakdowns = {
   byDay: { label: "حسب اليوم", key: "date", header: "اليوم" },
   byClass: { label: "حسب الفصل", key: "className", header: "الفصل" },
-  byTeacher: { label: "حسب المعلمة", key: "teacherName", header: "المعلمة" },
+  byTeacher: { label: "حسب المعلمة", key: "name", header: "المعلمة" },
+};
+
+export const metricViews = {
+  overview: {
+    label: "أهم المؤشرات",
+    keys: ["lessons", "lessonsWithLink", "teacherDaysCheckedIn", "daysCheckedIn",
+      "studentAttendanceRate", "participationRate", "homeworkSubmissions", "examAttempts"],
+  },
+  lessons: {
+    label: "الحصص",
+    keys: ["remote", "days", "lessons", "remoteLessons", "lessonsWithLink"],
+  },
+  attendance: {
+    label: "الحضور",
+    keys: ["teachersExpected", "teacherDaysExpected", "teacherDaysCheckedIn", "daysExpected",
+      "daysCheckedIn", "remoteCheckIns", "students", "studentDays", "studentAbsences", "studentAttendanceRate"],
+  },
+  engagement: {
+    label: "التفاعل",
+    keys: ["participationRows", "participationRate", "homeworkAssigned", "homeworkSubmissions",
+      "homeworkSubmitters", "examsOpen", "examAttempts", "examTakers"],
+  },
+  all: { label: "كل المؤشرات", keys: Object.keys(remoteMetrics) },
 };
 
 const dateFormatter = new Intl.DateTimeFormat("ar-SA-u-ca-gregory", {
@@ -69,39 +103,42 @@ export const formatRate = (value) => value == null
 
 export function displayCell(key, value) {
   if (key === "date") return formatDate(value) || "—";
+  if (key === "remote" && typeof value === "boolean") return value ? "نعم" : "لا";
   if (key.endsWith("Rate")) return formatRate(value);
   return formatValue(value);
 }
 
-// Keep response field mapping here so it can be aligned with the backend contract.
 export async function fetchPlatformReport(tab, params, signal) {
   const endpoint = tab === "remote" ? "/remote-learning/stats" : "/preparation/stats";
   const { data: payload } = await api.get(endpoint, { params, signal });
   if (payload?.status === false) throw new Error(payload.message);
-  const data = payload?.data ?? payload;
-  const period = data?.period ?? data?.range ?? data;
-  if (!formatDate(period?.from) || !formatDate(period?.to)) {
+  const data = payload?.data;
+  if (!formatDate(data?.from) || !formatDate(data?.to)) {
     throw new Error("تعذر قراءة فترة التقرير");
   }
+  const period = { from: data.from, to: data.to, termName: data.termName };
   if (tab === "preparation") {
-    const teachers = data.teachers ?? data.byTeacher;
-    if (!Array.isArray(teachers)) throw new Error("تعذر قراءة بيانات تحضير المعلمات");
-    return { period, teachers };
+    if (!Array.isArray(data.rows)) throw new Error("تعذر قراءة بيانات تحضير المعلمات");
+    return { period, teachers: data.rows };
   }
-  const summary = data.summary ?? data.totals ?? data;
-  if (typeof summary.days !== "number" || Object.keys(breakdowns).some((key) => !Array.isArray(data[key]))) {
+  const { days, totals, byDay, byClass, byTeacher } = data;
+  if (typeof days !== "number" || !totals || ![byDay, byClass, byTeacher].every(Array.isArray)) {
     throw new Error("تعذر قراءة بيانات الحصص والحضور والتفاعل");
   }
-  return { ...data, period, summary };
+  const { teacherDaysCheckedIn, teacherDaysExpected } = totals;
+  const teacherAttendanceRate = teacherDaysExpected > 0 && typeof teacherDaysCheckedIn === "number"
+    ? Math.round(1000 * teacherDaysCheckedIn / teacherDaysExpected) / 10
+    : null;
+  return { period, summary: { ...totals, days, teacherAttendanceRate }, byDay, byClass, byTeacher };
 }
 
-export function remoteTable(report, breakdown) {
+export function remoteTable(report, breakdown, view = "all") {
   const { key, header } = breakdowns[breakdown];
   const rows = report?.[breakdown] ?? [];
   const columns = [{ key, header, width: 26 }];
-  for (const [metric, label] of Object.entries(remoteMetrics)) {
+  for (const metric of metricViews[view].keys) {
     if (rows.some((row) => Object.hasOwn(row, metric))) {
-      columns.push({ key: metric, header: label });
+      columns.push({ key: metric, header: remoteMetrics[metric] });
     }
   }
   return { rows, columns };
@@ -110,8 +147,7 @@ export function remoteTable(report, breakdown) {
 export function preparationTable(teachers, selected, includeExams, search, sort) {
   const query = search.trim().toLocaleLowerCase("ar");
   const rows = teachers.map((teacher) => {
-    const teacherName = teacher.teacherName ?? teacher.name ?? "";
-    const counts = teacher.byStatus ?? teacher.counts ?? teacher;
+    const teacherName = teacher.name ?? "";
     const row = {
       teacherName: teacherName + (teacher.left ? " (منتهية خدمتها)" : ""),
       specialization: teacher.specialization ?? "",
@@ -119,7 +155,7 @@ export function preparationTable(teachers, selected, includeExams, search, sort)
     };
     for (const key of Object.keys(preparationMetrics)) {
       row[key] = selected.reduce((sum, status) =>
-        sum + Number(counts[status]?.[key] ?? counts[key]?.[status] ?? 0), 0);
+        sum + (teacher[key]?.[status] ?? 0), 0);
     }
     row.preparationQuizzes = row.quizzes;
     row.examQuizzes = Number(teacher.exams?.quiz ?? 0) + Number(teacher.exams?.final ?? 0);

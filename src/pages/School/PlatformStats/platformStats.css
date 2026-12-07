@@ -109,14 +109,125 @@
   gap: 12px;
 }
 
-.platform-stats-table thead {
-  background: #f3f5f7;
+.platform-stats-metric.MuiPaper-root {
+  --metric-accent: #244a70;
+  --metric-tint: #eaf0f6;
+  padding: 16px 18px;
+  border-block-start: 3px solid var(--metric-accent);
 }
 
-.platform-stats-table tfoot td {
+.platform-stats-metric[data-metric="attendance"] {
+  --metric-accent: #17766c;
+  --metric-tint: #e5f4f0;
+}
+
+.platform-stats-metric[data-metric="engagement"] {
+  --metric-accent: #865b1c;
+  --metric-tint: #faf0df;
+}
+
+.platform-stats-metric-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--metric-tint);
+  color: var(--metric-accent);
+}
+
+.platform-stats-metric-icon svg {
+  font-size: 19px;
+}
+
+.platform-stats-metric-value.MuiTypography-root {
+  margin-block-start: 8px;
+  color: var(--metric-accent);
+  font-size: clamp(1.65rem, 2.6vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.platform-stats-metric-details {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding-block-start: 10px;
+  border-block-start: 1px solid #e6ecef;
+  font-size: 0.875rem;
+}
+
+.platform-stats-metric-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.platform-stats-metric-details dd {
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.platform-stats-details {
+  padding-block-start: 4px;
+}
+
+.platform-stats-details .MuiToggleButtonGroup-root {
+  background: #fff;
+}
+
+.platform-stats-table {
+  --stats-row-bg: #fff;
+  --stats-header-bg: #eef2f5;
+}
+
+.platform-stats-table:focus-visible {
+  outline: 2px solid var(--color-navy, #244a70);
+  outline-offset: 2px;
+}
+
+.platform-stats-table .MuiTableCell-root {
+  min-inline-size: 84px;
+  padding: 9px 12px;
+}
+
+.platform-stats-table thead th {
+  background: var(--stats-header-bg);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.platform-stats-table tbody tr {
+  background: var(--stats-row-bg);
+}
+
+.platform-stats-table tbody tr:nth-of-type(even) {
+  --stats-row-bg: #f8fafb;
+}
+
+.platform-stats-table tbody tr:hover {
+  --stats-row-bg: #eef6f5;
+}
+
+.platform-stats-table thead th:first-child,
+.platform-stats-table [scope="row"] {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  min-inline-size: 140px;
+  border-inline-end: 1px solid #e4ebef;
+}
+
+.platform-stats-table tbody th {
+  background: var(--stats-row-bg);
+  font-weight: 700;
+}
+
+.platform-stats-table tfoot .MuiTableCell-root {
   font-weight: 800;
   color: inherit;
-  background: #eef2f5;
+  background: var(--stats-header-bg);
 }
 
 .platform-stats-print-heading {
@@ -160,6 +271,13 @@
 
   .platform-stats-table {
     overflow: visible !important;
+  }
+
+  .platform-stats-table .MuiTableCell-root {
+    position: static !important;
+    min-inline-size: 0 !important;
+    padding: 4px 5px;
+    overflow-wrap: anywhere;
   }
 
   .platform-stats-status {
