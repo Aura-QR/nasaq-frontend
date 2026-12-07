@@ -22,6 +22,7 @@ import AccountDeletion from "@/pages/Privacy/AccountDeletion";
 // =========================
 import TeacherDashboard from "@/pages/TeacherDashboard/TeacherDashboard";
 import RemoteLearningAdmin from "@/pages/School/RemoteLearning/RemoteLearningAdmin";
+import PlatformStats from "@/pages/School/PlatformStats/PlatformStats";
 import TeacherProjectGrading from "@/pages/TeacherProjectGrading/TeacherProjectGrading";
 import TeacherHomeworkSubmissions from "@/pages/TeacherHomework/TeacherHomeworkSubmissions";
 import TeacherExamGrading from "@/pages/TeacherExamGrading/TeacherExamGrading";
@@ -407,6 +408,7 @@ const AppRouter = () => {
             path="/school/remote-learning"
             element={<RemoteLearningAdmin />}
           />
+          <Route path="/school/platform-stats" element={<PlatformStats />} />
 
           <Route
             path="/school/staff-attendance"

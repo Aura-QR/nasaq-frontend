@@ -9,11 +9,11 @@
  *
  * columns: [{ header, key, width?, numFmt? }]
  */
-export async function downloadXlsx({ fileName, sheetName = "تقرير", title, columns, rows }) {
+export async function downloadXlsx({ fileName, sheetName = "تقرير", title, subtitle, columns, rows }) {
   const { default: ExcelJS } = await import("exceljs");
   const workbook = new ExcelJS.Workbook();
   const sheet = workbook.addWorksheet(sheetName.slice(0, 31), {
-    views: [{ rightToLeft: true, state: "frozen", ySplit: title ? 2 : 1 }],
+    views: [{ rightToLeft: true, state: "frozen", ySplit: 1 + Number(Boolean(title)) + Number(Boolean(subtitle)) }],
   });
 
   if (title) {
@@ -23,6 +23,13 @@ export async function downloadXlsx({ fileName, sheetName = "تقرير", title, 
     cell.font = { bold: true, size: 13 };
     cell.alignment = { horizontal: "center", vertical: "middle" };
     sheet.getRow(1).height = 24;
+  }
+
+  if (subtitle) {
+    const row = sheet.addRow([subtitle]);
+    sheet.mergeCells(row.number, 1, row.number, columns.length);
+    row.getCell(1).alignment = { horizontal: "right", vertical: "middle", wrapText: true };
+    row.height = 32;
   }
 
   const headerRow = sheet.addRow(columns.map((c) => c.header));

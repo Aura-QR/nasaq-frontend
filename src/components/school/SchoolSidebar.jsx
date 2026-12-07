@@ -18,6 +18,7 @@ import {
   LibraryBooksRounded,
   LocalOfferRounded,
   LaptopChromebookRounded,
+  BarChartRounded,
   CheckroomRounded,
   LogoutRounded,
   MenuBookRounded,
@@ -225,6 +226,12 @@ const NAVIGATION_SECTIONS = [
         label: "التعليم عن بُعد",
         path: "/school/remote-learning",
         icon: <LaptopChromebookRounded />,
+        allowedRoles: [ROLES.OWNER, ROLES.MANAGER, ROLES.SUPERVISOR],
+      },
+      {
+        label: "إحصائيات المنصة",
+        path: "/school/platform-stats",
+        icon: <BarChartRounded />,
         allowedRoles: [ROLES.OWNER, ROLES.MANAGER, ROLES.SUPERVISOR],
       },
       {

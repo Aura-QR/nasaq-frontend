@@ -30,6 +30,7 @@ import {
   AssignmentTurnedInRounded,
   TaskAltRounded,
   LaptopChromebookRounded,
+  BarChartRounded,
   AccountCircleRounded,
   DirectionsBus,
   ExpandLess,
@@ -502,6 +503,13 @@ const Sidebar = ({ active, setActive }) => {
             Icon: LaptopChromebookRounded,
             iconType: "mui",
             to: "/school/remote-learning",
+            show: canManageSchoolSettings,
+          },
+          {
+            name: "إحصائيات المنصة",
+            Icon: BarChartRounded,
+            iconType: "mui",
+            to: "/school/platform-stats",
             show: canManageSchoolSettings,
           },
           {
