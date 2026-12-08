@@ -26,6 +26,7 @@ const remoteMetrics = {
   remote: "تعليم عن بُعد",
   days: "الأيام",
   lessons: "عدد الحصص",
+  remoteLessons: "الحصص عن بُعد",
   lessonsWithLink: "الحصص التي بها رابط",
   teachersExpected: "المعلمات المتوقع حضورهن",
   teacherDaysExpected: "أيام الحضور المتوقعة",
@@ -61,7 +62,7 @@ export const metricViews = {
   },
   lessons: {
     label: "الحصص",
-    keys: ["remote", "days", "lessons", "lessonsWithLink"],
+    keys: ["remote", "days", "lessons", "remoteLessons", "lessonsWithLink"],
   },
   attendance: {
     label: "الحضور",
