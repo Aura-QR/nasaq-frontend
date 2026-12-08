@@ -81,6 +81,8 @@ function RemoteSummary({ summary }) {
       details: [
         ["حضور المعلمات", formatRate(summary.teacherAttendanceRate)],
         ["أيام حضور المعلمات", value("teacherDaysCheckedIn") + " من " + value("teacherDaysExpected")],
+        ...(summary.teacherDaysAbsentExcused == null ? [] : [["غياب بعذر", value("teacherDaysAbsentExcused")]]),
+        ...(summary.teacherDaysAbsentUnexcused == null ? [] : [["غياب بدون عذر", value("teacherDaysAbsentUnexcused")]]),
         ["تسجيل الحضور عن بُعد", value("remoteCheckIns")],
       ],
     },
