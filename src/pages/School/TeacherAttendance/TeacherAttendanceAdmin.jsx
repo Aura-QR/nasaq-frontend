@@ -52,6 +52,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
 import { downloadXlsx, minutesToHours } from "@/utils/exportXlsx";
+import { toArabicDigits } from "@/utils/arabicDigits";
 
 
 import Container from "@/components/Container/Container";
@@ -408,6 +409,14 @@ const getRecordId = (record) => normalizeId(record);
 const isFailed = (response) =>
   response?.status === false || Number(response?.statusCode) >= 400;
 
+const hasEarlyLeaveBreakdown = (row) =>
+  row?.daysLeftEarlyApproved != null &&
+  row?.daysLeftEarlyUnapproved != null;
+
+const hasEarlyLeaveMinutesBreakdown = (row) =>
+  row?.earlyLeaveMinutesApproved != null &&
+  row?.earlyLeaveMinutesUnapproved != null;
+
 const isValidSchoolLocation = (location) => {
   const latitude = Number(location?.lat);
   const longitude = Number(location?.lng);
@@ -724,6 +733,21 @@ const TeacherAttendanceAdmin = () => {
             totals.daysLate + (Number(row?.daysLate) || 0),
           daysLeftEarly:
             totals.daysLeftEarly + (Number(row?.daysLeftEarly) || 0),
+          daysLeftEarlyApproved:
+            totals.daysLeftEarlyApproved +
+            (Number(row?.daysLeftEarlyApproved) || 0),
+          daysLeftEarlyUnapproved:
+            totals.daysLeftEarlyUnapproved +
+            (Number(row?.daysLeftEarlyUnapproved) || 0),
+          totalEarlyLeaveMinutes:
+            totals.totalEarlyLeaveMinutes +
+            (Number(row?.totalEarlyLeaveMinutes) || 0),
+          earlyLeaveMinutesApproved:
+            totals.earlyLeaveMinutesApproved +
+            (Number(row?.earlyLeaveMinutesApproved) || 0),
+          earlyLeaveMinutesUnapproved:
+            totals.earlyLeaveMinutesUnapproved +
+            (Number(row?.earlyLeaveMinutesUnapproved) || 0),
           daysMissingCheckOut:
             totals.daysMissingCheckOut +
             (Number(row?.daysMissingCheckOut) || 0),
@@ -736,6 +760,11 @@ const TeacherAttendanceAdmin = () => {
           totalLateMinutes: 0,
           daysLate: 0,
           daysLeftEarly: 0,
+          daysLeftEarlyApproved: 0,
+          daysLeftEarlyUnapproved: 0,
+          totalEarlyLeaveMinutes: 0,
+          earlyLeaveMinutesApproved: 0,
+          earlyLeaveMinutesUnapproved: 0,
           daysMissingCheckOut: 0,
         }
       ),
@@ -779,6 +808,10 @@ const TeacherAttendanceAdmin = () => {
    */
   const [exporting, setExporting] = useState(false);
   const exportSummary = useCallback(async () => {
+    const hasEarlyLeaveFields = sortedSummaryRows.some(hasEarlyLeaveBreakdown);
+    const hasEarlyLeaveMinutesFields = sortedSummaryRows.some(
+      hasEarlyLeaveMinutesBreakdown
+    );
     const rows = sortedSummaryRows.map((row) => ({
       teacher: row?.teacherName || "معلم",
       status: row?.teacherDeleted ? "محذوف" : "حالي",
@@ -794,7 +827,19 @@ const TeacherAttendanceAdmin = () => {
       lateDays: Number(row?.daysLate) || 0,
       lateTime: minutesToHours(row?.totalLateMinutes),
       earlyDays: Number(row?.daysLeftEarly) || 0,
+      earlyDaysApproved: toArabicDigits(
+        Number(row?.daysLeftEarlyApproved) || 0
+      ),
+      earlyDaysUnapproved: toArabicDigits(
+        Number(row?.daysLeftEarlyUnapproved) || 0
+      ),
       earlyTime: minutesToHours(row?.totalEarlyLeaveMinutes),
+      earlyMinutesApproved: toArabicDigits(
+        Number(row?.earlyLeaveMinutesApproved) || 0
+      ),
+      earlyMinutesUnapproved: toArabicDigits(
+        Number(row?.earlyLeaveMinutesUnapproved) || 0
+      ),
       workTime: minutesToHours(row?.totalWorkMinutes),
       expectedTime: minutesToHours(row?.totalExpectedWorkMinutes),
       noCheckout: Number(row?.daysMissingCheckOut) || 0,
@@ -815,7 +860,22 @@ const TeacherAttendanceAdmin = () => {
       { header: "أيام التأخير", key: "lateDays" },
       { header: "مجموع التأخير (ساعة:دقيقة)", key: "lateTime", width: 16 },
       { header: "أيام الخروج المبكر", key: "earlyDays" },
+      ...(hasEarlyLeaveFields
+        ? [
+            { header: "خروج مبكر بإذن", key: "earlyDaysApproved" },
+            { header: "خروج مبكر بدون إذن", key: "earlyDaysUnapproved" },
+          ]
+        : []),
       { header: "مجموع الخروج المبكر (ساعة:دقيقة)", key: "earlyTime", width: 18 },
+      ...(hasEarlyLeaveMinutesFields
+        ? [
+            { header: "دقائق الخروج المبكر بإذن", key: "earlyMinutesApproved" },
+            {
+              header: "دقائق الخروج المبكر بدون إذن",
+              key: "earlyMinutesUnapproved",
+            },
+          ]
+        : []),
       { header: "ساعات العمل الفعلية", key: "workTime", width: 14 },
       { header: "ساعات العمل المطلوبة", key: "expectedTime", width: 14 },
       { header: "أيام بدون تسجيل انصراف", key: "noCheckout" },
@@ -1563,7 +1623,37 @@ const TeacherAttendanceAdmin = () => {
         ["الغياب بغير عذر", overview?.totalAbsentUnexcused, overview?.totalAbsentDays != null ? `من أصل ${overview.totalAbsentDays} يوم غياب` : null],
         ["بلوغ حد الغياب", overview?.overLimitCount, overview?.teacherAbsenceAlertDays === null ? "لم يُحدَّد حد غياب المعلمين في الإعدادات" : null]
       ]} />
-      <Typography variant="body2">حضور كامل: {overview?.perfectAttendanceCount ?? "—"} · أيام الحضور: {summaryTotals.daysPresent} · أيام التأخير: {summaryTotals.daysLate} · المعلمون: {summaryTotalTeachers}</Typography>
+      <Typography variant="body2">
+        حضور كامل: {overview?.perfectAttendanceCount ?? "—"} · أيام الحضور:{" "}
+        {summaryTotals.daysPresent} · أيام التأخير: {summaryTotals.daysLate}
+        {((overview?.totalLeftEarlyApproved != null &&
+          overview?.totalLeftEarlyUnapproved != null) ||
+          summaryRows.some(hasEarlyLeaveBreakdown)) && (() => {
+          const useOverview =
+            overview?.totalLeftEarlyApproved != null &&
+            overview?.totalLeftEarlyUnapproved != null;
+          const approved = useOverview
+            ? Number(overview.totalLeftEarlyApproved) || 0
+            : summaryTotals.daysLeftEarlyApproved;
+          const unapproved = useOverview
+            ? Number(overview.totalLeftEarlyUnapproved) || 0
+            : summaryTotals.daysLeftEarlyUnapproved;
+          const total = useOverview
+            ? approved + unapproved
+            : summaryTotals.daysLeftEarly;
+          return (
+            <>
+              {" · "}
+              {toArabicDigits(
+                total > 0
+                  ? `الخروج المبكر: ${total} (بإذن ${approved} · بدون إذن ${unapproved})`
+                  : `الخروج المبكر: ${total}`
+              )}
+            </>
+          );
+        })()}
+        {" · "}المعلمون: {summaryTotalTeachers}
+      </Typography>
       {!!overview?.overLimit?.length && <Alert severity="warning">بلغ حد الغياب: {overview.overLimit.map(t => <Button key={t.teacherId} size="small" onClick={() => setTableTeacher(normalizeId(t.teacherId))}>{t.teacherName} ({t.daysAbsentUnexcused} أيام بغير عذر)</Button>)}</Alert>}
       {tableTeacher && <Button onClick={() => setTableTeacher("")}>إلغاء تصفية المعلم</Button>}
       {!!overview?.daily?.length && <Paper variant="outlined" sx={{ p: 2 }}><Typography fontWeight={800}>نسبة الحضور حسب اليوم (%)</Typography><Stack direction="row" gap={2} flexWrap="wrap" sx={{ mt: 0.5 }}><Typography variant="caption" sx={{ color: attendanceBand(95) }}>حضور 95% فأكثر</Typography><Typography variant="caption" sx={{ color: attendanceBand(0) }}>حضور أقل من 95%</Typography></Stack><Box sx={{ overflowX: "auto" }}><Box sx={{ display: "flex", alignItems: "end", gap: 1, minWidth: Math.max(300, overview.daily.length * 42) }}>{overview.daily.map(d => <Tooltip key={d.date} title={`${d.date} · الحضور ${d.present}/${d.expected} · التأخير ${d.late} · الغياب ${d.absent ?? "—"} · بعذر ${d.absentExcused ?? "—"} · الانضباط ${pct(d.punctualityRate)} · الحضور ${pct(d.attendanceRate)} · نسبة الغياب ${pct(d.absenceRate)}`}><Box component="button" aria-label={`${d.date} ${pct(d.attendanceRate)}`} onClick={() => { setDailyDate(d.date); setPage(1); setTab(1); }} sx={{ cursor: "pointer", border: 0, bgcolor: "transparent", flex: 1, minWidth: 34, p: 0 }}><Box sx={{ height: 125, display: "flex", alignItems: "end" }}><Box sx={{ width: "100%", height: `${d.attendanceRate ?? 0}%`, minHeight: 2, bgcolor: attendanceBand(d.attendanceRate), borderRadius: "4px 4px 0 0" }} /></Box><Typography variant="caption">{d.date.slice(5)}</Typography></Box></Tooltip>)}</Box></Box></Paper>}
@@ -1709,10 +1799,40 @@ const TeacherAttendanceAdmin = () => {
                         {formatMinutes(Number(row?.totalLateMinutes) || 0)}
                       </TableCell>
                       <TableCell align="center">
-                        {Number(row?.daysLeftEarly) || 0}
+                        <Box>{Number(row?.daysLeftEarly) || 0}</Box>
+                        {Number(row?.daysLeftEarly) > 0 &&
+                          hasEarlyLeaveBreakdown(row) && (
+                            <Typography
+                              variant="caption"
+                              component="div"
+                              color="text.secondary"
+                              sx={{ whiteSpace: "nowrap", mt: 0.25 }}
+                            >
+                              {toArabicDigits(
+                                `بإذن ${Number(row.daysLeftEarlyApproved) || 0} · بدون إذن ${Number(row.daysLeftEarlyUnapproved) || 0}`
+                              )}
+                            </Typography>
+                          )}
                       </TableCell>
                       <TableCell align="center">
-                        {formatMinutes(Number(row?.totalEarlyLeaveMinutes) || 0)}
+                        <Box>
+                          {formatMinutes(
+                            Number(row?.totalEarlyLeaveMinutes) || 0
+                          )}
+                        </Box>
+                        {Number(row?.daysLeftEarly) > 0 &&
+                          hasEarlyLeaveMinutesBreakdown(row) && (
+                            <Typography
+                              variant="caption"
+                              component="div"
+                              color="text.secondary"
+                              sx={{ whiteSpace: "nowrap", mt: 0.25 }}
+                            >
+                              {toArabicDigits(
+                                `بإذن ${formatMinutes(Number(row.earlyLeaveMinutesApproved) || 0)} · بدون إذن ${formatMinutes(Number(row.earlyLeaveMinutesUnapproved) || 0)}`
+                              )}
+                            </Typography>
+                          )}
                       </TableCell>
 
                       <TableCell align="right">
