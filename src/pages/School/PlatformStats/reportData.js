@@ -122,7 +122,12 @@ export async function fetchPlatformReport(tab, params, signal) {
   if (!formatDate(data?.from) || !formatDate(data?.to)) {
     throw new Error("تعذر قراءة فترة التقرير");
   }
-  const period = { from: data.from, to: data.to, termName: data.termName };
+  const period = {
+    from: data.from,
+    to: data.to,
+    termName: data.termName,
+    ...(tab === "remote" ? { countedTo: data.countedTo ?? null } : {}),
+  };
   if (tab === "preparation") {
     if (!Array.isArray(data.rows)) throw new Error("تعذر قراءة بيانات تحضير المعلمات");
     return { period, teachers: data.rows };

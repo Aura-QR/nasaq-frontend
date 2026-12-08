@@ -21,6 +21,7 @@ import {
   breakdowns, displayCell, fetchPlatformReport, formatDate, formatRate, formatValue,
   metricViews, monthRange, preparationTable, remoteTable, statuses,
 } from "./reportData";
+import { countedNote } from "./countedNote";
 import "./platformStats.css";
 
 const title = "إحصائيات المنصة";
@@ -33,6 +34,12 @@ const periods = {
   custom: "فترة مخصصة",
 };
 const getId = (item) => item._id ?? item.id;
+const localTodayIso = () => {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${now.getFullYear()}-${month}-${day}`;
+};
 const optionsFrom = (result, key) => {
   if (result.status === false) throw new Error(result.message);
   const data = result.data;
@@ -257,6 +264,14 @@ export default function PlatformStats() {
   const report = activeResult?.report;
   const range = report ? "من " + formatDate(report.period.from) + " إلى " + formatDate(report.period.to) : "";
   const isPreparation = tab === "preparation";
+  const partialNote = !isPreparation && report ? countedNote(report.period, localTodayIso()) : null;
+  const countedNoteText = !partialNote
+    ? ""
+    : partialNote.kind === "none"
+      ? "لم ينتهِ أي يوم دراسي في هذه الفترة بعد"
+      : formatDate(partialNote.date)
+        ? "الفترة لم تنتهِ بعد، والأرقام تشمل الأيام المنتهية فقط · آخر يوم محسوب: " + formatDate(partialNote.date)
+        : "";
   const emptyRemote = tab === "remote" && scope === "remote" && report?.summary.days === 0;
   const teachers = report?.teachers ?? [];
   const selectedTeacher = teachers.find((teacher) => teacher.teacherId === teacherId);
@@ -291,11 +306,12 @@ export default function PlatformStats() {
         : [scope === "all" ? allDays : "أيام التعليم عن بُعد فقط",
           stages.find((stage) => getId(stage) === stageId)?.name ?? "جميع المراحل",
           breakdowns[breakdown].label, metricViews[metricView].label].join(" · ");
+      const subtitle = [filters, countedNoteText].filter(Boolean).join(" · ");
       await downloadXlsx({
         fileName: title + " - " + tabs[tab],
         sheetName: tabs[tab],
         title: reportTitle,
-        subtitle: toArabicDigits(filters),
+        subtitle: toArabicDigits(subtitle),
         columns: table.columns,
         rows: rows.map((row) => Object.fromEntries(table.columns.map(({ key }) =>
           [key, key === "specialization" && row[key] == null ? "" : displayCell(key, row[key])]))),
@@ -406,9 +422,14 @@ export default function PlatformStats() {
             )}
             {!isPreparation && stagesError && <Alert severity="error">{stagesError}</Alert>}
             {range && (
-              <Stack direction="row" alignItems="center" gap={0.75} color="text.secondary">
-                <CalendarMonthOutlined fontSize="small" />
-                <Typography variant="body2">{range}</Typography>
+              <Stack spacing={0.25}>
+                <Stack direction="row" alignItems="center" gap={0.75} color="text.secondary">
+                  <CalendarMonthOutlined fontSize="small" />
+                  <Typography variant="body2">{range}</Typography>
+                </Stack>
+                {countedNoteText && (
+                  <Typography variant="caption" color="text.secondary">{countedNoteText}</Typography>
+                )}
               </Stack>
             )}
           </Stack>
@@ -438,6 +459,9 @@ export default function PlatformStats() {
                 <Typography>{toArabicDigits(schoolName)}</Typography>
                 <Typography component="h1" variant="h5">{title} — {tabs[tab]}</Typography>
                 <Typography>{range}</Typography>
+                {countedNoteText && (
+                  <Typography variant="caption" color="text.secondary">{countedNoteText}</Typography>
+                )}
               </div>
               {emptyRemote ? (
                 <ReportStatus heading="لا توجد أيام تعليم عن بُعد في هذه الفترة"

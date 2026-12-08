@@ -398,6 +398,10 @@ const MyFinancialSummary = () => {
       enrolled: false,
     };
 
+  const busStopped =
+    !bus?.enrolled &&
+    numberOf(bus?.totalPaid) > 0;
+
   const trips =
     Array.isArray(
       financialSummary?.trips
@@ -602,6 +606,8 @@ const MyFinancialSummary = () => {
             subtitle={
               bus?.enrolled
                 ? "تفاصيل الاشتراك والمدفوعات"
+                : busStopped
+                ? "الاشتراك متوقف"
                 : "لا يوجد اشتراك حالي"
             }
             icon={DirectionsBusRounded}
@@ -632,6 +638,8 @@ const MyFinancialSummary = () => {
                     ) ||
                     "ذهاب وعودة"
                   }`
+                : busStopped
+                ? "الاشتراك في خدمة الباص متوقف، والمبلغ المدفوع محفوظ"
                 : "لم يتم الاشتراك في خدمة الباص"
             }
           />
