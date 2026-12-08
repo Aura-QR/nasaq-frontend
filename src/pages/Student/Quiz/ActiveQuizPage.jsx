@@ -25,6 +25,7 @@ import Back from "@/components/Back/Back";
 
 import {
   gradeStudentExam,
+  saveStudentExamAnswers,
   startStudentExam,
 } from "@/APIs/student";
 
@@ -38,9 +39,39 @@ import {
   extractGradeResult,
   formatTime,
   getExamTypeLabel,
+  isExamClosedSaveError,
   isGradeResponse,
+  isRetryableSaveError,
+  mergeRestoredAnswers,
   normalizeStartedExam,
+  serializeSubmitPayload,
 } from "./quizUtils";
+
+const AUTOSAVE_DEBOUNCE_MS = 3000;
+const AUTOSAVE_RETRY_MS = 10000;
+
+const readLocalDraft = (storageKey, examId) => {
+  try {
+    const raw = storageKey
+      ? localStorage.getItem(storageKey)
+      : sessionStorage.getItem(`quiz_answers_${examId}`);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? parsed
+      : {};
+  } catch {
+    return {};
+  }
+};
+
+const clearLocalDraft = (storageKey, examId) => {
+  try {
+    if (storageKey) localStorage.removeItem(storageKey);
+    sessionStorage.removeItem(`quiz_answers_${examId}`);
+  } catch {
+    // Ignore
+  }
+};
 
 
 const ActiveQuizPage = () => {
@@ -87,8 +118,7 @@ const ActiveQuizPage = () => {
   ] = useState(0);
 
 
-  // Keep drafts across tab/browser restarts, scoped to the signed-in student.
-  // This is a local draft only; syncing across devices requires a backend API.
+  // Keep drafts across tab/browser restarts as an offline fallback alongside server autosave.
   const answerStorageKey = useMemo(() => {
     try {
       const stored = JSON.parse(localStorage.getItem("user") || "null");
@@ -103,21 +133,7 @@ const ActiveQuizPage = () => {
 
   const [answers, setAnswers] = useState({});
   const [draftLoaded, setDraftLoaded] = useState(false);
-
-  useEffect(() => {
-    setDraftLoaded(false);
-    try {
-      const raw = answerStorageKey
-        ? localStorage.getItem(answerStorageKey)
-        : sessionStorage.getItem(`quiz_answers_${examId}`);
-      const parsed = raw ? JSON.parse(raw) : {};
-      setAnswers(parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {});
-    } catch {
-      setAnswers({});
-    }
-    setDraftLoaded(true);
-  }, [answerStorageKey, examId]);
-
+  const [saveStatus, setSaveStatus] = useState("idle");
 
   const [
     isSubmitting,
@@ -141,6 +157,21 @@ const ActiveQuizPage = () => {
   const submittedRef =
     useRef(false);
 
+  const examReadyRef = useRef(false);
+  const examQuestionsRef = useRef([]);
+  const answersRef = useRef({});
+  const lastSavedKeyRef = useRef("");
+  const inFlightRef = useRef(false);
+  const stoppedSavingRef = useRef(false);
+  const debounceTimerRef = useRef(null);
+  const retryTimerRef = useRef(null);
+  const mountedRef = useRef(true);
+  const examMetaRef = useRef({
+    examTitle: "",
+    examType: stateExamType,
+  });
+  const flushSaveRef = useRef(() => {});
+
 
   useEffect(() => {
     isSubmittingRef.current =
@@ -153,12 +184,182 @@ const ActiveQuizPage = () => {
       submitted;
   }, [submitted]);
 
+  const clearSaveTimers = () => {
+    if (debounceTimerRef.current) {
+      window.clearTimeout(debounceTimerRef.current);
+      debounceTimerRef.current = null;
+    }
+    if (retryTimerRef.current) {
+      window.clearTimeout(retryTimerRef.current);
+      retryTimerRef.current = null;
+    }
+  };
+
+  const flushSave = async ({ keepalive = false } = {}) => {
+    if (
+      !examReadyRef.current ||
+      submittedRef.current ||
+      stoppedSavingRef.current ||
+      isSubmittingRef.current
+    ) {
+      return;
+    }
+
+    const payload = buildSubmitPayload(
+      examQuestionsRef.current,
+      answersRef.current
+    );
+    const payloadKey = JSON.stringify(payload);
+
+    if (payloadKey === lastSavedKeyRef.current) {
+      clearSaveTimers();
+      if (mountedRef.current) {
+        setSaveStatus((prev) => (prev === "failed" ? "saved" : prev));
+      }
+      return;
+    }
+
+    if (inFlightRef.current) {
+      return;
+    }
+
+    clearSaveTimers();
+    inFlightRef.current = true;
+    if (mountedRef.current) {
+      setSaveStatus("saving");
+    }
+
+    const response = await saveStudentExamAnswers(examId, payload, {
+      keepalive,
+    });
+
+    inFlightRef.current = false;
+
+    if (submittedRef.current || stoppedSavingRef.current) {
+      return;
+    }
+
+    if (response && response.status !== false) {
+      lastSavedKeyRef.current = payloadKey;
+
+      const latestKey = serializeSubmitPayload(
+        examQuestionsRef.current,
+        answersRef.current
+      );
+      if (latestKey !== lastSavedKeyRef.current) {
+        flushSaveRef.current({
+          keepalive:
+            !mountedRef.current ||
+            document.visibilityState === "hidden",
+        });
+      } else if (mountedRef.current) {
+        setSaveStatus("saved");
+      }
+      return;
+    }
+
+    if (isExamClosedSaveError(response)) {
+      stoppedSavingRef.current = true;
+      submittedRef.current = true;
+      clearSaveTimers();
+      clearLocalDraft(answerStorageKey, examId);
+
+      if (mountedRef.current) {
+        setSubmitted(true);
+        toast.info(response.message, {
+          toastId: `exam-closed-${examId}`,
+        });
+
+        const gradePath = location.pathname.replace(
+          /\/[^/]+$/,
+          "/grade"
+        );
+        navigate(gradePath, {
+          replace: true,
+          state: {
+            isTimeUp: String(response.message || "").includes(
+              "انتهى وقت الامتحان"
+            ),
+            questions: examQuestionsRef.current,
+            answers: answersRef.current,
+            examTitle: examMetaRef.current.examTitle,
+            examType: examMetaRef.current.examType,
+          },
+        });
+      }
+      return;
+    }
+
+    if (mountedRef.current) {
+      setSaveStatus("failed");
+    }
+
+    if (mountedRef.current && isRetryableSaveError(response)) {
+      const latestKey = serializeSubmitPayload(
+        examQuestionsRef.current,
+        answersRef.current
+      );
+      if (
+        latestKey !== lastSavedKeyRef.current &&
+        !retryTimerRef.current
+      ) {
+        retryTimerRef.current = window.setTimeout(() => {
+          retryTimerRef.current = null;
+          flushSaveRef.current();
+        }, AUTOSAVE_RETRY_MS);
+      }
+    }
+  };
+
+  flushSaveRef.current = flushSave;
+
+  const scheduleDebouncedSave = () => {
+    if (
+      !examReadyRef.current ||
+      submittedRef.current ||
+      stoppedSavingRef.current ||
+      isSubmittingRef.current
+    ) {
+      return;
+    }
+    clearSaveTimers();
+    debounceTimerRef.current = window.setTimeout(() => {
+      debounceTimerRef.current = null;
+      flushSaveRef.current();
+    }, AUTOSAVE_DEBOUNCE_MS);
+  };
+
+  const handleAnswerChange = (questionId, value) => {
+    if (
+      !questionId ||
+      submittedRef.current ||
+      stoppedSavingRef.current
+    ) {
+      return;
+    }
+    const next = {
+      ...answersRef.current,
+      [questionId]: value,
+    };
+    answersRef.current = next;
+    setAnswers(next);
+    scheduleDebouncedSave();
+  };
+
 
   // =========================================
   // Start / Resume Exam
   // =========================================
 
   useEffect(() => {
+    let cancelled = false;
+    examReadyRef.current = false;
+    stoppedSavingRef.current = false;
+    inFlightRef.current = false;
+    clearSaveTimers();
+    setDraftLoaded(false);
+    setSaveStatus("idle");
+
     const initExam = async () => {
       setLoadingExam(true);
 
@@ -168,9 +369,12 @@ const ActiveQuizPage = () => {
           examId
         );
 
+      if (cancelled) return;
+
 
       if (
         !response ||
+        response.status === false ||
         typeof response ===
           "string"
       ) {
@@ -178,7 +382,8 @@ const ActiveQuizPage = () => {
           typeof response ===
             "string"
             ? response
-            : "حدث خطأ أثناء تحميل الاختبار"
+            : response?.message ||
+              "حدث خطأ أثناء تحميل الاختبار"
         );
 
 
@@ -225,6 +430,39 @@ const ActiveQuizPage = () => {
       }
 
 
+      const localDraft = readLocalDraft(
+        answerStorageKey,
+        examId
+      );
+      const {
+        merged,
+        differsFromServer,
+        serverPayloadKey,
+      } = mergeRestoredAnswers(
+        normalized.savedAnswers,
+        localDraft,
+        normalized.questions
+      );
+
+      examQuestionsRef.current = normalized.questions;
+      answersRef.current = merged;
+      lastSavedKeyRef.current = serverPayloadKey;
+      const resolvedType = normalized.examType || stateExamType;
+      examMetaRef.current = {
+        examType: resolvedType,
+        examTitle:
+          location.state?.examTitle ||
+          (resolvedType === "final"
+            ? "الاختبار النهائي"
+            : resolvedType === "assignment"
+            ? "الواجب"
+            : "الكويز"),
+      };
+      examReadyRef.current = true;
+
+      setAnswers(merged);
+      setDraftLoaded(true);
+
       setStartedExam(
         normalized
       );
@@ -238,12 +476,67 @@ const ActiveQuizPage = () => {
 
 
       setLoadingExam(false);
+
+      if (differsFromServer) {
+        flushSaveRef.current();
+      }
     };
 
 
     initExam();
 
+    return () => {
+      cancelled = true;
+    };
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [examId]);
+
+
+  // =========================================
+  // Save on tab hide, reconnect, and unmount
+  // =========================================
+  useEffect(() => {
+    mountedRef.current = true;
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "hidden") {
+        flushSaveRef.current({ keepalive: true });
+      }
+    };
+
+    const handleOnline = () => {
+      flushSaveRef.current();
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("online", handleOnline);
+
+    return () => {
+      mountedRef.current = false;
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibilityChange
+      );
+      window.removeEventListener("online", handleOnline);
+      clearSaveTimers();
+
+      if (
+        examReadyRef.current &&
+        !submittedRef.current &&
+        !stoppedSavingRef.current &&
+        !isSubmittingRef.current
+      ) {
+        const payload = buildSubmitPayload(
+          examQuestionsRef.current,
+          answersRef.current
+        );
+        const key = JSON.stringify(payload);
+        if (key !== lastSavedKeyRef.current && !inFlightRef.current) {
+          saveStudentExamAnswers(examId, payload, { keepalive: true });
+        }
+      }
+    };
   }, [examId]);
 
 
@@ -288,6 +581,11 @@ const ActiveQuizPage = () => {
         ? "الواجب"
         : "الكويز"
     );
+
+  examMetaRef.current = {
+    examTitle,
+    examType,
+  };
 
 
   // =========================================
@@ -374,6 +672,7 @@ const ActiveQuizPage = () => {
         true;
 
       setIsSubmitting(true);
+      clearSaveTimers();
 
 
       const payload =
@@ -407,18 +706,15 @@ const ActiveQuizPage = () => {
           );
 
 
+        stoppedSavingRef.current =
+          true;
+
         submittedRef.current =
           true;
 
         setSubmitted(true);
-
-
-        try {
-          if (answerStorageKey) localStorage.removeItem(answerStorageKey);
-          sessionStorage.removeItem(`quiz_answers_${examId}`);
-        } catch {
-          // Ignore
-        }
+        clearSaveTimers();
+        clearLocalDraft(answerStorageKey, examId);
 
 
         const gradePath =
@@ -465,6 +761,15 @@ const ActiveQuizPage = () => {
           false;
 
         setIsSubmitting(false);
+
+        if (
+          serializeSubmitPayload(
+            examQuestionsRef.current,
+            answersRef.current
+          ) !== lastSavedKeyRef.current
+        ) {
+          scheduleDebouncedSave();
+        }
       }
     };
 
@@ -517,9 +822,13 @@ const ActiveQuizPage = () => {
 
 
   const answeredCount =
-    Object.keys(
-      answers
-    ).length;
+    examQuestions.filter((question) => {
+      const answer = answers[question.id];
+      return (
+        typeof answer === "string" &&
+        answer.trim() !== ""
+      );
+    }).length;
 
 
   const progressPercent =
@@ -609,28 +918,50 @@ const ActiveQuizPage = () => {
             </div>
 
 
-            <span
-              className={`
-                inline-flex
-                items-center
-                gap-2
-                rounded-full
-                px-3
-                py-1.5
-                text-sm
-                font-bold
-                border
-                ${timerColorClass}
-              `}
-            >
+            <div className="flex flex-wrap items-center gap-3">
 
-              <AccessTime className="text-base" />
-
-              {formatTime(
-                remainingSeconds
+              {saveStatus !== "idle" && (
+                <span
+                  role="status"
+                  aria-live="polite"
+                  className={`text-xs ${
+                    saveStatus === "failed"
+                      ? "text-amber-600 font-medium"
+                      : "text-gray-500"
+                  }`}
+                >
+                  {saveStatus === "saving"
+                    ? "جارٍ الحفظ…"
+                    : saveStatus === "saved"
+                    ? "تم حفظ الإجابات"
+                    : "لم تُحفظ الإجابات بعد، وستُعاد المحاولة تلقائيًا"}
+                </span>
               )}
 
-            </span>
+              <span
+                className={`
+                  inline-flex
+                  items-center
+                  gap-2
+                  rounded-full
+                  px-3
+                  py-1.5
+                  text-sm
+                  font-bold
+                  border
+                  ${timerColorClass}
+                `}
+              >
+
+                <AccessTime className="text-base" />
+
+                {formatTime(
+                  remainingSeconds
+                )}
+
+              </span>
+
+            </div>
 
           </div>
 
@@ -673,7 +1004,7 @@ const ActiveQuizPage = () => {
           </h3>
 
 
-          {currentQuestion?.type === "essay" && <div><textarea className="w-full border rounded-xl p-3" rows={6} maxLength={5000} value={answers[currentQuestion.id] || ""} onChange={e => setAnswers(previous => ({ ...previous, [currentQuestion.id]: e.target.value }))} /><p>{(answers[currentQuestion.id] || "").length} / 5000</p></div>}
+          {currentQuestion?.type === "essay" && <div><textarea className="w-full border rounded-xl p-3" rows={6} maxLength={5000} value={answers[currentQuestion.id] || ""} onChange={e => handleAnswerChange(currentQuestion.id, e.target.value)} /><p>{(answers[currentQuestion.id] || "").length} / 5000</p></div>}
           <div className="grid grid-cols-1 gap-3">
 
             {(
@@ -695,16 +1026,10 @@ const ActiveQuizPage = () => {
                     type="button"
 
                     onClick={() =>
-                      setAnswers(
-                        (
-                          previous
-                        ) => ({
-                          ...previous,
-
-                          [currentQuestion
-                            ?.id]:
-                            choice,
-                        })
+                      handleAnswerChange(
+                        currentQuestion
+                          ?.id,
+                        choice
                       )
                     }
 

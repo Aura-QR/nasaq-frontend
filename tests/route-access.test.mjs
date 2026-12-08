@@ -59,7 +59,10 @@ test('all teacher sidebar links resolve to declared teacher routes', () => {
   const sidebar = readFileSync(new URL('../src/components/Sidebar/Sidebar.jsx', import.meta.url), 'utf8');
   const teacherSection = sidebar.slice(sidebar.indexOf('    if (isTeacher) {'), sidebar.indexOf('    return baseCategories;'));
   const destinations = [...teacherSection.matchAll(/to:\s*"([^"]+)"/g)].map((match) => match[1]);
-  const router = readFileSync(new URL('../src/app/AppRouter.jsx', import.meta.url), 'utf8');
+  const router = [
+    readFileSync(new URL('../src/app/AppRouter.jsx', import.meta.url), 'utf8'),
+    readFileSync(new URL('../src/routes/index.jsx', import.meta.url), 'utf8'),
+  ].join('\n');
   const teacherRoutes = [...router.matchAll(/path="(\/teacher[^"]*)"/g)].map((match) => ({ path: match[1] }));
   assert.ok(destinations.length > 0);
   for (const destination of destinations) {

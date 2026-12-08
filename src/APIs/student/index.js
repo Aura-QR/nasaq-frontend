@@ -1,4 +1,9 @@
-﻿import { api } from "../Axios";
+import {
+  API_BASE_URL,
+  api,
+  isSessionExpiring,
+} from "../Axios";
+import { getAuthToken } from "@/shared/auth/session";
 
 // =====================================================
 // HELPERS
@@ -315,6 +320,88 @@ export const startStudentExam = async (
     );
   }
 };
+
+// =====================================================
+// SAVE EXAM ANSWERS DRAFT
+// PUT /exams/:examId/answers
+// =====================================================
+
+export const saveStudentExamAnswers =
+  async (
+    examId,
+    data,
+    { keepalive = false } = {}
+  ) => {
+    try {
+      if (!examId) {
+        return {
+          status: false,
+          message:
+            "معرّف الاختبار مطلوب",
+        };
+      }
+
+      if (
+        keepalive &&
+        typeof fetch === "function" &&
+        !isSessionExpiring()
+      ) {
+        const body = JSON.stringify(data);
+        // Browser keepalive requests are capped around 64 KB.
+        if (new Blob([body]).size <= 60000) {
+          const token = getAuthToken();
+          const headers = {
+            Accept: "application/json",
+            "Content-Type":
+              "application/json",
+          };
+          if (token) {
+            headers.Authorization = `Bearer ${token}`;
+          }
+
+          const res = await fetch(
+            `${API_BASE_URL}/exams/${examId}/answers`,
+            {
+              method: "PUT",
+              headers,
+              body,
+              keepalive: true,
+            }
+          );
+
+          const payload = await res
+            .json()
+            .catch(() => null);
+
+          if (!res.ok) {
+            return {
+              status: false,
+              message:
+                payload?.message ||
+                payload?.error ||
+                "تعذر حفظ الإجابات",
+              statusCode: res.status,
+            };
+          }
+
+          return payload ?? { status: true };
+        }
+      }
+
+      const response =
+        await api.put(
+          `/exams/${examId}/answers`,
+          data
+        );
+
+      return response.data;
+    } catch (err) {
+      return normalizeFailure(
+        err,
+        "تعذر حفظ الإجابات"
+      );
+    }
+  };
 
 // =====================================================
 // GRADE EXAM
