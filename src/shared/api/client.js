@@ -83,7 +83,22 @@ api.interceptors.request.use(
      * اللحظة — من useEffect يُعاد تشغيله أثناء الانتقال مثلًا — كان يعود
      * بـ 401 ويغذّي الدورة من جديد.
      */
-    if (sessionExpiryHandled) {
+    /*
+     * تسجيل الدخول نفسه لا يُحجب أبدًا. القفل يُرفع فقط بعد دخول ناجح، فلو
+     * حُجب الدخول لبقي المستخدم عالقًا: يحدث ذلك حين يصل 401 وهو في صفحة
+     * الدخول بالفعل (طلب معلّق رجع بعد الخروج مثلًا)، فلا تُعاد تحميل
+     * الصفحة ويبقى القفل. كان يرى «البيانات غير صحيحة» مع بيانات صحيحة،
+     * ولا يدخل إلا بعد تحديث الصفحة.
+     */
+    const isPublic =
+      isPublicRequest(
+        config.url
+      );
+
+    if (
+      sessionExpiryHandled &&
+      !isPublic
+    ) {
       return Promise.reject(
         new axios.Cancel(
           "session-expired"
@@ -91,10 +106,13 @@ api.interceptors.request.use(
       );
     }
 
-    // إشارة مشتركة، ليُلغي أول 401 كل ما هو معلّق دفعة واحدة.
-    config.signal =
-      config.signal ||
-      requestAbort.signal;
+    // إشارة مشتركة، ليُلغي أول 401 كل ما هو معلّق دفعة واحدة. لا تُعطى
+    // لطلبات الدخول: قد تكون الإشارة أُلغيت بالفعل، فيُلغى الطلب فور إرساله.
+    if (!isPublic) {
+      config.signal =
+        config.signal ||
+        requestAbort.signal;
+    }
 
     const token =
       getAuthToken();
