@@ -31,17 +31,12 @@ const remoteMetrics = {
   teachersExpected: "المعلمات المتوقع حضورهن",
   teacherDaysExpected: "أيام الحضور المتوقعة",
   teacherDaysCheckedIn: "أيام حضور المعلمات",
-<<<<<<< HEAD
   teacherDaysAbsentExcused: "أيام غياب المعلمات بعذر",
   teacherDaysAbsentUnexcused: "أيام غياب المعلمات بدون عذر",
   daysExpected: "أيام الحضور المتوقعة",
   daysCheckedIn: "أيام الحضور المسجّلة",
   daysAbsentExcused: "أيام الغياب بعذر",
   daysAbsentUnexcused: "أيام الغياب بدون عذر",
-=======
-  daysExpected: "أيام الحضور المتوقعة",
-  daysCheckedIn: "أيام الحضور المسجّلة",
->>>>>>> 14e9be0f6b7a0cd36c4662488e7cb7dec3e25a35
   remoteCheckIns: "مرات تسجيل الحضور عن بُعد",
   students: "عدد الطالبات",
   studentDays: "أيام الطالبات",
@@ -66,12 +61,8 @@ export const breakdowns = {
 export const metricViews = {
   overview: {
     label: "أهم المؤشرات",
-<<<<<<< HEAD
     keys: ["lessons", "lessonsWithLink", "teacherDaysCheckedIn", "teacherDaysAbsentExcused",
       "teacherDaysAbsentUnexcused", "daysCheckedIn",
-=======
-    keys: ["lessons", "lessonsWithLink", "teacherDaysCheckedIn", "daysCheckedIn",
->>>>>>> 14e9be0f6b7a0cd36c4662488e7cb7dec3e25a35
       "studentAttendanceRate", "participationRate", "homeworkSubmissions", "examAttempts"],
   },
   lessons: {
@@ -80,14 +71,9 @@ export const metricViews = {
   },
   attendance: {
     label: "الحضور",
-<<<<<<< HEAD
     keys: ["teachersExpected", "teacherDaysExpected", "teacherDaysCheckedIn", "teacherDaysAbsentExcused",
       "teacherDaysAbsentUnexcused", "daysExpected", "daysCheckedIn", "daysAbsentExcused", "daysAbsentUnexcused",
       "remoteCheckIns", "students", "studentDays", "studentAbsences", "studentAttendanceRate"],
-=======
-    keys: ["teachersExpected", "teacherDaysExpected", "teacherDaysCheckedIn", "daysExpected",
-      "daysCheckedIn", "remoteCheckIns", "students", "studentDays", "studentAbsences", "studentAttendanceRate"],
->>>>>>> 14e9be0f6b7a0cd36c4662488e7cb7dec3e25a35
   },
   engagement: {
     label: "التفاعل",
