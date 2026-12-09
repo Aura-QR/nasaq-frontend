@@ -238,9 +238,23 @@ export default function RemoteLearningAdmin() {
               <Stack key={t._id} direction={{ xs: "column", sm: "row" }} alignItems={{ sm: "center" }} gap={1}
                 sx={{ p: 1, borderRadius: "12px", border: "1px solid rgba(36,74,112,.06)" }}>
                 <Typography sx={{ fontSize: 13, fontWeight: 800, minWidth: 200 }}>{t.name}</Typography>
-                <TextField size="small" fullWidth placeholder="https://teams.microsoft.com/l/meetup-join/..." value={links[t._id] ?? ""}
-                  InputProps={{ readOnly: !permissions.edit }}
-                  onChange={(e) => setLinks((p) => ({ ...p, [t._id]: e.target.value }))} inputProps={{ dir: "ltr" }} />
+                {permissions.edit ? (
+                  <TextField size="small" fullWidth placeholder="https://teams.microsoft.com/l/meetup-join/..." value={links[t._id] ?? ""}
+                    onChange={(e) => setLinks((p) => ({ ...p, [t._id]: e.target.value }))} inputProps={{ dir: "ltr" }} />
+                ) : (
+                  <Typography
+                    dir={t.meetingUrl ? "ltr" : "rtl"}
+                    sx={{
+                      flex: 1,
+                      fontSize: 12.5,
+                      color: t.meetingUrl ? "text.primary" : "text.secondary",
+                      textAlign: t.meetingUrl ? "left" : "right",
+                      wordBreak: "break-all",
+                    }}
+                  >
+                    {t.meetingUrl || "بدون رابط"}
+                  </Typography>
+                )}
                 <Stack direction="row" gap={0.5}>
                   {t.meetingUrl && <Tooltip title="فتح الرابط"><IconButton component="a" href={t.meetingUrl} target="_blank" rel="noopener noreferrer"><LinkRounded /></IconButton></Tooltip>}
                   {permissions.edit && <Button size="small" variant="outlined" onClick={() => saveLink(t)} disabled={(links[t._id] ?? "") === (t.meetingUrl || "")}
