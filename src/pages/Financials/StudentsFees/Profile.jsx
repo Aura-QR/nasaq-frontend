@@ -665,6 +665,7 @@ const FinancialRecordProfilePage =
       idOf(
         financialRecord
           ?.academicYearId ||
+        requestedAcademicYearId ||
         cls?.academicYearId
       );
 
@@ -1309,6 +1310,11 @@ const FinancialRecordProfilePage =
           return;
         }
 
+        if (requestedAcademicYearId && academicYearId !== requestedAcademicYearId) {
+          toast.error("تعذر التحقق من سجل السنة الدراسية المحددة");
+          return;
+        }
+
         setAdditionalPayLoading(
           true
         );
@@ -1318,6 +1324,7 @@ const FinancialRecordProfilePage =
             studentId,
             selectedAdditionalFee.feeId,
             {
+              ...(academicYearId ? { academicYearId } : {}),
               amount,
               paidAt:
                 formData.paidAt,

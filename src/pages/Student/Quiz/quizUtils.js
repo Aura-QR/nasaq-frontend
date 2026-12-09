@@ -344,17 +344,6 @@ export const buildSubmitPayload = (
 // DRAFT SYNC & RESTORE HELPERS
 // =====================================================
 
-export const serializeSubmitPayload = (
-  examQuestions,
-  answers
-) =>
-  JSON.stringify(
-    buildSubmitPayload(
-      examQuestions,
-      answers
-    )
-  );
-
 export const normalizeSavedAnswers = (
   savedAnswers,
   examQuestions
@@ -392,66 +381,28 @@ export const normalizeSavedAnswers = (
   return map;
 };
 
-/**
- * Restore answers on exam open:
- * 1. Start from the server's savedAnswers.
- * 2. Overlay the local draft on top (newest on this device if a save failed).
- * 3. Keep only question IDs belonging to this exam.
- * Also reports whether the merged payload differs from what the server sent.
- */
-export const mergeRestoredAnswers = (
-  savedAnswers,
-  localDraft,
-  examQuestions
-) => {
-  const validIds = new Set(
-    (examQuestions || []).map((q) =>
-      String(q.id)
-    )
-  );
-  const serverMap =
-    normalizeSavedAnswers(
-      savedAnswers,
-      examQuestions
-    );
-  const merged = { ...serverMap };
+export function acknowledgeDraft(pending, sent) {
+  return Object.fromEntries(Object.entries(pending).filter(
+    ([id, edit]) => typeof edit?.revision === "string" && edit.revision !== sent[id]?.revision
+  ));
+}
 
-  if (
-    localDraft &&
-    typeof localDraft === "object" &&
-    !Array.isArray(localDraft)
-  ) {
-    for (const [rawId, value] of Object.entries(
-      localDraft
-    )) {
-      const id = String(rawId);
-      if (!validIds.has(id)) continue;
-      if (typeof value === "string") {
-        merged[id] = value;
-      }
-    }
+export function mergeRestoredAnswers(savedAnswers, localDraft, examQuestions) {
+  const server = normalizeSavedAnswers(savedAnswers, examQuestions);
+  const merged = { ...server };
+  const pending = {};
+
+  for (const { id } of examQuestions) {
+    const edit = localDraft?.[id];
+    if (typeof edit?.revision !== "string" || typeof edit.value !== "string") continue;
+    const submittedValue = edit.value.trim() ? edit.value : "";
+    if (submittedValue === (server[id] ?? "")) continue;
+    merged[id] = edit.value;
+    pending[id] = edit;
   }
 
-  const serverPayloadKey =
-    serializeSubmitPayload(
-      examQuestions,
-      serverMap
-    );
-  const mergedPayloadKey =
-    serializeSubmitPayload(
-      examQuestions,
-      merged
-    );
-
-  return {
-    merged,
-    differsFromServer:
-      mergedPayloadKey !==
-      serverPayloadKey,
-    serverPayloadKey,
-    mergedPayloadKey,
-  };
-};
+  return { merged, pending };
+}
 
 export const isExamClosedSaveError = (
   response

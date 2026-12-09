@@ -1,3 +1,5 @@
+import { useAuthUser } from "react-auth-kit";
+import { getStoredUser } from "@/shared/auth/session";
 import { toArabicDigits } from "@/utils/arabicDigits";
 import {
   useEffect,
@@ -34,6 +36,7 @@ import {
 } from "react-toastify";
 
 import {
+  acknowledgeDraft,
   buildSubmitPayload,
   computeInitialSeconds,
   extractGradeResult,
@@ -44,39 +47,35 @@ import {
   isRetryableSaveError,
   mergeRestoredAnswers,
   normalizeStartedExam,
-  serializeSubmitPayload,
 } from "./quizUtils";
 
 const AUTOSAVE_DEBOUNCE_MS = 3000;
 const AUTOSAVE_RETRY_MS = 10000;
 
-const readLocalDraft = (storageKey, examId) => {
+const readLocalDraft = (storageKey) => {
   try {
-    const raw = storageKey
-      ? localStorage.getItem(storageKey)
-      : sessionStorage.getItem(`quiz_answers_${examId}`);
-    const parsed = raw ? JSON.parse(raw) : {};
-    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
-      ? parsed
-      : {};
+    const parsed = storageKey ? JSON.parse(localStorage.getItem(storageKey)) : null;
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
   } catch {
     return {};
   }
 };
 
-const clearLocalDraft = (storageKey, examId) => {
+const writeLocalDraft = (storageKey, draft) => {
+  if (!storageKey) return;
   try {
-    if (storageKey) localStorage.removeItem(storageKey);
-    sessionStorage.removeItem(`quiz_answers_${examId}`);
+    if (Object.keys(draft).length) {
+      localStorage.setItem(storageKey, JSON.stringify(draft));
+    } else {
+      localStorage.removeItem(storageKey);
+    }
   } catch {
-    // Ignore
+    // Quiz submission remains available when browser storage is disabled.
   }
 };
 
-
-const ActiveQuizPage = () => {
-  const { examId } =
-    useParams();
+function ActiveQuizPage({ examId, legacyKey }) {
+  const pendingKey = legacyKey && legacyKey + "_pending_v1";
 
   const navigate =
     useNavigate();
@@ -118,21 +117,8 @@ const ActiveQuizPage = () => {
   ] = useState(0);
 
 
-  // Keep drafts across tab/browser restarts as an offline fallback alongside server autosave.
-  const answerStorageKey = useMemo(() => {
-    try {
-      const stored = JSON.parse(localStorage.getItem("user") || "null");
-      const user = stored?.student || stored?.profile || stored?.user ||
-        stored?.data?.student || stored?.data?.user || stored;
-      const userId = user?._id || user?.id || user?.studentId;
-      return userId ? `quiz_answers_${userId}_${examId}` : null;
-    } catch {
-      return null;
-    }
-  }, [examId]);
-
   const [answers, setAnswers] = useState({});
-  const [draftLoaded, setDraftLoaded] = useState(false);
+  const [legacyDraft, setLegacyDraft] = useState({});
   const [saveStatus, setSaveStatus] = useState("idle");
 
   const [
@@ -160,7 +146,9 @@ const ActiveQuizPage = () => {
   const examReadyRef = useRef(false);
   const examQuestionsRef = useRef([]);
   const answersRef = useRef({});
-  const lastSavedKeyRef = useRef("");
+  const pendingRef = useRef({});
+  const editSequenceRef = useRef(0);
+  const [draftInstance] = useState(() => Math.random().toString(36).slice(2));
   const inFlightRef = useRef(false);
   const stoppedSavingRef = useRef(false);
   const debounceTimerRef = useRef(null);
@@ -195,6 +183,11 @@ const ActiveQuizPage = () => {
     }
   };
 
+  const clearDrafts = () => {
+    writeLocalDraft(pendingKey, {});
+    writeLocalDraft(legacyKey, {});
+  };
+
   const flushSave = async ({ keepalive = false } = {}) => {
     if (
       !examReadyRef.current ||
@@ -205,23 +198,10 @@ const ActiveQuizPage = () => {
       return;
     }
 
-    const payload = buildSubmitPayload(
-      examQuestionsRef.current,
-      answersRef.current
-    );
-    const payloadKey = JSON.stringify(payload);
+    const sent = pendingRef.current;
+    if (inFlightRef.current || !Object.keys(sent).length) return;
 
-    if (payloadKey === lastSavedKeyRef.current) {
-      clearSaveTimers();
-      if (mountedRef.current) {
-        setSaveStatus((prev) => (prev === "failed" ? "saved" : prev));
-      }
-      return;
-    }
-
-    if (inFlightRef.current) {
-      return;
-    }
+    const payload = buildSubmitPayload(examQuestionsRef.current, answersRef.current);
 
     clearSaveTimers();
     inFlightRef.current = true;
@@ -240,13 +220,10 @@ const ActiveQuizPage = () => {
     }
 
     if (response && response.status !== false) {
-      lastSavedKeyRef.current = payloadKey;
+      pendingRef.current = acknowledgeDraft(pendingRef.current, sent);
+      writeLocalDraft(pendingKey, acknowledgeDraft(readLocalDraft(pendingKey), sent));
 
-      const latestKey = serializeSubmitPayload(
-        examQuestionsRef.current,
-        answersRef.current
-      );
-      if (latestKey !== lastSavedKeyRef.current) {
+      if (Object.keys(pendingRef.current).length) {
         flushSaveRef.current({
           keepalive:
             !mountedRef.current ||
@@ -262,7 +239,7 @@ const ActiveQuizPage = () => {
       stoppedSavingRef.current = true;
       submittedRef.current = true;
       clearSaveTimers();
-      clearLocalDraft(answerStorageKey, examId);
+      clearDrafts();
 
       if (mountedRef.current) {
         setSubmitted(true);
@@ -295,14 +272,7 @@ const ActiveQuizPage = () => {
     }
 
     if (mountedRef.current && isRetryableSaveError(response)) {
-      const latestKey = serializeSubmitPayload(
-        examQuestionsRef.current,
-        answersRef.current
-      );
-      if (
-        latestKey !== lastSavedKeyRef.current &&
-        !retryTimerRef.current
-      ) {
+      if (!retryTimerRef.current) {
         retryTimerRef.current = window.setTimeout(() => {
           retryTimerRef.current = null;
           flushSaveRef.current();
@@ -341,8 +311,12 @@ const ActiveQuizPage = () => {
       ...answersRef.current,
       [questionId]: value,
     };
+    const edit = { value, revision: draftInstance + ":" + ++editSequenceRef.current };
+    pendingRef.current = { ...pendingRef.current, [questionId]: edit };
+    writeLocalDraft(pendingKey, { ...readLocalDraft(pendingKey), [questionId]: edit });
     answersRef.current = next;
     setAnswers(next);
+    setSaveStatus(navigator.onLine ? "pending" : "failed");
     scheduleDebouncedSave();
   };
 
@@ -357,7 +331,6 @@ const ActiveQuizPage = () => {
     stoppedSavingRef.current = false;
     inFlightRef.current = false;
     clearSaveTimers();
-    setDraftLoaded(false);
     setSaveStatus("idle");
 
     const initExam = async () => {
@@ -430,23 +403,18 @@ const ActiveQuizPage = () => {
       }
 
 
-      const localDraft = readLocalDraft(
-        answerStorageKey,
-        examId
-      );
-      const {
-        merged,
-        differsFromServer,
-        serverPayloadKey,
-      } = mergeRestoredAnswers(
+      const localDraft = readLocalDraft(pendingKey);
+      const { merged, pending } = mergeRestoredAnswers(
         normalized.savedAnswers,
         localDraft,
         normalized.questions
       );
-
+      const settled = Object.fromEntries(Object.entries(localDraft).filter(([id]) => !pending[id]));
+      writeLocalDraft(pendingKey, acknowledgeDraft(readLocalDraft(pendingKey), settled));
+      setLegacyDraft(readLocalDraft(legacyKey));
       examQuestionsRef.current = normalized.questions;
       answersRef.current = merged;
-      lastSavedKeyRef.current = serverPayloadKey;
+      pendingRef.current = pending;
       const resolvedType = normalized.examType || stateExamType;
       examMetaRef.current = {
         examType: resolvedType,
@@ -461,7 +429,6 @@ const ActiveQuizPage = () => {
       examReadyRef.current = true;
 
       setAnswers(merged);
-      setDraftLoaded(true);
 
       setStartedExam(
         normalized
@@ -477,9 +444,7 @@ const ActiveQuizPage = () => {
 
       setLoadingExam(false);
 
-      if (differsFromServer) {
-        flushSaveRef.current();
-      }
+      flushSaveRef.current();
     };
 
 
@@ -521,40 +486,9 @@ const ActiveQuizPage = () => {
       window.removeEventListener("online", handleOnline);
       clearSaveTimers();
 
-      if (
-        examReadyRef.current &&
-        !submittedRef.current &&
-        !stoppedSavingRef.current &&
-        !isSubmittingRef.current
-      ) {
-        const payload = buildSubmitPayload(
-          examQuestionsRef.current,
-          answersRef.current
-        );
-        const key = JSON.stringify(payload);
-        if (key !== lastSavedKeyRef.current && !inFlightRef.current) {
-          saveStudentExamAnswers(examId, payload, { keepalive: true });
-        }
-      }
+      flushSaveRef.current({ keepalive: true });
     };
-  }, [examId]);
-
-
-  // =========================================
-  // Persist local answer draft
-  // =========================================
-  useEffect(() => {
-    if (!draftLoaded || submitted) return;
-    try {
-      if (answerStorageKey) {
-        localStorage.setItem(answerStorageKey, JSON.stringify(answers));
-      } else {
-        sessionStorage.setItem(`quiz_answers_${examId}`, JSON.stringify(answers));
-      }
-    } catch {
-      // Browsers may disable storage; quiz submission remains available.
-    }
-  }, [answers, examId, answerStorageKey, draftLoaded, submitted]);
+  }, []);
 
   // =========================================
   // Exam Metadata
@@ -714,7 +648,7 @@ const ActiveQuizPage = () => {
 
         setSubmitted(true);
         clearSaveTimers();
-        clearLocalDraft(answerStorageKey, examId);
+        clearDrafts();
 
 
         const gradePath =
@@ -762,12 +696,7 @@ const ActiveQuizPage = () => {
 
         setIsSubmitting(false);
 
-        if (
-          serializeSubmitPayload(
-            examQuestionsRef.current,
-            answersRef.current
-          ) !== lastSavedKeyRef.current
-        ) {
+        if (Object.keys(pendingRef.current).length) {
           scheduleDebouncedSave();
         }
       }
@@ -932,6 +861,8 @@ const ActiveQuizPage = () => {
                 >
                   {saveStatus === "saving"
                     ? "جارٍ الحفظ…"
+                    : saveStatus === "pending"
+                    ? "تغييرات بانتظار الحفظ"
                     : saveStatus === "saved"
                     ? "تم حفظ الإجابات"
                     : "لم تُحفظ الإجابات بعد، وستُعاد المحاولة تلقائيًا"}
@@ -1004,6 +935,24 @@ const ActiveQuizPage = () => {
           </h3>
 
 
+          {typeof legacyDraft[currentQuestion?.id] === "string" &&
+            legacyDraft[currentQuestion.id] !== (answers[currentQuestion.id] ?? "") && (
+              <div className="mb-3 rounded-xl border p-3">
+                <p className="whitespace-pre-wrap break-words">
+                  نسخة محلية سابقة: {legacyDraft[currentQuestion.id] || "إجابة فارغة"}
+                </p>
+                <button type="button" className="underline" onClick={() => {
+                  const id = currentQuestion.id;
+                  handleAnswerChange(id, legacyDraft[id]);
+                  const remaining = { ...legacyDraft };
+                  delete remaining[id];
+                  setLegacyDraft(remaining);
+                  writeLocalDraft(legacyKey, remaining);
+                }}>
+                  استخدام النسخة المحلية
+                </button>
+              </div>
+            )}
           {currentQuestion?.type === "essay" && <div><textarea className="w-full border rounded-xl p-3" rows={6} maxLength={5000} value={answers[currentQuestion.id] || ""} onChange={e => handleAnswerChange(currentQuestion.id, e.target.value)} /><p>{(answers[currentQuestion.id] || "").length} / 5000</p></div>}
           <div className="grid grid-cols-1 gap-3">
 
@@ -1193,7 +1142,21 @@ const ActiveQuizPage = () => {
 
     </Container>
   );
+}
+
+
+const extractStudentId = (session) => {
+  const user = session?.user ?? session;
+  const student = user?.student || user?.profile || user?.user ||
+    user?.data?.student || user?.data?.user || user;
+  return student?._id || student?.id || student?.studentId || null;
 };
 
+export default function ActiveQuizRoute() {
+  const { examId } = useParams();
+  const authUser = useAuthUser();
+  const studentId = extractStudentId(authUser()) || extractStudentId(getStoredUser());
+  const legacyKey = studentId ? "quiz_answers_" + studentId + "_" + examId : null;
 
-export default ActiveQuizPage;
+  return <ActiveQuizPage key={legacyKey ?? examId} examId={examId} legacyKey={legacyKey} />;
+}

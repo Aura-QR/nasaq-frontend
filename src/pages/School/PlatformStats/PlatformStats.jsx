@@ -21,7 +21,7 @@ import {
   breakdowns, displayCell, fetchPlatformReport, formatDate, formatRate, formatValue,
   metricViews, monthRange, preparationTable, remoteTable, statuses,
 } from "./reportData";
-import { countedNote } from "./countedNote";
+import { countedNote, remoteEmptyHeading } from "./countedNote";
 import "./platformStats.css";
 
 const title = "إحصائيات المنصة";
@@ -178,10 +178,13 @@ function ReportTable({ table, sort, changeSort, includeExams }) {
   );
 }
 
-export default function PlatformStats() {
+export default function PlatformStats({ canReadRemote, canReadPreparation }) {
   const authUser = useAuthUser();
   const { schoolName } = getSchoolSessionInfo(authUser());
-  const [tab, setTab] = useState("remote");
+  const [selectedTab, setTab] = useState(null);
+  const allowedTabs = Object.entries(tabs).filter(([key]) =>
+    key === "remote" ? canReadRemote : canReadPreparation);
+  const tab = allowedTabs.some(([key]) => key === selectedTab) ? selectedTab : allowedTabs[0]?.[0];
   const [mode, setMode] = useState("current");
   const [termId, setTermId] = useState("");
   const [month, setMonth] = useState("");
@@ -206,6 +209,7 @@ export default function PlatformStats() {
   const [exportError, setExportError] = useState("");
 
   useEffect(() => {
+    if (!canReadRemote) return;
     let active = true;
     fetchStages().then((response) => {
       if (active) setStages(optionsFrom(response, "stages"));
@@ -213,7 +217,7 @@ export default function PlatformStats() {
       if (active) setStagesError("تعذر تحميل المراحل الدراسية");
     });
     return () => { active = false; };
-  }, []);
+  }, [canReadRemote]);
 
   useEffect(() => {
     if (mode !== "term" || terms.length) return;
@@ -242,7 +246,7 @@ export default function PlatformStats() {
   if (mode === "term" && termId) periodParams = { termId };
   if (mode === "month" && month) periodParams = monthRange(month);
   if (mode === "custom" && from && to && !invalidDates) periodParams = { from, to };
-  const paramsKey = periodParams && JSON.stringify(tab === "remote"
+  const paramsKey = tab && periodParams && JSON.stringify(tab === "remote"
     ? { ...periodParams, scope, ...(stageId ? { stageId } : {}) }
     : periodParams);
   const requestKey = JSON.stringify([tab, paramsKey, retry]);
@@ -254,7 +258,7 @@ export default function PlatformStats() {
       if (!controller.signal.aborted) setResult({ key: requestKey, report });
     }).catch((error) => {
       if (!controller.signal.aborted) {
-        setResult({ key: requestKey, unavailable: error.response?.status === 404, error: true });
+        setResult({ key: requestKey, status: error.response?.status, error: true });
       }
     });
     return () => controller.abort();
@@ -265,14 +269,14 @@ export default function PlatformStats() {
   const range = report ? "من " + formatDate(report.period.from) + " إلى " + formatDate(report.period.to) : "";
   const isPreparation = tab === "preparation";
   const partialNote = !isPreparation && report ? countedNote(report.period, localTodayIso()) : null;
-  const countedNoteText = !partialNote
+  const emptyRemote = tab === "remote" && scope === "remote" && report?.summary.days === 0;
+  const countedNoteText = !partialNote || emptyRemote
     ? ""
     : partialNote.kind === "none"
       ? "لم ينتهِ أي يوم دراسي في هذه الفترة بعد"
       : formatDate(partialNote.date)
         ? "الفترة لم تنتهِ بعد، والأرقام تشمل الأيام المنتهية فقط · آخر يوم محسوب: " + formatDate(partialNote.date)
         : "";
-  const emptyRemote = tab === "remote" && scope === "remote" && report?.summary.days === 0;
   const teachers = report?.teachers ?? [];
   const selectedTeacher = teachers.find((teacher) => teacher.teacherId === teacherId);
   const teacherOptions = teachers.filter((teacher) => teacher.teacherId).sort((first, second) =>
@@ -345,7 +349,7 @@ export default function PlatformStats() {
         <Paper variant="outlined" className="platform-stats-workspace platform-stats-controls">
           <Tabs value={tab} onChange={(_, value) => { setTab(value); setExportError(""); }}
             variant="fullWidth" aria-label={title}>
-            {Object.entries(tabs).map(([key, label]) => <Tab key={key} value={key} label={label} id={"stats-tab-" + key} aria-controls="stats-panel" />)}
+            {allowedTabs.map(([key, label]) => <Tab key={key} value={key} label={label} id={"stats-tab-" + key} aria-controls="stats-panel" />)}
           </Tabs>
           <Stack gap={1.75} className="platform-stats-filters">
             <Stack gap={1.5}>
@@ -446,9 +450,12 @@ export default function PlatformStats() {
               <Skeleton variant="rounded" height={48} />
             </Paper>
           )}
-          {activeResult?.error && (
-            <ReportStatus heading={activeResult.unavailable ? "التقرير غير متاح حاليًا" : "تعذّر تحميل التقرير"}
-              description={activeResult.unavailable
+          {activeResult?.status === 403 && (
+            <ReportStatus heading="ليست لديك صلاحية لعرض هذا التقرير" />
+          )}
+          {activeResult?.error && activeResult.status !== 403 && (
+            <ReportStatus heading={activeResult.status === 404 ? "التقرير غير متاح حاليًا" : "تعذّر تحميل التقرير"}
+              description={activeResult.status === 404
                 ? "ستظهر الإحصائيات عند إتاحة خدمة التقارير."
                 : "تعذّر جلب إحصائيات الفترة المحددة."}
               action={<><RefreshRounded fontSize="small" /> إعادة المحاولة</>} onAction={retryReport} />
@@ -464,7 +471,7 @@ export default function PlatformStats() {
                 )}
               </div>
               {emptyRemote ? (
-                <ReportStatus heading="لا توجد أيام تعليم عن بُعد في هذه الفترة"
+                <ReportStatus heading={remoteEmptyHeading(partialNote)}
                   action={allDays} onAction={() => setScope("all")} />
               ) : (
                 <>

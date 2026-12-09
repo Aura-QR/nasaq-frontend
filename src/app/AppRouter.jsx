@@ -1,7 +1,9 @@
+import usePermissions from "@/utils/hooks/usePermissions";
 import {
   Navigate,
   Route,
   Routes,
+  useLocation,
 } from "react-router-dom";
 
 // =========================
@@ -111,6 +113,19 @@ import {
 import {
   appRoutes,
 } from "@/routes";
+
+function RemoteLearningRoutes({ allowPreparation = false }) {
+  const lectures = usePermissions("lectures", "read");
+  const preparation = usePermissions("preparation", "read");
+  const location = useLocation();
+
+  if (!lectures && !(allowPreparation && preparation)) {
+    return <Navigate to="/no-access" replace state={{ from: location.pathname }} />;
+  }
+  return allowPreparation
+    ? <PlatformStats canReadRemote={lectures} canReadPreparation={preparation} />
+    : <RemoteLearningAdmin />;
+}
 
 const AppRouter = () => {
   return (
@@ -406,9 +421,9 @@ const AppRouter = () => {
 
           <Route
             path="/school/remote-learning"
-            element={<RemoteLearningAdmin />}
+            element={<RemoteLearningRoutes />}
           />
-          <Route path="/school/platform-stats" element={<PlatformStats />} />
+          <Route path="/school/platform-stats" element={<RemoteLearningRoutes allowPreparation />} />
 
           <Route
             path="/school/staff-attendance"

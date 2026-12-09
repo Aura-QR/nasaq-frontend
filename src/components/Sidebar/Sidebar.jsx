@@ -503,14 +503,14 @@ const Sidebar = ({ active, setActive }) => {
             Icon: LaptopChromebookRounded,
             iconType: "mui",
             to: "/school/remote-learning",
-            show: canManageSchoolSettings,
+            show: canManageSchoolSettings && lecturesPermissions.read,
           },
           {
             name: "إحصائيات المنصة",
             Icon: BarChartRounded,
             iconType: "mui",
             to: "/school/platform-stats",
-            show: canManageSchoolSettings,
+            show: canManageSchoolSettings && (lecturesPermissions.read || preparationPermissions.read),
           },
           {
             name: "حضور المعلمين",

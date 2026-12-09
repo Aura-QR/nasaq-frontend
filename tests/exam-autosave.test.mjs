@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  acknowledgeDraft,
   buildSubmitPayload,
   isExamClosedSaveError,
   isRetryableSaveError,
@@ -38,66 +39,56 @@ test('normalizeStartedExam preserves savedAnswers from data.savedAnswers', () =>
   assert.deepEqual(normalized.savedAnswers[0], { questionId: 'q1', answer: 'أ' });
 });
 
-test('mergeRestoredAnswers restores server answers on another browser without redundant save', () => {
-  const savedAnswers = [
-    { questionId: 'q1', answer: 'أ' },
-    { questionId: 'q3', answer: 'صح' },
-  ];
+const pendingEdit = (value, revision = 'one') => ({ value, revision });
 
-  const result = mergeRestoredAnswers(savedAnswers, {}, questions);
-
-  assert.deepEqual(result.merged, { q1: 'أ', q3: 'صح' });
-  assert.equal(result.differsFromServer, false);
+test('resume uses newer server values and ignores an unversioned browser cache', () => {
+  const server = [{ questionId: 'q1', answer: 'ب' }];
+  assert.deepEqual(mergeRestoredAnswers(server, { q1: 'أ', q2: 'نص قديم' }, questions), {
+    merged: { q1: 'ب' },
+    pending: {},
+  });
 });
 
-test('mergeRestoredAnswers overlays local draft on top of server answers and requests sync', () => {
-  const savedAnswers = [{ questionId: 'q1', answer: 'أ' }];
-  const localDraft = { q1: 'ب', q2: 'إجابة محلية' };
+test('resume overlays only pending edits and builds a full replacement payload', () => {
+  const server = [{ questionId: 'q1', answer: 'ب' }];
+  const local = { q2: pendingEdit('إجابة محلية'), removedQuestion: pendingEdit('قديم') };
+  const { merged, pending } = mergeRestoredAnswers(server, local, questions);
 
-  const result = mergeRestoredAnswers(savedAnswers, localDraft, questions);
-
-  assert.deepEqual(result.merged, { q1: 'ب', q2: 'إجابة محلية' });
-  assert.equal(result.differsFromServer, true);
+  assert.deepEqual(pending, { q2: local.q2 });
+  assert.deepEqual(buildSubmitPayload(questions, merged), {
+    answers: [
+      { questionId: 'q1', answer: 'ب' },
+      { questionId: 'q2', answer: 'إجابة محلية' },
+    ],
+  });
 });
 
-test('mergeRestoredAnswers drops question ids that are not in the exam', () => {
-  const savedAnswers = [
-    { questionId: 'q1', answer: 'أ' },
-    { questionId: 'stale-server-q', answer: 'قديم' },
-  ];
-  const localDraft = {
-    'stale-local-q': 'غير موجود',
-  };
-
-  const result = mergeRestoredAnswers(savedAnswers, localDraft, questions);
-
-  assert.deepEqual(result.merged, { q1: 'أ' });
-  assert.equal(result.differsFromServer, false);
-});
-
-test('mergeRestoredAnswers lets a locally cleared essay override the server and clears it in payload', () => {
-  const savedAnswers = [
+test('resume preserves a pending clear and omits the essay from the replacement payload', () => {
+  const server = [
     { questionId: 'q1', answer: 'أ' },
     { questionId: 'q2', answer: 'نص قديم' },
   ];
-  const localDraft = { q1: 'أ', q2: '' };
+  const local = { q2: pendingEdit('') };
+  const { merged, pending } = mergeRestoredAnswers(server, local, questions);
 
-  const result = mergeRestoredAnswers(savedAnswers, localDraft, questions);
-
-  assert.equal(result.merged.q2, '');
-  assert.equal(result.differsFromServer, true);
-  assert.deepEqual(buildSubmitPayload(questions, result.merged), {
+  assert.deepEqual(pending, local);
+  assert.equal(merged.q2, '');
+  assert.deepEqual(buildSubmitPayload(questions, merged), {
     answers: [{ questionId: 'q1', answer: 'أ' }],
   });
 });
 
-test('mergeRestoredAnswers does not trigger save when cleared essay is already empty on server', () => {
-  const savedAnswers = [{ questionId: 'q1', answer: 'أ' }];
-  const localDraft = { q1: 'أ', q2: '' };
+test('resume has no pending save when the server already contains every edit', () => {
+  const server = [{ questionId: 'q1', answer: 'أ' }];
+  const local = { q1: pendingEdit('أ'), q2: pendingEdit('') };
+  assert.deepEqual(mergeRestoredAnswers(server, local, questions).pending, {});
+});
 
-  const result = mergeRestoredAnswers(savedAnswers, localDraft, questions);
-
-  assert.equal(result.differsFromServer, false);
+test('acknowledgement keeps later edits even when the answer text matches', () => {
+  const sent = { q1: pendingEdit('أ'), q2: pendingEdit('نص') };
+  const later = { q1: pendingEdit('أ', 'three'), q3: pendingEdit('صح', 'four') };
+  assert.deepEqual(acknowledgeDraft({ ...sent, ...later }, sent), later);
+  assert.deepEqual(acknowledgeDraft(sent, sent), {});
 });
 
 test('isExamClosedSaveError matches time-up and already-submitted 400 responses only', () => {

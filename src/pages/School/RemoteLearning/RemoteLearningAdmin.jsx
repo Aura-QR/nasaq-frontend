@@ -1,3 +1,4 @@
+import usePermissions from "@/utils/hooks/usePermissions";
 import { useEffect, useMemo, useState } from "react";
 import {
   Alert, Box, Button, Checkbox, Chip, CircularProgress, FormControlLabel, IconButton, Paper, Stack, TextField, Tooltip, Typography,
@@ -29,6 +30,7 @@ const fmt = (d) => {
 const card = { p: 2, mt: 1.25, borderRadius: "18px", border: "1px solid rgba(36,74,112,.09)", bgcolor: "white" };
 
 export default function RemoteLearningAdmin() {
+  const permissions = usePermissions("lectures");
   const [days, setDays] = useState([]);
   const [stages, setStages] = useState([]);
   const [teachers, setTeachers] = useState([]);
@@ -65,7 +67,7 @@ export default function RemoteLearningAdmin() {
   };
 
   const load = async () => {
-    const [d, s, t] = await Promise.all([fetchRemoteDays(), fetchStages(), fetchTeacherLinks()]);
+    const [d, s, t] = await Promise.all([fetchRemoteDays(), permissions.add ? fetchStages() : null, fetchTeacherLinks()]);
     setDays(Array.isArray(d?.data) ? d.data : []);
     const st = s?.data?.items || s?.data || [];
     setStages(Array.isArray(st) ? st : []);
@@ -84,6 +86,7 @@ export default function RemoteLearningAdmin() {
     setForm((f) => ({ ...f, stageIds: f.stageIds.includes(id) ? f.stageIds.filter((x) => x !== id) : [...f.stageIds, id] }));
 
   const addDays = async () => {
+    if (!permissions.add) return;
     if (!form.startDate) return toast.error("اختر تاريخ البداية");
     const scope = form.stageIds.length ? stages.filter((s) => form.stageIds.includes(String(s._id))).map((s) => s.name).join("، ") : "المدرسة كلها";
     if (!window.confirm(`التعليم عن بُعد من ${fmt(form.startDate)} إلى ${fmt(form.endDate || form.startDate)} — ${scope}؟ سيُرسل إشعار للطلاب والمعلمين.`)) return;
@@ -97,12 +100,14 @@ export default function RemoteLearningAdmin() {
   };
 
   const removeDay = async (d) => {
+    if (!permissions.delete) return;
     if (!window.confirm(`إلغاء التعليم عن بُعد (${fmt(d.startDate)}${d.endDate !== d.startDate ? ` – ${fmt(d.endDate)}` : ""})؟`)) return;
     const r = await deleteRemoteDay(d._id);
     if (r?.status) { toast.success(r.message); load(); } else toast.error(r?.message || "تعذر الإلغاء");
   };
 
   const saveLink = async (t) => {
+    if (!permissions.edit) return;
     const value = (links[t._id] || "").trim();
     if (value && !/^https:\/\/\S{8,}$/.test(value)) return toast.error("الرابط يجب أن يبدأ بـ https://");
     const r = await setTeacherLink(t._id, value);
@@ -128,26 +133,30 @@ export default function RemoteLearningAdmin() {
         </Paper>
 
         <Paper elevation={0} sx={card}>
-          <Typography sx={{ fontSize: 15, fontWeight: 900, mb: 1.25 }}>تحديد أيام التعليم عن بُعد</Typography>
-          <Stack direction={{ xs: "column", md: "row" }} gap={1.25}>
-            <TextField size="small" type="date" label="من" InputLabelProps={{ shrink: true }} value={form.startDate}
-              onChange={(e) => setForm((f) => ({ ...f, startDate: e.target.value, endDate: f.endDate < e.target.value ? e.target.value : f.endDate }))} />
-            <TextField size="small" type="date" label="إلى" InputLabelProps={{ shrink: true }} value={form.endDate}
-              onChange={(e) => setForm((f) => ({ ...f, endDate: e.target.value }))} />
-            <TextField size="small" label="ملاحظة (اختياري)" placeholder="بسبب الأحوال الجوية" value={form.note}
-              onChange={(e) => setForm((f) => ({ ...f, note: e.target.value }))} sx={{ flex: 1 }} />
-          </Stack>
-          <Typography sx={{ mt: 1.25, fontSize: 12, fontWeight: 800 }}>المراحل</Typography>
-          <Stack direction="row" flexWrap="wrap" gap={0.5}>
-            <FormControlLabel control={<Checkbox checked={!form.stageIds.length} onChange={() => setForm((f) => ({ ...f, stageIds: [] }))} />} label="المدرسة كلها" />
-            {stages.map((s) => (
-              <FormControlLabel key={s._id} control={<Checkbox checked={form.stageIds.includes(String(s._id))} onChange={() => toggleStage(String(s._id))} />} label={s.name} />
-            ))}
-          </Stack>
-          <Button variant="contained" onClick={addDays} disabled={busy} startIcon={busy ? <CircularProgress size={16} color="inherit" /> : <SaveRounded />}
-            sx={{ mt: 1, borderRadius: "11px", fontWeight: 800 }}>
-            حفظ وإشعار الطلاب والمعلمين
-          </Button>
+          <Typography sx={{ fontSize: 15, fontWeight: 900, mb: 1.25 }}>{permissions.add ? "تحديد أيام التعليم عن بُعد" : "أيام التعليم عن بُعد"}</Typography>
+          {permissions.add && (
+            <>
+              <Stack direction={{ xs: "column", md: "row" }} gap={1.25}>
+                <TextField size="small" type="date" label="من" InputLabelProps={{ shrink: true }} value={form.startDate}
+                  onChange={(e) => setForm((f) => ({ ...f, startDate: e.target.value, endDate: f.endDate < e.target.value ? e.target.value : f.endDate }))} />
+                <TextField size="small" type="date" label="إلى" InputLabelProps={{ shrink: true }} value={form.endDate}
+                  onChange={(e) => setForm((f) => ({ ...f, endDate: e.target.value }))} />
+                <TextField size="small" label="ملاحظة (اختياري)" placeholder="بسبب الأحوال الجوية" value={form.note}
+                  onChange={(e) => setForm((f) => ({ ...f, note: e.target.value }))} sx={{ flex: 1 }} />
+              </Stack>
+              <Typography sx={{ mt: 1.25, fontSize: 12, fontWeight: 800 }}>المراحل</Typography>
+              <Stack direction="row" flexWrap="wrap" gap={0.5}>
+                <FormControlLabel control={<Checkbox checked={!form.stageIds.length} onChange={() => setForm((f) => ({ ...f, stageIds: [] }))} />} label="المدرسة كلها" />
+                {stages.map((s) => (
+                  <FormControlLabel key={s._id} control={<Checkbox checked={form.stageIds.includes(String(s._id))} onChange={() => toggleStage(String(s._id))} />} label={s.name} />
+                ))}
+              </Stack>
+              <Button variant="contained" onClick={addDays} disabled={busy} startIcon={busy ? <CircularProgress size={16} color="inherit" /> : <SaveRounded />}
+                sx={{ mt: 1, borderRadius: "11px", fontWeight: 800 }}>
+                حفظ وإشعار الطلاب والمعلمين
+              </Button>
+            </>
+          )}
 
           {days.length > 0 && (
             <Stack gap={0.75} sx={{ mt: 2 }}>
@@ -166,7 +175,7 @@ export default function RemoteLearningAdmin() {
                     </Box>
                     <Stack direction="row" alignItems="center" gap={0.5}>
                       {past && <Chip size="small" label="انتهى" />}
-                      <Tooltip title="إلغاء"><IconButton color="error" onClick={() => removeDay(d)}><DeleteOutlineRounded /></IconButton></Tooltip>
+                      {permissions.delete && <Tooltip title="إلغاء"><IconButton color="error" onClick={() => removeDay(d)}><DeleteOutlineRounded /></IconButton></Tooltip>}
                     </Stack>
                   </Stack>
                 );
@@ -230,11 +239,12 @@ export default function RemoteLearningAdmin() {
                 sx={{ p: 1, borderRadius: "12px", border: "1px solid rgba(36,74,112,.06)" }}>
                 <Typography sx={{ fontSize: 13, fontWeight: 800, minWidth: 200 }}>{t.name}</Typography>
                 <TextField size="small" fullWidth placeholder="https://teams.microsoft.com/l/meetup-join/..." value={links[t._id] ?? ""}
+                  InputProps={{ readOnly: !permissions.edit }}
                   onChange={(e) => setLinks((p) => ({ ...p, [t._id]: e.target.value }))} inputProps={{ dir: "ltr" }} />
                 <Stack direction="row" gap={0.5}>
                   {t.meetingUrl && <Tooltip title="فتح الرابط"><IconButton component="a" href={t.meetingUrl} target="_blank" rel="noopener noreferrer"><LinkRounded /></IconButton></Tooltip>}
-                  <Button size="small" variant="outlined" onClick={() => saveLink(t)} disabled={(links[t._id] ?? "") === (t.meetingUrl || "")}
-                    sx={{ borderRadius: "10px", fontWeight: 800, whiteSpace: "nowrap" }}>حفظ</Button>
+                  {permissions.edit && <Button size="small" variant="outlined" onClick={() => saveLink(t)} disabled={(links[t._id] ?? "") === (t.meetingUrl || "")}
+                    sx={{ borderRadius: "10px", fontWeight: 800, whiteSpace: "nowrap" }}>حفظ</Button>}
                 </Stack>
               </Stack>
             ))}

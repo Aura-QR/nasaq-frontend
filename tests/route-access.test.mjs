@@ -83,3 +83,30 @@ test('quick prep privacy policy is a public route outside authentication guards'
   assert.ok(authenticatedRoutes >= 0, 'authenticated route group is missing');
   assert.ok(privacyRoute < authenticatedRoutes, 'privacy route must remain public');
 });
+
+test('remote administration and stats direct routes enforce each report permission', () => {
+  const router = readFileSync(new URL('../src/app/AppRouter.jsx', import.meta.url), 'utf8');
+  const routeGuard = router.slice(router.indexOf('function RemoteLearningRoutes'), router.indexOf('const AppRouter'));
+  const code = transformSync(routeGuard, { loader: 'jsx', jsx: 'automatic', format: 'cjs' }).code;
+  const check = (permissions, allowPreparation) => {
+    const sandbox = {
+      require, usePermissions: (module, operation) => permissions.includes(module + '.' + operation),
+      useLocation: () => ({ pathname: '/school/platform-stats' }),
+      Navigate: 'Navigate', RemoteLearningAdmin: 'RemoteLearningAdmin', PlatformStats: 'PlatformStats',
+      allowPreparation,
+    };
+    return vm.runInNewContext(code + '\nRemoteLearningRoutes({ allowPreparation });', sandbox);
+  };
+
+  assert.equal(check([], false).props.to, '/no-access');
+  assert.equal(check([], true).props.to, '/no-access');
+  assert.equal(check(['preparation.read'], false).props.to, '/no-access');
+  assert.equal(check(['lectures.read'], false).type, 'RemoteLearningAdmin');
+  const preparation = check(['preparation.read'], true);
+  assert.equal(preparation.type, 'PlatformStats');
+  assert.equal(preparation.props.canReadRemote, false);
+  assert.equal(preparation.props.canReadPreparation, true);
+  const both = check(['lectures.read', 'preparation.read'], true);
+  assert.equal(both.props.canReadRemote, true);
+  assert.equal(both.props.canReadPreparation, true);
+});

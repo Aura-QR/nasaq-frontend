@@ -225,12 +225,14 @@ const NAVIGATION_SECTIONS = [
       {
         label: "التعليم عن بُعد",
         path: "/school/remote-learning",
+        anyRead: ["lectures"],
         icon: <LaptopChromebookRounded />,
         allowedRoles: [ROLES.OWNER, ROLES.MANAGER, ROLES.SUPERVISOR],
       },
       {
         label: "إحصائيات المنصة",
         path: "/school/platform-stats",
+        anyRead: ["lectures", "preparation"],
         icon: <BarChartRounded />,
         allowedRoles: [ROLES.OWNER, ROLES.MANAGER, ROLES.SUPERVISOR],
       },
@@ -453,7 +455,8 @@ const SchoolSidebar = ({
               if (item.module === "gradeRegister" && !isMinistry) return false;
               if (item.module === "gradeRegister" && [ROLES.OWNER, ROLES.SUPERVISOR].includes(role)) return true;
               if (item.allowedRoles) {
-                return item.allowedRoles.includes(role);
+                return item.allowedRoles.includes(role) &&
+                  (!item.anyRead || item.anyRead.some((module) => modulePermissions[module]?.read));
               }
 
               // OWNER / SUPERVISOR must always be able to reach the daily
