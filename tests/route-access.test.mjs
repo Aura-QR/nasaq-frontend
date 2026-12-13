@@ -60,14 +60,18 @@ test('school admin routes keep their existing permission requirements', () => {
   assert.equal(guard('MANAGER', 'preparation', '/school/preparation/edit/abc', ['school.preparation.update']).type, 'Outlet');
 });
 test('all teacher sidebar links resolve to declared teacher routes', () => {
-  const sidebar = readFileSync(new URL('../src/components/Sidebar/Sidebar.jsx', import.meta.url), 'utf8');
-  const teacherSection = sidebar.slice(sidebar.indexOf('    if (isTeacher) {'), sidebar.indexOf('    return baseCategories;'));
+  const sidebar = readFileSync(new URL('../src/components/Sidebar/sidebarConfig.js', import.meta.url), 'utf8');
+  const teacherSection = sidebar.slice(
+    sidebar.indexOf('export const TEACHER_MENU_CATEGORIES'),
+    sidebar.indexOf('export const ADMIN_MENU_CATEGORIES')
+  );
   const destinations = [...teacherSection.matchAll(/to:\s*"([^"]+)"/g)].map((match) => match[1]);
   const router = [
     readFileSync(new URL('../src/app/AppRouter.jsx', import.meta.url), 'utf8'),
+    readFileSync(new URL('../src/routes/teacher.routes.jsx', import.meta.url), 'utf8'),
     readFileSync(new URL('../src/routes/index.jsx', import.meta.url), 'utf8'),
   ].join('\n');
-  const teacherRoutes = [...router.matchAll(/path="(\/teacher[^"]*)"/g)].map((match) => ({ path: match[1] }));
+  const teacherRoutes = [...router.matchAll(/path(?::\s*|=)"(\/teacher[^"]*)"/g)].map((match) => ({ path: match[1] }));
   assert.ok(destinations.length > 0);
   for (const destination of destinations) {
     assert.ok(destination.startsWith('/teacher/'), destination);
