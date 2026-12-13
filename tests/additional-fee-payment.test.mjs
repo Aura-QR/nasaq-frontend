@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const source = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
-const profile = source('../src/pages/Financials/StudentsFees/Profile.jsx');
-const year = /const academicYearId =\s*([^;]+);/.exec(profile)[1];
-const idOf = /const idOf = (\(value\) => \{[\s\S]*?\n\});/.exec(profile)[1];
-const handler = /const handleAdditionalFeePayment =\s*([\s\S]*?\n {6}\});/.exec(profile)[1];
+const profileHook = source('../src/pages/Financials/StudentsFees/useStudentFeesProfile.js');
+const profileLogic = source('../src/pages/Financials/StudentsFees/studentFeesProfile.logic.js');
+const year = /const academicYearId =\s*([^;]+);/.exec(profileHook)[1];
+const idOf = /export const idOf = (\(value\) => \{[\s\S]*?\n\});/.exec(profileLogic)[1];
+const handler = /const handleAdditionalFeePayment =\s*([\s\S]*?\n {2}\});/.exec(profileHook)[1];
 const api = source('../src/APIs/financials/additionalFees.js');
 const endpoint = /const ENDPOINT = ([^;]+);/.exec(api)[1];
 const payment = /export const payAdditionalFee = ([\s\S]*?\n\});/.exec(api)[1];
