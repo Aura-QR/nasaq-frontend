@@ -50,25 +50,7 @@ import {
 import {
   useAcademicYears,
 } from "@/utils/hooks/apis/useAcademicYears";
-
-// =====================================================
-// COLORS
-// =====================================================
-
-const COLORS = {
-  navy: "#244a70",
-  deepNavy: "#122f4d",
-  gold: "#d3a44f",
-
-  blue: "#4e8dcc",
-  blueLight: "#edf6ff",
-
-  green: "#43a978",
-  greenLight: "#eaf8f1",
-
-  orange: "#e69a43",
-  orangeLight: "#fff3e4",
-};
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 // =====================================================
 // MAIN
@@ -518,7 +500,7 @@ const Library = () => {
                   "12px",
 
                 color:
-                  COLORS.navy,
+                  colorTokens.navy,
 
                 backgroundColor:
                   "#f2f6fa",
@@ -556,10 +538,10 @@ const Library = () => {
                   "13px",
 
                 color:
-                  COLORS.blue,
+                  colorTokens.blue,
 
                 backgroundColor:
-                  COLORS.blueLight,
+                  colorTokens.blueLight,
               }}
             >
               <AutoStoriesRounded
@@ -574,7 +556,7 @@ const Library = () => {
                 component="h1"
                 sx={{
                   color:
-                    COLORS.deepNavy,
+                    colorTokens.navyDeep,
 
                   fontSize: {
                     xs: "17px",
@@ -625,10 +607,10 @@ const Library = () => {
               }
               label={`${totalItems} عناصر`}
               color={
-                COLORS.blue
+                colorTokens.blue
               }
               background={
-                COLORS.blueLight
+                colorTokens.blueLight
               }
             />
 
@@ -638,10 +620,10 @@ const Library = () => {
               }
               label={`${subjectOptions.length} مواد`}
               color={
-                COLORS.green
+                colorTokens.green
               }
               background={
-                COLORS.greenLight
+                colorTokens.greenLight
               }
             />
 
@@ -654,10 +636,10 @@ const Library = () => {
                   activeYear.label
                 }
                 color={
-                  COLORS.orange
+                  colorTokens.orange
                 }
                 background={
-                  COLORS.orangeLight
+                  colorTokens.orangeLight
                 }
               />
             )}
@@ -719,7 +701,7 @@ const Library = () => {
                     <SearchRounded
                       sx={{
                         color:
-                          COLORS.blue,
+                          colorTokens.blue,
 
                         fontSize:
                           18,
@@ -774,7 +756,7 @@ const Library = () => {
                       mr: 0.5,
 
                       color:
-                        COLORS.green,
+                        colorTokens.green,
 
                       fontSize:
                         17,
@@ -792,7 +774,7 @@ const Library = () => {
                   "#f8fafb",
 
                 color:
-                  COLORS.navy,
+                  colorTokens.navy,
 
                 fontSize:
                   "8.5px",
@@ -851,7 +833,7 @@ const Library = () => {
                       mr: 0.5,
 
                       color:
-                        COLORS.gold,
+                        colorTokens.gold,
 
                       fontSize:
                         17,
@@ -869,7 +851,7 @@ const Library = () => {
                   "#f8fafb",
 
                 color:
-                  COLORS.navy,
+                  colorTokens.navy,
 
                 fontSize:
                   "8.5px",
@@ -928,7 +910,7 @@ const Library = () => {
 
               color:
                 hasFilters
-                  ? COLORS.navy
+                  ? colorTokens.navy
                   : "#9aa4ae",
 
               backgroundColor:
@@ -948,7 +930,7 @@ const Library = () => {
                 {
                   color:
                     hasFilters
-                      ? COLORS.blue
+                      ? colorTokens.blue
                       : "#adb6be",
 
                   fontSize:
@@ -974,7 +956,7 @@ const Library = () => {
             <Typography
               sx={{
                 color:
-                  COLORS.deepNavy,
+                  colorTokens.navyDeep,
 
                 fontSize: {
                   xs: "12px",
@@ -1008,10 +990,10 @@ const Library = () => {
               height: 26,
 
               color:
-                COLORS.blue,
+                colorTokens.blue,
 
               backgroundColor:
-                COLORS.blueLight,
+                colorTokens.blueLight,
 
               fontSize:
                 "7px",
@@ -1117,7 +1099,7 @@ const Library = () => {
                         "9px",
 
                       color:
-                        COLORS.navy,
+                        colorTokens.navy,
 
                       fontSize:
                         "10px",
@@ -1132,7 +1114,7 @@ const Library = () => {
                         "#fff !important",
 
                       backgroundColor:
-                        `${COLORS.navy} !important`,
+                        `${colorTokens.navy} !important`,
                     },
                 }}
               />
@@ -1241,10 +1223,10 @@ const EmptyLibrary = ({
             "19px",
 
           color:
-            COLORS.blue,
+            colorTokens.blue,
 
           backgroundColor:
-            COLORS.blueLight,
+            colorTokens.blueLight,
         }}
       >
         <AutoStoriesRounded
@@ -1257,7 +1239,7 @@ const EmptyLibrary = ({
       <Typography
         sx={{
           color:
-            COLORS.deepNavy,
+            colorTokens.navyDeep,
 
           fontSize: {
             xs: "13px",

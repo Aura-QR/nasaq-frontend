@@ -474,7 +474,7 @@
 }
 
 .stage-card:hover {
-  border-color: color-mix(in srgb, var(--stage-accent) 70%, #244a70);
+  border-color: color-mix(in srgb, var(--stage-accent) 70%, var(--color-navy));
   box-shadow: 0 25px 58px rgba(36, 74, 112, 0.12);
 }
 

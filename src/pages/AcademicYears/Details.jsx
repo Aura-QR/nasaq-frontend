@@ -63,6 +63,7 @@ import {
   toInputDate,
   unwrapApiData,
 } from "@/utils/school/academicYearData";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const SETUP_LABELS = {
   setup_terms:
@@ -752,7 +753,7 @@ const AcademicYearDetails =
                       "12px",
 
                     color:
-                      "#244a70",
+                      colorTokens.navy,
 
                     borderColor:
                       "rgba(36,74,112,0.18)",
@@ -798,7 +799,7 @@ const AcademicYearDetails =
                       "12px",
 
                     color:
-                      "#244a70",
+                      colorTokens.navy,
 
                     borderColor:
                       "rgba(36,74,112,0.18)",
@@ -838,7 +839,7 @@ const AcademicYearDetails =
                       "#ffffff",
 
                     backgroundColor:
-                      "#244a70",
+                      colorTokens.navy,
 
                     boxShadow:
                       "none",
@@ -984,7 +985,7 @@ const AcademicYearDetails =
                 }
                 sx={{
                   color:
-                    "#244a70",
+                    colorTokens.navy,
 
                   backgroundColor:
                     "rgba(36,74,112,0.07)",

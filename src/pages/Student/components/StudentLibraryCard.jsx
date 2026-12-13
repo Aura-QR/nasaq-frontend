@@ -13,22 +13,7 @@ import {
   MenuBookRounded,
   OpenInNewRounded,
 } from "@mui/icons-material";
-
-// =====================================================
-// COLORS
-// =====================================================
-
-const COLORS = {
-  navy: "#244a70",
-  deepNavy: "#122f4d",
-  gold: "#d3a44f",
-
-  blue: "#4e8dcc",
-  blueLight: "#edf6ff",
-
-  green: "#2ca39a",
-  greenLight: "#eaf8f5",
-};
+import { colorTokens } from "../../../utils/theme/colorTokens.js";
 
 // =====================================================
 // HELPERS
@@ -296,10 +281,10 @@ const StudentLibraryCard = ({
               "13px",
 
             color:
-              COLORS.green,
+              colorTokens.teal,
 
             backgroundColor:
-              COLORS.blueLight,
+              colorTokens.blueLight,
           }}
         >
           <AutoStoriesRounded
@@ -316,10 +301,10 @@ const StudentLibraryCard = ({
             height: 21,
 
             color:
-              COLORS.blue,
+              colorTokens.blue,
 
             backgroundColor:
-              COLORS.blueLight,
+              colorTokens.blueLight,
 
             fontSize: "6.5px",
 
@@ -342,7 +327,7 @@ const StudentLibraryCard = ({
           mt: 1,
 
           color:
-            COLORS.deepNavy,
+            colorTokens.navyDeep,
 
           fontSize: "11.5px",
 
@@ -382,7 +367,7 @@ const StudentLibraryCard = ({
           <MenuBookRounded
             sx={{
               color:
-                COLORS.green,
+                colorTokens.teal,
 
               fontSize: 12.5,
             }}
@@ -411,7 +396,7 @@ const StudentLibraryCard = ({
           <CalendarMonthRounded
             sx={{
               color:
-                COLORS.gold,
+                colorTokens.gold,
 
               fontSize: 12.5,
             }}
@@ -461,7 +446,7 @@ const StudentLibraryCard = ({
             color: "#fff",
 
             backgroundColor:
-              COLORS.green,
+              colorTokens.teal,
 
             fontSize: "8px",
 

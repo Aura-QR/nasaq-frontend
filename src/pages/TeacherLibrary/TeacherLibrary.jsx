@@ -63,20 +63,7 @@ import {
   fetchSubjectOfferings,
 } from "@/APIs/school/subjectOfferings";
 import { TEACHER_UI } from "@/shared/ui/teacherUi";
-
-const COLORS = {
-  navy: "#173f65",
-  navyDark: "#122f4d",
-  navySoft: "#eef3f7",
-  gold: "#c89224",
-  goldSoft: "#fff3d8",
-  green: "#18865d",
-  greenSoft: "#eaf7f1",
-  red: "#d14343",
-  muted: "#8996a5",
-  border: "#e1e7ec",
-  page: "#ffffff",
-};
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const normalizeId = (value) => {
   if (value && typeof value === "object") {
@@ -266,9 +253,9 @@ const mapOfferingOption = (offering, index) => {
 
 const StatCard = ({ title, value, helper, icon, tone = "blue" }) => {
   const tones = {
-    blue: { color: COLORS.navy, bg: COLORS.navySoft },
-    gold: { color: COLORS.gold, bg: COLORS.goldSoft },
-    green: { color: COLORS.green, bg: COLORS.greenSoft },
+    blue: { color: colorTokens.teacherNavy, bg: colorTokens.navySoft },
+    gold: { color: colorTokens.teacherGold, bg: colorTokens.amberSoft },
+    green: { color: colorTokens.teacherGreen, bg: colorTokens.teacherGreenSoft },
   };
   const selected = tones[tone] || tones.blue;
 
@@ -277,7 +264,7 @@ const StatCard = ({ title, value, helper, icon, tone = "blue" }) => {
       elevation={0}
       sx={{
         ...TEACHER_UI.statCard,
-        border: `1px solid ${COLORS.border}`,
+        border: `1px solid ${colorTokens.teacherBorder}`,
         bgcolor: "#fff",
         display: "flex",
         alignItems: "center",
@@ -286,10 +273,10 @@ const StatCard = ({ title, value, helper, icon, tone = "blue" }) => {
       }}
     >
       <Box sx={{ minWidth: 0 }}>
-        <Typography sx={{ color: COLORS.muted, fontSize: 13, fontWeight: 800 }}>
+        <Typography sx={{ color: colorTokens.teacherMuted, fontSize: 13, fontWeight: 800 }}>
           {title}
         </Typography>
-        <Typography sx={{ color: COLORS.navyDark, fontSize: { xs: 24, sm: 28, md: 32 }, fontWeight: 900, lineHeight: 1.15 }}>
+        <Typography sx={{ color: colorTokens.navyDeep, fontSize: { xs: 24, sm: 28, md: 32 }, fontWeight: 900, lineHeight: 1.15 }}>
           {value}
         </Typography>
         <Typography noWrap sx={{ color: "#a0aab5", fontSize: 12, fontWeight: 600, mt: 0.35 }}>
@@ -1114,7 +1101,7 @@ const TeacherLibrary = () => {
               onClick={() => setDialogOpen(true)}
               sx={{
                 ...TEACHER_UI.button,
-                color: COLORS.navyDark,
+                color: colorTokens.navyDeep,
                 bgcolor: "#ffdc83",
                 "&:hover": { bgcolor: "#f5ca5c" },
               }}
@@ -1186,7 +1173,7 @@ const TeacherLibrary = () => {
           sx={{
             ...TEACHER_UI.section,
             mt: 1.1,
-            border: `1px solid ${COLORS.border}`,
+            border: `1px solid ${colorTokens.teacherBorder}`,
             bgcolor: "#fff",
           }}
         >
@@ -1200,7 +1187,7 @@ const TeacherLibrary = () => {
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
-                      <SearchRounded sx={{ color: COLORS.muted }} />
+                      <SearchRounded sx={{ color: colorTokens.teacherMuted }} />
                     </InputAdornment>
                   ),
                 }}
@@ -1257,9 +1244,9 @@ const TeacherLibrary = () => {
                   sx={{
                     width: "100%",
                     height: TEACHER_UI.field.minHeight || 40,
-                    border: `1px solid ${COLORS.border}`,
+                    border: `1px solid ${colorTokens.teacherBorder}`,
                     borderRadius: 2,
-                    color: COLORS.navy,
+                    color: colorTokens.teacherNavy,
                   }}
                 >
                   <FilterAltOffRounded fontSize="small" />
@@ -1274,7 +1261,7 @@ const TeacherLibrary = () => {
           sx={{
             ...TEACHER_UI.section,
             mt: 1.1,
-            border: `1px solid ${COLORS.border}`,
+            border: `1px solid ${colorTokens.teacherBorder}`,
             bgcolor: "#fff",
             minHeight: 260,
           }}
@@ -1286,17 +1273,17 @@ const TeacherLibrary = () => {
             sx={{ mb: 1.1 }}
           >
             <Box>
-              <Typography sx={{ color: COLORS.navyDark, fontSize: 15, fontWeight: 900 }}>
+              <Typography sx={{ color: colorTokens.navyDeep, fontSize: 15, fontWeight: 900 }}>
                 المصادر التعليمية
               </Typography>
-              <Typography sx={{ color: COLORS.muted, fontSize: 9 }}>
+              <Typography sx={{ color: colorTokens.teacherMuted, fontSize: 9 }}>
                 افتح المصدر في تبويب جديد أو انسخ رابطه
               </Typography>
             </Box>
             <Chip
               label={`${filteredItems.length} مصدر`}
               size="small"
-              sx={{ bgcolor: COLORS.navySoft, color: COLORS.navy, fontWeight: 900 }}
+              sx={{ bgcolor: colorTokens.navySoft, color: colorTokens.teacherNavy, fontWeight: 900 }}
             />
           </Stack>
 
@@ -1314,16 +1301,16 @@ const TeacherLibrary = () => {
                   display: "grid",
                   placeItems: "center",
                   borderRadius: 2.2,
-                  color: COLORS.gold,
-                  bgcolor: COLORS.goldSoft,
+                  color: colorTokens.teacherGold,
+                  bgcolor: colorTokens.amberSoft,
                 }}
               >
                 <LibraryBooksRounded />
               </Box>
-              <Typography sx={{ color: COLORS.navyDark, fontSize: 13, fontWeight: 900 }}>
+              <Typography sx={{ color: colorTokens.navyDeep, fontSize: 13, fontWeight: 900 }}>
                 لا توجد مصادر مطابقة
               </Typography>
-              <Typography sx={{ color: COLORS.muted, fontSize: 9.5 }}>
+              <Typography sx={{ color: colorTokens.teacherMuted, fontSize: 9.5 }}>
                 غيّر البحث أو الفلاتر، أو شارك مصدرًا جديدًا
               </Typography>
               {permissions.add && (
@@ -1332,8 +1319,8 @@ const TeacherLibrary = () => {
                 onClick={() => setDialogOpen(true)}
                 sx={{
                   ...TEACHER_UI.button,
-                  bgcolor: COLORS.goldSoft,
-                  color: COLORS.gold,
+                  bgcolor: colorTokens.amberSoft,
+                  color: colorTokens.teacherGold,
                 }}
               >
                 مشاركة مصدر
@@ -1350,7 +1337,7 @@ const TeacherLibrary = () => {
                       p: 1.3,
                       minHeight: 132,
                       borderRadius: 2.4,
-                      border: `1px solid ${COLORS.border}`,
+                      border: `1px solid ${colorTokens.teacherBorder}`,
                       bgcolor: "#fff",
                       display: "flex",
                       flexDirection: "column",
@@ -1371,8 +1358,8 @@ const TeacherLibrary = () => {
                           placeItems: "center",
                           flexShrink: 0,
                           borderRadius: 1.8,
-                          color: COLORS.gold,
-                          bgcolor: COLORS.goldSoft,
+                          color: colorTokens.teacherGold,
+                          bgcolor: colorTokens.amberSoft,
                         }}
                       >
                         <LinkRounded />
@@ -1381,13 +1368,13 @@ const TeacherLibrary = () => {
                       <Box sx={{ minWidth: 0, flex: 1 }}>
                         <Typography
                           noWrap
-                          sx={{ color: COLORS.navyDark, fontSize: 15, fontWeight: 900 }}
+                          sx={{ color: colorTokens.navyDeep, fontSize: 15, fontWeight: 900 }}
                         >
                           {item.title}
                         </Typography>
                         <Typography
                           noWrap
-                          sx={{ color: COLORS.muted, fontSize: 12.5, mt: 0.35 }}
+                          sx={{ color: colorTokens.teacherMuted, fontSize: 12.5, mt: 0.35 }}
                         >
                           {item.link || "رابط غير متاح"}
                         </Typography>
@@ -1401,8 +1388,8 @@ const TeacherLibrary = () => {
                             size="small"
                             sx={{
                               height: 26,
-                              bgcolor: COLORS.navySoft,
-                              color: COLORS.navy,
+                              bgcolor: colorTokens.navySoft,
+                              color: colorTokens.teacherNavy,
                               fontSize: 11.5,
                               fontWeight: 800,
                             }}
@@ -1412,8 +1399,8 @@ const TeacherLibrary = () => {
                             size="small"
                             sx={{
                               height: 26,
-                              bgcolor: COLORS.greenSoft,
-                              color: COLORS.green,
+                              bgcolor: colorTokens.teacherGreenSoft,
+                              color: colorTokens.teacherGreen,
                               fontSize: 11.5,
                               fontWeight: 800,
                             }}
@@ -1424,8 +1411,8 @@ const TeacherLibrary = () => {
                               size="small"
                               sx={{
                                 height: 26,
-                                bgcolor: COLORS.goldSoft,
-                                color: COLORS.gold,
+                                bgcolor: colorTokens.amberSoft,
+                                color: colorTokens.teacherGold,
                                 fontSize: 11.5,
                                 fontWeight: 800,
                               }}
@@ -1444,8 +1431,8 @@ const TeacherLibrary = () => {
                           ...TEACHER_UI.button,
                           minWidth: 104,
                           color: "#fff",
-                          bgcolor: COLORS.navy,
-                          "&:hover": { bgcolor: COLORS.navyDark },
+                          bgcolor: colorTokens.teacherNavy,
+                          "&:hover": { bgcolor: colorTokens.navyDeep },
                         }}
                       >
                         فتح المصدر
@@ -1460,8 +1447,8 @@ const TeacherLibrary = () => {
                               width: 34,
                               height: 34,
                               borderRadius: 1.7,
-                              color: COLORS.navy,
-                              bgcolor: COLORS.navySoft,
+                              color: colorTokens.teacherNavy,
+                              bgcolor: colorTokens.navySoft,
                             }}
                           >
                             <ContentCopyRounded fontSize="small" />
@@ -1499,17 +1486,17 @@ const TeacherLibrary = () => {
                   display: "grid",
                   placeItems: "center",
                   borderRadius: 1.8,
-                  color: COLORS.gold,
-                  bgcolor: COLORS.goldSoft,
+                  color: colorTokens.teacherGold,
+                  bgcolor: colorTokens.amberSoft,
                 }}
               >
                 <LibraryBooksRounded />
               </Box>
               <Box>
-                <Typography sx={{ color: COLORS.navyDark, fontSize: 15, fontWeight: 900 }}>
+                <Typography sx={{ color: colorTokens.navyDeep, fontSize: 15, fontWeight: 900 }}>
                   مشاركة مصدر تعليمي
                 </Typography>
-                <Typography sx={{ color: COLORS.muted, fontSize: 9 }}>
+                <Typography sx={{ color: colorTokens.teacherMuted, fontSize: 9 }}>
                   أضف عنوان المصدر والرابط واربطه بالمادة المناسبة
                 </Typography>
               </Box>
@@ -1622,7 +1609,7 @@ const TeacherLibrary = () => {
                 </FormControl>
 
                 {form.termId && !loadingOfferings && offerings.length === 0 && (
-                  <Typography sx={{ color: COLORS.muted, fontSize: 9, mt: 0.6 }}>
+                  <Typography sx={{ color: colorTokens.teacherMuted, fontSize: 9, mt: 0.6 }}>
                     لا توجد مواد مفعلة صالحة للربط في هذا الترم. يمكنك مشاركة المصدر كمصدر عام.
                   </Typography>
                 )}
@@ -1644,8 +1631,8 @@ const TeacherLibrary = () => {
             onClick={handleSubmit}
             disabled={saving}
             sx={{
-              bgcolor: COLORS.navy,
-              "&:hover": { bgcolor: COLORS.navyDark },
+              bgcolor: colorTokens.teacherNavy,
+              "&:hover": { bgcolor: colorTokens.navyDeep },
             }}
           >
             {saving ? "جاري الحفظ..." : "مشاركة المصدر"}

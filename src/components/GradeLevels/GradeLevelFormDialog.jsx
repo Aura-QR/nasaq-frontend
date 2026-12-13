@@ -24,6 +24,7 @@ import {
 import {
   useForm,
 } from "react-hook-form";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const FIELD_SX = {
   "& .MuiOutlinedInput-root":
@@ -546,7 +547,7 @@ const GradeLevelFormDialog = ({
               "10px",
 
             color:
-              "#244a70",
+              colorTokens.navy,
 
             borderColor:
               "rgba(36,74,112,0.18)",
@@ -575,7 +576,7 @@ const GradeLevelFormDialog = ({
               "10px",
 
             backgroundColor:
-              "#244a70",
+              colorTokens.navy,
 
             boxShadow:
               "none",

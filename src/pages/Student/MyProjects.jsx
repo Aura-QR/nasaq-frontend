@@ -44,31 +44,7 @@ import {
 } from "@/APIs/student";
 
 import ProjectCard from "./components/ProjectCard";
-
-// =====================================================
-// COLORS
-// =====================================================
-
-const COLORS = {
-  navy: "#244a70",
-  deepNavy: "#122f4d",
-  gold: "#d3a44f",
-
-  blue: "#4e8dcc",
-  blueLight: "#edf6ff",
-
-  purple: "#8068c9",
-  purpleLight: "#f3efff",
-
-  orange: "#e69a43",
-  orangeLight: "#fff3e4",
-
-  green: "#43a978",
-  greenLight: "#eaf8f1",
-
-  red: "#d76760",
-  redLight: "#fff0ef",
-};
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 // =====================================================
 // HELPERS
@@ -847,7 +823,7 @@ const MyProjects = () => {
                   "13px",
 
                 color:
-                  COLORS.navy,
+                  colorTokens.navy,
 
                 backgroundColor:
                   "#f2f6fa",
@@ -881,10 +857,10 @@ const MyProjects = () => {
                   "14px",
 
                 color:
-                  COLORS.purple,
+                  colorTokens.purple,
 
                 backgroundColor:
-                  COLORS.purpleLight,
+                  colorTokens.purpleLight,
               }}
             >
               <AssignmentRounded
@@ -899,7 +875,7 @@ const MyProjects = () => {
                 component="h1"
                 sx={{
                   color:
-                    COLORS.deepNavy,
+                    colorTokens.navyDeep,
 
                   fontSize: {
                     xs: "18px",
@@ -954,10 +930,10 @@ const MyProjects = () => {
               }
               label={`${stats.total} مشاريع`}
               color={
-                COLORS.blue
+                colorTokens.blue
               }
               background={
-                COLORS.blueLight
+                colorTokens.blueLight
               }
             />
 
@@ -967,10 +943,10 @@ const MyProjects = () => {
               }
               label={`${stats.pending} لم يُسلّم`}
               color={
-                COLORS.orange
+                colorTokens.orange
               }
               background={
-                COLORS.orangeLight
+                colorTokens.orangeLight
               }
             />
 
@@ -980,10 +956,10 @@ const MyProjects = () => {
               }
               label={`${stats.submitted} بانتظار التصحيح`}
               color={
-                COLORS.purple
+                colorTokens.purple
               }
               background={
-                COLORS.purpleLight
+                colorTokens.purpleLight
               }
             />
 
@@ -993,10 +969,10 @@ const MyProjects = () => {
               }
               label={`${stats.graded} تم التصحيح`}
               color={
-                COLORS.green
+                colorTokens.green
               }
               background={
-                COLORS.greenLight
+                colorTokens.greenLight
               }
             />
 
@@ -1009,11 +985,11 @@ const MyProjects = () => {
                   className
                 }
                 color={
-                  COLORS.navy
+                  colorTokens.navy
                 }
                 background="#f5f7f9"
                 iconColor={
-                  COLORS.gold
+                  colorTokens.gold
                 }
               />
             )}
@@ -1069,7 +1045,7 @@ const MyProjects = () => {
             <TuneRounded
               sx={{
                 color:
-                  COLORS.blue,
+                  colorTokens.blue,
 
                 fontSize: 18,
               }}
@@ -1078,7 +1054,7 @@ const MyProjects = () => {
             <Typography
               sx={{
                 color:
-                  COLORS.deepNavy,
+                  colorTokens.navyDeep,
 
                 fontSize:
                   "9px",
@@ -1119,7 +1095,7 @@ const MyProjects = () => {
                 "#f8fafb",
 
               color:
-                COLORS.navy,
+                colorTokens.navy,
 
               fontSize: "8px",
 
@@ -1258,7 +1234,7 @@ const MyProjects = () => {
                 <Typography
                   sx={{
                     color:
-                      COLORS.deepNavy,
+                      colorTokens.navyDeep,
 
                     fontSize: {
                       xs: "13px",
@@ -1416,16 +1392,16 @@ const FilterChip = ({
 
       color: active
         ? "#fff"
-        : COLORS.navy,
+        : colorTokens.navy,
 
       backgroundColor:
         active
-          ? COLORS.navy
+          ? colorTokens.navy
           : "#f7f9fb",
 
       border:
         active
-          ? "1px solid #244a70"
+          ? `1px solid ${colorTokens.navy}`
           : "1px solid rgba(36,74,112,.07)",
 
       fontSize: "7.5px",
@@ -1500,10 +1476,10 @@ const EmptyProjects = ({
             "22px",
 
           color:
-            COLORS.purple,
+            colorTokens.purple,
 
           backgroundColor:
-            COLORS.purpleLight,
+            colorTokens.purpleLight,
         }}
       >
         <AssignmentRounded
@@ -1516,7 +1492,7 @@ const EmptyProjects = ({
       <Typography
         sx={{
           color:
-            COLORS.deepNavy,
+            colorTokens.navyDeep,
 
           fontSize: {
             xs: "14px",

@@ -24,26 +24,7 @@ import Container from "@/components/Container/Container";
 import { translateGender } from "@/utils/helpers/translateGender";
 
 import { useStudentClass } from "@/utils/hooks/apis/student/useStudent";
-
-// =====================================================
-// COLORS
-// =====================================================
-
-const COLORS = {
-  navy: "#244a70",
-  deepNavy: "#122f4d",
-  blue: "#4e8dcc",
-  blueLight: "#edf6ff",
-  green: "#43a978",
-  greenLight: "#eaf8f1",
-  gold: "#d3a44f",
-  goldLight: "#fff8e9",
-  purple: "#8068c9",
-  purpleLight: "#f3efff",
-  gray: "#87939e",
-  grayLight: "#f6f8fa",
-  border: "#e8edf2",
-};
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 // =====================================================
 // HELPERS
@@ -161,8 +142,8 @@ const getStatusInfo = (value) => {
   if (active) {
     return {
       label: "نشط",
-      color: COLORS.green,
-      background: COLORS.greenLight,
+      color: colorTokens.green,
+      background: colorTokens.greenLight,
     };
   }
 
@@ -176,8 +157,8 @@ const getStatusInfo = (value) => {
 
   return {
     label: "غير محدد",
-    color: COLORS.gray,
-    background: COLORS.grayLight,
+    color: colorTokens.gray,
+    background: colorTokens.grayLight,
   };
 };
 
@@ -202,14 +183,14 @@ const MyClass = () => {
           sx={{
             minHeight: 220,
             borderRadius: "22px",
-            border: `1px solid ${COLORS.border}`,
+            border: `1px solid ${colorTokens.classBorder}`,
             display: "grid",
             placeItems: "center",
           }}
         >
           <Typography
             sx={{
-              color: COLORS.gray,
+              color: colorTokens.gray,
               fontSize: "12px",
               fontWeight: 700,
             }}
@@ -244,7 +225,7 @@ const MyClass = () => {
               mt: 1.5,
               minHeight: 260,
               borderRadius: "22px",
-              border: `1px solid ${COLORS.border}`,
+              border: `1px solid ${colorTokens.classBorder}`,
               display: "grid",
               placeItems: "center",
               p: 3,
@@ -260,8 +241,8 @@ const MyClass = () => {
                   width: 64,
                   height: 64,
                   bgcolor:
-                    COLORS.blueLight,
-                  color: COLORS.blue,
+                    colorTokens.blueLight,
+                  color: colorTokens.blue,
                 }}
               >
                 <SchoolRounded />
@@ -270,7 +251,7 @@ const MyClass = () => {
               <Typography
                 sx={{
                   color:
-                    COLORS.deepNavy,
+                    colorTokens.navyDeep,
                   fontWeight: 900,
                   fontSize: "16px",
                 }}
@@ -281,7 +262,7 @@ const MyClass = () => {
 
               <Typography
                 sx={{
-                  color: COLORS.gray,
+                  color: colorTokens.gray,
                   fontSize: "11px",
                 }}
               >
@@ -359,7 +340,7 @@ const MyClass = () => {
               md: 2.2,
             },
             borderRadius: "22px",
-            border: `1px solid ${COLORS.border}`,
+            border: `1px solid ${colorTokens.classBorder}`,
             background:
               "linear-gradient(135deg,#f8fbff 0%,#ffffff 55%,#fffaf0 100%)",
             overflow: "hidden",
@@ -407,8 +388,8 @@ const MyClass = () => {
                   height: 56,
                   borderRadius: "16px",
                   bgcolor:
-                    COLORS.blueLight,
-                  color: COLORS.blue,
+                    colorTokens.blueLight,
+                  color: colorTokens.blue,
                 }}
               >
                 <SchoolRounded
@@ -422,7 +403,7 @@ const MyClass = () => {
                 <Typography
                   sx={{
                     color:
-                      COLORS.deepNavy,
+                      colorTokens.navyDeep,
                     fontWeight: 900,
                     fontSize: {
                       xs: "18px",
@@ -439,7 +420,7 @@ const MyClass = () => {
                 <Typography
                   sx={{
                     mt: 0.35,
-                    color: COLORS.gray,
+                    color: colorTokens.gray,
                     fontSize: "9px",
                   }}
                 >
@@ -461,9 +442,9 @@ const MyClass = () => {
                   MeetingRoomRounded
                 }
                 label={`فصل ${roomNumber}`}
-                color={COLORS.navy}
+                color={colorTokens.navy}
                 background={
-                  COLORS.blueLight
+                  colorTokens.blueLight
                 }
               />
 
@@ -471,10 +452,10 @@ const MyClass = () => {
                 icon={WcRounded}
                 label={gender}
                 color={
-                  COLORS.purple
+                  colorTokens.purple
                 }
                 background={
-                  COLORS.purpleLight
+                  colorTokens.purpleLight
                 }
               />
 
@@ -510,9 +491,9 @@ const MyClass = () => {
             icon={SchoolRounded}
             title="السنة الدراسية"
             value={academicYear}
-            color={COLORS.blue}
+            color={colorTokens.blue}
             background={
-              COLORS.blueLight
+              colorTokens.blueLight
             }
           />
 
@@ -520,9 +501,9 @@ const MyClass = () => {
             icon={MeetingRoomRounded}
             title="رقم الفصل"
             value={roomNumber}
-            color={COLORS.gold}
+            color={colorTokens.gold}
             background={
-              COLORS.goldLight
+              colorTokens.goldPale
             }
           />
 
@@ -530,9 +511,9 @@ const MyClass = () => {
             icon={WcRounded}
             title="النوع"
             value={gender}
-            color={COLORS.purple}
+            color={colorTokens.purple}
             background={
-              COLORS.purpleLight
+              colorTokens.purpleLight
             }
           />
 
@@ -557,9 +538,9 @@ const MyClass = () => {
                 ? `${currentClass.maxCapacity} طالب`
                 : "غير متاح"
             }
-            color={COLORS.blue}
+            color={colorTokens.blue}
             background={
-              COLORS.blueLight
+              colorTokens.blueLight
             }
           />
 
@@ -570,8 +551,8 @@ const MyClass = () => {
                 icon={GroupsRounded}
                 title="عدد الطلاب"
                 value={`${currentClass.currentEnrollment} طالب`}
-                color={COLORS.green}
-                background={COLORS.greenLight}
+                color={colorTokens.green}
+                background={colorTokens.greenLight}
               />
             )}
 
@@ -582,8 +563,8 @@ const MyClass = () => {
                 icon={MeetingRoomRounded}
                 title="الأماكن المتاحة"
                 value={`${currentClass.availableSeats} مكان`}
-                color={COLORS.gold}
-                background={COLORS.goldLight}
+                color={colorTokens.gold}
+                background={colorTokens.goldPale}
               />
             )}
 
@@ -594,9 +575,9 @@ const MyClass = () => {
               currentClass?.teacherInChargeId ||
                 currentClass?.teacherInCharge
             )}
-            color={COLORS.purple}
+            color={colorTokens.purple}
             background={
-              COLORS.purpleLight
+              colorTokens.purpleLight
             }
           />
         </Box>
@@ -622,7 +603,7 @@ const PageHeader = ({
       },
       py: 1.15,
       borderRadius: "18px",
-      border: `1px solid ${COLORS.border}`,
+      border: `1px solid ${colorTokens.classBorder}`,
       background:
         "linear-gradient(90deg,#ffffff 0%,#f7fbff 100%)",
     }}
@@ -644,8 +625,8 @@ const PageHeader = ({
             height: 38,
             borderRadius: "12px",
             bgcolor:
-              COLORS.blueLight,
-            color: COLORS.navy,
+              colorTokens.blueLight,
+            color: colorTokens.navy,
             border:
               "1px solid #dde9f4",
             "&:hover": {
@@ -660,7 +641,7 @@ const PageHeader = ({
           <Typography
             sx={{
               color:
-                COLORS.deepNavy,
+                colorTokens.navyDeep,
               fontWeight: 900,
               fontSize: {
                 xs: "16px",
@@ -673,7 +654,7 @@ const PageHeader = ({
 
           <Typography
             sx={{
-              color: COLORS.gray,
+              color: colorTokens.gray,
               fontSize: "8px",
             }}
           >
@@ -689,8 +670,8 @@ const PageHeader = ({
           height: 42,
           borderRadius: "13px",
           bgcolor:
-            COLORS.goldLight,
-          color: COLORS.gold,
+            colorTokens.goldPale,
+          color: colorTokens.gold,
         }}
       >
         <SchoolRounded />
@@ -716,7 +697,7 @@ const InfoCard = ({
       p: 1.5,
       minHeight: 88,
       borderRadius: "16px",
-      border: `1px solid ${COLORS.border}`,
+      border: `1px solid ${colorTokens.classBorder}`,
       display: "flex",
       alignItems: "center",
       gap: 1.1,
@@ -753,7 +734,7 @@ const InfoCard = ({
     >
       <Typography
         sx={{
-          color: COLORS.gray,
+          color: colorTokens.gray,
           fontSize: "8px",
           fontWeight: 700,
         }}
@@ -765,7 +746,7 @@ const InfoCard = ({
         sx={{
           mt: 0.2,
           color:
-            COLORS.deepNavy,
+            colorTokens.navyDeep,
           fontSize: "12px",
           fontWeight: 900,
           lineHeight: 1.35,

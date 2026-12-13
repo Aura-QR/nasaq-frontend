@@ -64,6 +64,7 @@ import {
   sortTerms,
   toInputDate,
 } from "@/utils/school/academicYearData";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const FIELD_SX = {
   "& .MuiOutlinedInput-root":
@@ -472,7 +473,7 @@ const TermFormDialog = ({
               "10px",
 
             backgroundColor:
-              "#244a70",
+              colorTokens.navy,
 
             "&:hover": {
               backgroundColor:
@@ -798,7 +799,7 @@ const BulkDialog = ({
                 "fit-content",
 
               color:
-                "#244a70",
+                colorTokens.navy,
 
               fontWeight: 800,
             }}
@@ -849,7 +850,7 @@ const BulkDialog = ({
               "10px",
 
             backgroundColor:
-              "#244a70",
+              colorTokens.navy,
 
             "&:hover": {
               backgroundColor:
@@ -1351,7 +1352,7 @@ const TermsManager = ({
                   "11px",
 
                 color:
-                  "#244a70",
+                  colorTokens.navy,
 
                 borderColor:
                   "rgba(36,74,112,0.18)",
@@ -1403,7 +1404,7 @@ const TermsManager = ({
                       "11px",
 
                     color:
-                      "#244a70",
+                      colorTokens.navy,
 
                     borderColor:
                       "rgba(36,74,112,0.18)",
@@ -1443,7 +1444,7 @@ const TermsManager = ({
                   "11px",
 
                 color:
-                  "#244a70",
+                  colorTokens.navy,
 
                 borderColor:
                   "rgba(36,74,112,0.18)",
@@ -1487,7 +1488,7 @@ const TermsManager = ({
                   "#ffffff",
 
                 backgroundColor:
-                  "#244a70",
+                  colorTokens.navy,
 
                 boxShadow:
                   "none",
@@ -1614,7 +1615,7 @@ const TermsManager = ({
               label={`الإجمالي: ${terms.length}`}
               sx={{
                 color:
-                  "#244a70",
+                  colorTokens.navy,
 
                 backgroundColor:
                   "rgba(36,74,112,0.07)",
@@ -1782,7 +1783,7 @@ const TermsManager = ({
                         "9%",
 
                       color:
-                        "#244a70",
+                        colorTokens.navy,
 
                       fontSize:
                         "9px",
@@ -1800,7 +1801,7 @@ const TermsManager = ({
                         "23%",
 
                       color:
-                        "#244a70",
+                        colorTokens.navy,
 
                       fontSize:
                         "9px",
@@ -1818,7 +1819,7 @@ const TermsManager = ({
                         "22%",
 
                       color:
-                        "#244a70",
+                        colorTokens.navy,
 
                       fontSize:
                         "9px",
@@ -1836,7 +1837,7 @@ const TermsManager = ({
                         "22%",
 
                       color:
-                        "#244a70",
+                        colorTokens.navy,
 
                       fontSize:
                         "9px",
@@ -1854,7 +1855,7 @@ const TermsManager = ({
                         "14%",
 
                       color:
-                        "#244a70",
+                        colorTokens.navy,
 
                       fontSize:
                         "9px",
@@ -1872,7 +1873,7 @@ const TermsManager = ({
                         "10%",
 
                       color:
-                        "#244a70",
+                        colorTokens.navy,
 
                       fontSize:
                         "9px",
@@ -2049,7 +2050,7 @@ const TermsManager = ({
                                     height: 32,
 
                                     color:
-                                      "#244a70",
+                                      colorTokens.navy,
 
                                     backgroundColor:
                                       "rgba(36,74,112,0.08)",
@@ -2242,7 +2243,7 @@ const TermsManager = ({
                           }
                           sx={{
                             color:
-                              "#244a70",
+                              colorTokens.navy,
 
                             fontWeight: 800,
                           }}
@@ -2432,7 +2433,7 @@ const TermsManager = ({
                 "10px",
 
               backgroundColor:
-                "#244a70",
+                colorTokens.navy,
 
               "&:hover": {
                 backgroundColor:

@@ -55,6 +55,7 @@ import {
   fetchStages,
   updateStage,
 } from "@/APIs/school/stages";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const unwrapData = (
   response
@@ -668,7 +669,7 @@ const StagesList = () => {
                     "12px",
 
                   color:
-                    "#244a70",
+                    colorTokens.navy,
 
                   borderColor:
                     "rgba(36,74,112,0.18)",
@@ -710,7 +711,7 @@ const StagesList = () => {
                       "#ffffff",
 
                     backgroundColor:
-                      "#244a70",
+                      colorTokens.navy,
 
                     boxShadow:
                       "none",
@@ -1077,7 +1078,7 @@ const StagesList = () => {
                         "11px",
 
                       backgroundColor:
-                        "#244a70",
+                        colorTokens.navy,
 
                       fontWeight: 800,
                     }}
@@ -1116,7 +1117,7 @@ const StagesList = () => {
                           width: "52%",
 
                           color:
-                            "#244a70",
+                            colorTokens.navy,
 
                           fontSize:
                             "9px",
@@ -1133,7 +1134,7 @@ const StagesList = () => {
                           width: "24%",
 
                           color:
-                            "#244a70",
+                            colorTokens.navy,
 
                           fontSize:
                             "9px",
@@ -1150,7 +1151,7 @@ const StagesList = () => {
                           width: "24%",
 
                           color:
-                            "#244a70",
+                            colorTokens.navy,
 
                           fontSize:
                             "9px",
@@ -1227,7 +1228,7 @@ const StagesList = () => {
                                       flexShrink: 0,
 
                                       color:
-                                        "#244a70",
+                                        colorTokens.navy,
 
                                       backgroundColor:
                                         "rgba(36,74,112,0.08)",
@@ -1287,7 +1288,7 @@ const StagesList = () => {
                                   label={`الترتيب ${stage?.order}`}
                                   sx={{
                                     color:
-                                      "#244a70",
+                                      colorTokens.navy,
 
                                     backgroundColor:
                                       "rgba(36,74,112,0.07)",
@@ -1300,7 +1301,7 @@ const StagesList = () => {
                                     "& .MuiChip-icon":
                                       {
                                         color:
-                                          "#244a70",
+                                          colorTokens.navy,
 
                                         fontSize: 14,
                                       },
@@ -1329,7 +1330,7 @@ const StagesList = () => {
                                         height: 34,
 
                                         color:
-                                          "#244a70",
+                                          colorTokens.navy,
 
                                         backgroundColor:
                                           "rgba(36,74,112,0.08)",
@@ -1511,7 +1512,7 @@ const StagesList = () => {
                               }
                               sx={{
                                 color:
-                                  "#244a70",
+                                  colorTokens.navy,
 
                                 fontWeight: 800,
                               }}

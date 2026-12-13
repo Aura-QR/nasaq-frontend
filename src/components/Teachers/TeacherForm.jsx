@@ -19,6 +19,7 @@ import Select from "@/components/Select/Select";
 import SubjectCheckBoxes from "@/components/Selector/SubjectCheckBoxes";
 
 import Status from "@/utils/constants/Status";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const sectionSx = {
   p: {
@@ -389,7 +390,7 @@ const TeacherForm = ({
                   fontWeight: 700,
                   userSelect: "none",
                   "&:has(input:checked)": {
-                    borderColor: "var(--color-primary, #244A70)",
+                    borderColor: `var(--color-primary, ${colorTokens.navy})`,
                     backgroundColor: "rgba(36, 74, 112, 0.06)",
                   },
                 }}
@@ -398,7 +399,7 @@ const TeacherForm = ({
                   type="checkbox"
                   value={day.value}
                   {...register("workDays")}
-                  style={{ accentColor: "#244A70", width: 16, height: 16 }}
+                  style={{ accentColor: colorTokens.navy, width: 16, height: 16 }}
                 />
                 {day.label}
               </Box>

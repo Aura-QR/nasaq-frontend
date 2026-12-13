@@ -26,56 +26,32 @@ import Container from "@/components/Container/Container";
 import {
   useStudentSubjects,
 } from "@/utils/hooks/apis/student/useStudent";
-
-// =====================================================
-// COLORS
-// =====================================================
-
-const COLORS = {
-  navy: "#244a70",
-  deepNavy: "#122f4d",
-  gold: "#d3a44f",
-
-  blue: "#4e8dcc",
-  blueLight: "#edf6ff",
-
-  green: "#43a978",
-  greenLight: "#eaf8f1",
-
-  orange: "#e69a43",
-  orangeLight: "#fff3e4",
-
-  purple: "#8068c9",
-  purpleLight: "#f3efff",
-
-  pink: "#d77993",
-  pinkLight: "#fff0f4",
-};
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const SUBJECT_STYLES = [
   {
-    color: COLORS.blue,
-    background: COLORS.blueLight,
+    color: colorTokens.blue,
+    background: colorTokens.blueLight,
     border: "#d9eafb",
   },
   {
-    color: COLORS.green,
-    background: COLORS.greenLight,
+    color: colorTokens.green,
+    background: colorTokens.greenLight,
     border: "#d7eee3",
   },
   {
-    color: COLORS.orange,
-    background: COLORS.orangeLight,
+    color: colorTokens.orange,
+    background: colorTokens.orangeLight,
     border: "#f4e0c6",
   },
   {
-    color: COLORS.purple,
-    background: COLORS.purpleLight,
+    color: colorTokens.purple,
+    background: colorTokens.purpleLight,
     border: "#e3dcfb",
   },
   {
-    color: COLORS.pink,
-    background: COLORS.pinkLight,
+    color: colorTokens.pink,
+    background: colorTokens.pinkLight,
     border: "#f2dde4",
   },
 ];
@@ -435,7 +411,7 @@ const MySubjects = () => {
                   "13px",
 
                 color:
-                  COLORS.navy,
+                  colorTokens.navy,
 
                 backgroundColor:
                   "#f2f6fa",
@@ -471,10 +447,10 @@ const MySubjects = () => {
                   "14px",
 
                 color:
-                  COLORS.blue,
+                  colorTokens.blue,
 
                 backgroundColor:
-                  COLORS.blueLight,
+                  colorTokens.blueLight,
               }}
             >
               <AutoStoriesRounded
@@ -491,7 +467,7 @@ const MySubjects = () => {
                 component="h1"
                 sx={{
                   color:
-                    COLORS.deepNavy,
+                    colorTokens.navyDeep,
 
                   fontSize: {
                     xs: "18px",
@@ -537,7 +513,7 @@ const MySubjects = () => {
                 height: 33,
 
                 color:
-                  COLORS.navy,
+                  colorTokens.navy,
 
                 backgroundColor:
                   "#f5f8fa",
@@ -553,7 +529,7 @@ const MySubjects = () => {
                 "& .MuiChip-icon":
                   {
                     color:
-                      COLORS.gold,
+                      colorTokens.gold,
 
                     fontSize:
                       "17px",
@@ -621,10 +597,10 @@ const MySubjects = () => {
                   "12px",
 
                 color:
-                  COLORS.blue,
+                  colorTokens.blue,
 
                 backgroundColor:
-                  COLORS.blueLight,
+                  colorTokens.blueLight,
               }}
             >
               <MenuBookRounded
@@ -638,7 +614,7 @@ const MySubjects = () => {
               <Typography
                 sx={{
                   color:
-                    COLORS.deepNavy,
+                    colorTokens.navyDeep,
 
                   fontSize:
                     "19px",
@@ -709,13 +685,13 @@ const MySubjects = () => {
                   "12px",
 
                 color: hasClass
-                  ? COLORS.green
-                  : COLORS.orange,
+                  ? colorTokens.green
+                  : colorTokens.orange,
 
                 backgroundColor:
                   hasClass
-                    ? COLORS.greenLight
-                    : COLORS.orangeLight,
+                    ? colorTokens.greenLight
+                    : colorTokens.orangeLight,
               }}
             >
               <SchoolRounded
@@ -730,7 +706,7 @@ const MySubjects = () => {
                 noWrap
                 sx={{
                   color:
-                    COLORS.deepNavy,
+                    colorTokens.navyDeep,
 
                   fontSize:
                     "11px",
@@ -772,7 +748,7 @@ const MySubjects = () => {
                 mb: 1,
 
                 color:
-                  COLORS.deepNavy,
+                  colorTokens.navyDeep,
 
                 fontSize: {
                   xs: "14px",
@@ -950,7 +926,7 @@ const MySubjects = () => {
                         noWrap
                         sx={{
                           color:
-                            COLORS.deepNavy,
+                            colorTokens.navyDeep,
 
                           fontSize:
                             "12px",
@@ -1098,13 +1074,13 @@ const MySubjects = () => {
 
                   color:
                     hasClass
-                      ? COLORS.blue
-                      : COLORS.orange,
+                      ? colorTokens.blue
+                      : colorTokens.orange,
 
                   backgroundColor:
                     hasClass
-                      ? COLORS.blueLight
-                      : COLORS.orangeLight,
+                      ? colorTokens.blueLight
+                      : colorTokens.orangeLight,
                 }}
               >
                 {hasClass ? (
@@ -1127,7 +1103,7 @@ const MySubjects = () => {
               <Typography
                 sx={{
                   color:
-                    COLORS.deepNavy,
+                    colorTokens.navyDeep,
 
                   fontSize: {
                     xs: "15px",

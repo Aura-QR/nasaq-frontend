@@ -8,10 +8,10 @@ import { transformSync } from 'esbuild';
 import { hasPermission } from '../src/shared/auth/permissions.js';
 import { teacherPreparationRedirect } from '../src/shared/navigation/preparationRoutes.js';
 
-const require = createRequire(import.meta.url);
-
 function loadModule(relPath, mocks) {
-  const source = readFileSync(new URL(relPath, import.meta.url), 'utf8');
+  const sourceUrl = new URL(relPath, import.meta.url);
+  const source = readFileSync(sourceUrl, 'utf8');
+  const require = createRequire(sourceUrl);
   const compiled = transformSync(source, {
     loader: relPath.endsWith('.jsx') ? 'jsx' : 'js',
     jsx: 'automatic',

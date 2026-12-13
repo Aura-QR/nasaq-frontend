@@ -21,6 +21,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import { fetchStudentLessonHomework } from "@/APIs/student";
 import HomeworkHandIn from "./HomeworkHandIn";
+import { colorTokens } from "../../../utils/theme/colorTokens.js";
 
 /*
  * واجبات الدروس.
@@ -29,19 +30,6 @@ import HomeworkHandIn from "./HomeworkHandIn";
  * داخل صفحة الدرس فقط، وصفحة «واجباتي» تعرض الواجبات الإلكترونية وحدها،
  * فلا يجده الطالب حيث يبحث عنه. هذا القسم يعرضه هنا مع المادة وموعد التسليم.
  */
-
-const COLORS = {
-  navy: "#244a70",
-  deepNavy: "#122f4d",
-  orange: "#e69a43",
-  orangeLight: "#fff3e4",
-  blue: "#4e8dcc",
-  blueLight: "#edf6ff",
-  red: "#d76760",
-  redLight: "#fff0ef",
-  gray: "#87939e",
-  grayLight: "#f3f5f7",
-};
 
 /** اليوم بتوقيت المدرسة بصيغة YYYY-MM-DD. */
 const todayKey = () =>
@@ -73,11 +61,11 @@ const formatDay = (key) => {
 };
 
 const dueStatus = (dueAt, today) => {
-  if (!dueAt) return { label: "بدون موعد", color: COLORS.gray, background: COLORS.grayLight };
-  if (dueAt === today) return { label: "مطلوب اليوم", color: COLORS.red, background: COLORS.redLight };
-  if (dueAt === addDays(today, 1)) return { label: "مطلوب غدًا", color: COLORS.orange, background: COLORS.orangeLight };
-  if (dueAt > today) return { label: "قادم", color: COLORS.blue, background: COLORS.blueLight };
-  return { label: "انتهى موعده", color: COLORS.gray, background: COLORS.grayLight };
+  if (!dueAt) return { label: "بدون موعد", color: colorTokens.gray, background: colorTokens.homeworkGrayLight };
+  if (dueAt === today) return { label: "مطلوب اليوم", color: colorTokens.red, background: colorTokens.redLight };
+  if (dueAt === addDays(today, 1)) return { label: "مطلوب غدًا", color: colorTokens.orange, background: colorTokens.orangeLight };
+  if (dueAt > today) return { label: "قادم", color: colorTokens.blue, background: colorTokens.blueLight };
+  return { label: "انتهى موعده", color: colorTokens.gray, background: colorTokens.homeworkGrayLight };
 };
 
 function HomeworkCard({ item, today, onChange }) {
@@ -103,7 +91,7 @@ function HomeworkCard({ item, today, onChange }) {
               size="small"
               icon={<MenuBookRounded sx={{ fontSize: 15 }} />}
               label={item.subjectName}
-              sx={{ fontWeight: 800, color: COLORS.navy, backgroundColor: "#f2f6fa" }}
+              sx={{ fontWeight: 800, color: colorTokens.navy, backgroundColor: "#f2f6fa" }}
             />
           )}
           <Chip
@@ -113,7 +101,7 @@ function HomeworkCard({ item, today, onChange }) {
           />
         </Stack>
         {item.dueAt && (
-          <Stack direction="row" alignItems="center" gap={0.5} sx={{ color: COLORS.gray }}>
+          <Stack direction="row" alignItems="center" gap={0.5} sx={{ color: colorTokens.gray }}>
             <EventRounded sx={{ fontSize: 16 }} />
             <Typography sx={{ fontSize: 12, fontWeight: 700 }}>
               التسليم: {formatDay(item.dueAt)}
@@ -122,7 +110,7 @@ function HomeworkCard({ item, today, onChange }) {
         )}
       </Stack>
 
-      <Typography sx={{ mt: 1, fontSize: 15, fontWeight: 900, color: COLORS.deepNavy }}>
+      <Typography sx={{ mt: 1, fontSize: 15, fontWeight: 900, color: colorTokens.navyDeep }}>
         {toArabicDigits(item.title)}
       </Typography>
 
@@ -147,7 +135,7 @@ function HomeworkCard({ item, today, onChange }) {
       )}
 
       <Stack direction="row" alignItems="center" justifyContent="space-between" gap={1} flexWrap="wrap" sx={{ mt: 1 }}>
-        <Stack direction="row" alignItems="center" gap={1.5} flexWrap="wrap" sx={{ color: COLORS.gray }}>
+        <Stack direction="row" alignItems="center" gap={1.5} flexWrap="wrap" sx={{ color: colorTokens.gray }}>
           {item.lessonTitle && (
             <Typography sx={{ fontSize: 12 }}>الدرس: {item.lessonTitle}</Typography>
           )}
@@ -217,11 +205,11 @@ export default function LessonHomeworkSection() {
   return (
     <Box sx={{ mb: 1.5 }}>
       <Stack direction="row" alignItems="baseline" gap={1} sx={{ mb: 1 }}>
-        <Typography sx={{ fontSize: 16, fontWeight: 900, color: COLORS.deepNavy }}>
+        <Typography sx={{ fontSize: 16, fontWeight: 900, color: colorTokens.navyDeep }}>
           واجبات الدروس
         </Typography>
         {!loading && (
-          <Typography sx={{ fontSize: 12, color: COLORS.gray }}>
+          <Typography sx={{ fontSize: 12, color: colorTokens.gray }}>
             {current.length
               ? `${current.length} مطلوب${toHandIn ? ` · ${toHandIn} لم يُسلَّم` : " · سُلّمت كلها"}`
               : "لا توجد واجبات مطلوبة حاليًا"}
@@ -260,7 +248,7 @@ export default function LessonHomeworkSection() {
         </Stack>
       )}
 
-      <Typography sx={{ mt: 2, fontSize: 16, fontWeight: 900, color: COLORS.deepNavy }}>
+      <Typography sx={{ mt: 2, fontSize: 16, fontWeight: 900, color: colorTokens.navyDeep }}>
         الواجبات الإلكترونية
       </Typography>
     </Box>

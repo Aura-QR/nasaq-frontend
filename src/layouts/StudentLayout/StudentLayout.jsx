@@ -38,6 +38,7 @@ import {
   getStudentMe,
   unwrapData,
 } from "@/APIs/student/dashboard";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 // =====================================================
 // USER HELPERS
@@ -389,7 +390,7 @@ const StudentLayout = () => {
                     sm: "inline-flex",
                   },
                   borderRadius: "12px",
-                  color: "#244a70",
+                  color: colorTokens.navy,
                   backgroundColor:
                     "#f3f7fb",
                   border:
@@ -425,7 +426,7 @@ const StudentLayout = () => {
                 width: 40,
                 height: 40,
                 borderRadius: "12px",
-                color: "#244a70",
+                color: colorTokens.navy,
                 backgroundColor: "#f3f7fb",
                 border: "1px solid rgba(36,74,112,.06)",
                 "&:hover": { backgroundColor: "#eaf1f7" },
@@ -450,7 +451,7 @@ const StudentLayout = () => {
                   width: 40,
                   height: 40,
                   background:
-                    "linear-gradient(135deg,#244a70,#315e88)",
+                    `linear-gradient(135deg,${colorTokens.navy},#315e88)`,
                   color: "#fff",
                   fontSize: "14px",
                   fontWeight: 900,

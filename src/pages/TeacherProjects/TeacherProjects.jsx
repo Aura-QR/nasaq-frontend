@@ -80,25 +80,9 @@ import { fetchActiveAcademicYear } from "@/APIs/school/academicYears";
 import { academicRecordPeriod, YEAR_FILTER_OPTIONS } from "@/utils/academicRecordYear";
 
 import nasaqLogo from "../../images/wadq-logo.png";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const DATE_LOCALE = "ar-EG-u-nu-latn";
-
-const COLORS = {
-  navy: "#173F67",
-  navyLight: "#2C648F",
-  gold: "#D69A17",
-  goldSoft: "#FFF5D9",
-  green: "#1B8E62",
-  greenSoft: "#EAF8F1",
-  red: "#D44848",
-  redSoft: "#FFF0F0",
-  page: "#FFFFFF",
-  surface: "#FFFFFF",
-  muted: "#7D8CA0",
-  border: "#DCE5ED",
-  soft: "#F7FAFC",
-  text: "#092A4A",
-};
 
 const EMPTY_FORM = {
   id: "",
@@ -615,19 +599,19 @@ const StatCard = ({ icon, title, value, subtitle, tone = "navy" }) => {
   const tones = {
     navy: {
       background: "#EDF3F8",
-      color: COLORS.navy,
+      color: colorTokens.projectNavy,
     },
     green: {
-      background: COLORS.greenSoft,
-      color: COLORS.green,
+      background: colorTokens.greenLight,
+      color: colorTokens.projectGreen,
     },
     gold: {
-      background: COLORS.goldSoft,
-      color: COLORS.gold,
+      background: colorTokens.projectGoldSoft,
+      color: colorTokens.projectGold,
     },
     red: {
-      background: COLORS.redSoft,
-      color: COLORS.red,
+      background: colorTokens.teacherRedSoft,
+      color: colorTokens.projectRed,
     },
   };
 
@@ -636,7 +620,7 @@ const StatCard = ({ icon, title, value, subtitle, tone = "navy" }) => {
       elevation={0}
       sx={{
         ...TEACHER_UI.statCard,
-        border: `1px solid ${COLORS.border}`,
+        border: `1px solid ${colorTokens.projectBorder}`,
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
@@ -646,7 +630,7 @@ const StatCard = ({ icon, title, value, subtitle, tone = "navy" }) => {
       <Box sx={{ minWidth: 0, textAlign: "right" }}>
         <Typography
           sx={{
-            color: COLORS.muted,
+            color: colorTokens.projectMuted,
             fontWeight: 800,
             fontSize: 12,
           }}
@@ -655,7 +639,7 @@ const StatCard = ({ icon, title, value, subtitle, tone = "navy" }) => {
         </Typography>
         <Typography
           sx={{
-            color: COLORS.text,
+            color: colorTokens.navyInk,
             fontWeight: 900,
             fontSize: { xs: 18, md: 20 },
             lineHeight: 1.1,
@@ -1424,10 +1408,10 @@ const TeacherProjects = () => {
           minHeight: "100vh",
           display: "grid",
           placeItems: "center",
-          background: COLORS.page,
+          background: colorTokens.white,
         }}
       >
-        <CircularProgress sx={{ color: COLORS.navy }} />
+        <CircularProgress sx={{ color: colorTokens.projectNavy }} />
       </Box>
     );
   }
@@ -1438,8 +1422,8 @@ const TeacherProjects = () => {
       sx={{
         ...TEACHER_UI.page,
         minHeight: "100vh",
-        background: COLORS.page,
-        color: COLORS.text,
+        background: colorTokens.white,
+        color: colorTokens.navyInk,
       }}
     >
       <Box sx={{ ...TEACHER_UI.container }}>
@@ -1450,7 +1434,7 @@ const TeacherProjects = () => {
             color: "white",
             overflow: "hidden",
             position: "relative",
-            background: `linear-gradient(110deg, ${COLORS.navy} 0%, ${COLORS.navyLight} 100%)`,
+            background: `linear-gradient(110deg, ${colorTokens.projectNavy} 0%, ${colorTokens.projectNavyLight} 100%)`,
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -1570,7 +1554,7 @@ const TeacherProjects = () => {
               startIcon={<AddRounded />}
               sx={{
                 ...TEACHER_UI.button,
-                color: COLORS.text,
+                color: colorTokens.navyInk,
                 background: "#FFDB83",
                 px: 1.5,
                 "&:hover": { background: "#F6C958" },
@@ -1638,7 +1622,7 @@ const TeacherProjects = () => {
           sx={{
             mt: 0.65,
             p: 0.6,
-            border: `1px solid ${COLORS.border}`,
+            border: `1px solid ${colorTokens.projectBorder}`,
             borderRadius: 2.5,
             display: "grid",
             gridTemplateColumns: {
@@ -1657,7 +1641,7 @@ const TeacherProjects = () => {
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">
-                  <SearchRounded sx={{ color: COLORS.muted }} />
+                  <SearchRounded sx={{ color: colorTokens.projectMuted }} />
                 </InputAdornment>
               ),
             }}
@@ -1695,7 +1679,7 @@ const TeacherProjects = () => {
           elevation={0}
           sx={{
             mt: 0.65,
-            border: `1px solid ${COLORS.border}`,
+            border: `1px solid ${colorTokens.projectBorder}`,
             borderRadius: 2.5,
             overflow: "hidden",
             background: "#FBFDFE",
@@ -1716,7 +1700,7 @@ const TeacherProjects = () => {
                 sx={{
                   fontWeight: 900,
                   fontSize: 15,
-                  color: COLORS.text,
+                  color: colorTokens.navyInk,
                   lineHeight: 1.25,
                 }}
               >
@@ -1726,7 +1710,7 @@ const TeacherProjects = () => {
               <Typography
                 sx={{
                   mt: 0.15,
-                  color: COLORS.muted,
+                  color: colorTokens.projectMuted,
                   fontSize: 9.5,
                 }}
               >
@@ -1740,7 +1724,7 @@ const TeacherProjects = () => {
               sx={{
                 height: 22,
                 fontWeight: 900,
-                color: COLORS.navy,
+                color: colorTokens.projectNavy,
                 background: "#EEF3F7",
                 "& .MuiChip-label": {
                   px: 0.9,
@@ -1771,8 +1755,8 @@ const TeacherProjects = () => {
                     borderRadius: 2.5,
                     display: "grid",
                     placeItems: "center",
-                    background: COLORS.goldSoft,
-                    color: COLORS.gold,
+                    background: colorTokens.projectGoldSoft,
+                    color: colorTokens.projectGold,
                   }}
                 >
                   <AssignmentRounded sx={{ fontSize: 24 }} />
@@ -1793,7 +1777,7 @@ const TeacherProjects = () => {
                 <Typography
                   sx={{
                     mt: 0.25,
-                    color: COLORS.muted,
+                    color: colorTokens.projectMuted,
                     fontSize: 9.5,
                   }}
                 >
@@ -1808,12 +1792,12 @@ const TeacherProjects = () => {
                   sx={{
                     mt: 1.1,
                     borderRadius: 3,
-                    background: COLORS.navy,
+                    background: colorTokens.projectNavy,
                     color: "white",
                     fontWeight: 900,
                     px: 2.2,
                     "&:hover": {
-                      background: COLORS.navyLight,
+                      background: colorTokens.projectNavyLight,
                     },
                   }}
                 >
@@ -1852,8 +1836,8 @@ const TeacherProjects = () => {
                       borderRadius: 2.2,
                       border: `1px solid ${
                         highlighted
-                          ? COLORS.navyLight
-                          : COLORS.border
+                          ? colorTokens.projectNavyLight
+                          : colorTokens.projectBorder
                       }`,
                       background: highlighted
                         ? "#F5F9FD"
@@ -1905,11 +1889,11 @@ const TeacherProjects = () => {
                               placeItems: "center",
                               flexShrink: 0,
                               color: row.isExpired
-                                ? COLORS.red
-                                : COLORS.gold,
+                                ? colorTokens.projectRed
+                                : colorTokens.projectGold,
                               background: row.isExpired
-                                ? COLORS.redSoft
-                                : COLORS.goldSoft,
+                                ? colorTokens.teacherRedSoft
+                                : colorTokens.projectGoldSoft,
                               "& svg": {
                                 fontSize: 19,
                               },
@@ -1940,7 +1924,7 @@ const TeacherProjects = () => {
                                   },
                                   fontWeight: 900,
                                   fontSize: 13.5,
-                                  color: COLORS.text,
+                                  color: colorTokens.navyInk,
                                 }}
                               >
                                 {row.title}
@@ -1956,12 +1940,12 @@ const TeacherProjects = () => {
                                 sx={{
                                   height: 20,
                                   color: row.isExpired
-                                    ? COLORS.red
-                                    : COLORS.green,
+                                    ? colorTokens.projectRed
+                                    : colorTokens.projectGreen,
                                   background:
                                     row.isExpired
-                                      ? COLORS.redSoft
-                                      : COLORS.greenSoft,
+                                      ? colorTokens.teacherRedSoft
+                                      : colorTokens.greenLight,
                                   fontWeight: 900,
                                   "& .MuiChip-label": {
                                     px: 0.8,
@@ -1975,7 +1959,7 @@ const TeacherProjects = () => {
                               noWrap
                               sx={{
                                 mt: 0.18,
-                                color: COLORS.navy,
+                                color: colorTokens.projectNavy,
                                 fontSize: 9.6,
                                 fontWeight: 900,
                               }}
@@ -1987,7 +1971,7 @@ const TeacherProjects = () => {
                               noWrap
                               sx={{
                                 mt: 0.15,
-                                color: COLORS.muted,
+                                color: colorTokens.projectMuted,
                                 fontSize: 8.8,
                               }}
                             >
@@ -2020,7 +2004,7 @@ const TeacherProjects = () => {
                                       sx={{
                                         height: 19,
                                         color:
-                                          COLORS.green,
+                                          colorTokens.projectGreen,
                                         background:
                                           "#EEF6F2",
                                         fontWeight: 800,
@@ -2043,7 +2027,7 @@ const TeacherProjects = () => {
                                     sx={{
                                       height: 19,
                                       color:
-                                        COLORS.muted,
+                                        colorTokens.projectMuted,
                                       background:
                                         "#F0F3F6",
                                       fontWeight: 900,
@@ -2076,7 +2060,7 @@ const TeacherProjects = () => {
                             minWidth: 0,
                             p: 0.65,
                             borderRadius: 1.5,
-                            background: COLORS.soft,
+                            background: colorTokens.projectSurface,
                           }}
                         >
                           <Stack
@@ -2089,7 +2073,7 @@ const TeacherProjects = () => {
                                 flexShrink: 0,
                                 fontSize: 14,
                                 color:
-                                  COLORS.navy,
+                                  colorTokens.projectNavy,
                               }}
                             />
 
@@ -2101,7 +2085,7 @@ const TeacherProjects = () => {
                               <Typography
                                 sx={{
                                   color:
-                                    COLORS.muted,
+                                    colorTokens.projectMuted,
                                   fontSize: 7.7,
                                 }}
                               >
@@ -2112,7 +2096,7 @@ const TeacherProjects = () => {
                                 noWrap
                                 sx={{
                                   color:
-                                    COLORS.text,
+                                    colorTokens.navyInk,
                                   fontSize: 8.8,
                                   fontWeight: 900,
                                 }}
@@ -2129,7 +2113,7 @@ const TeacherProjects = () => {
                           sx={{
                             p: 0.65,
                             borderRadius: 1.5,
-                            background: COLORS.soft,
+                            background: colorTokens.projectSurface,
                           }}
                         >
                           <Stack
@@ -2141,7 +2125,7 @@ const TeacherProjects = () => {
                               sx={{
                                 fontSize: 14,
                                 color:
-                                  COLORS.green,
+                                  colorTokens.projectGreen,
                               }}
                             />
 
@@ -2149,7 +2133,7 @@ const TeacherProjects = () => {
                               <Typography
                                 sx={{
                                   color:
-                                    COLORS.muted,
+                                    colorTokens.projectMuted,
                                   fontSize: 7.7,
                                 }}
                               >
@@ -2159,7 +2143,7 @@ const TeacherProjects = () => {
                               <Typography
                                 sx={{
                                   color:
-                                    COLORS.text,
+                                    colorTokens.navyInk,
                                   fontSize: 9.2,
                                   fontWeight: 900,
                                 }}
@@ -2177,7 +2161,7 @@ const TeacherProjects = () => {
                           sx={{
                             p: 0.65,
                             borderRadius: 1.5,
-                            background: COLORS.soft,
+                            background: colorTokens.projectSurface,
                           }}
                         >
                           <Stack
@@ -2189,7 +2173,7 @@ const TeacherProjects = () => {
                               sx={{
                                 fontSize: 14,
                                 color:
-                                  COLORS.gold,
+                                  colorTokens.projectGold,
                               }}
                             />
 
@@ -2197,7 +2181,7 @@ const TeacherProjects = () => {
                               <Typography
                                 sx={{
                                   color:
-                                    COLORS.muted,
+                                    colorTokens.projectMuted,
                                   fontSize: 7.7,
                                 }}
                               >
@@ -2207,7 +2191,7 @@ const TeacherProjects = () => {
                               <Typography
                                 sx={{
                                   color:
-                                    COLORS.text,
+                                    colorTokens.navyInk,
                                   fontSize: 9.2,
                                   fontWeight: 900,
                                 }}
@@ -2236,7 +2220,7 @@ const TeacherProjects = () => {
                           <Typography
                             sx={{
                               color:
-                                COLORS.muted,
+                                colorTokens.projectMuted,
                               fontSize: 7.6,
                             }}
                           >
@@ -2246,7 +2230,7 @@ const TeacherProjects = () => {
                           <Typography
                             sx={{
                               color:
-                                COLORS.navy,
+                                colorTokens.projectNavy,
                               fontSize: 13,
                               fontWeight: 900,
                               lineHeight: 1.2,
@@ -2260,7 +2244,7 @@ const TeacherProjects = () => {
                           <Typography
                             sx={{
                               color:
-                                COLORS.muted,
+                                colorTokens.projectMuted,
                               fontSize: 7.6,
                             }}
                           >
@@ -2270,7 +2254,7 @@ const TeacherProjects = () => {
                           <Typography
                             sx={{
                               color:
-                                COLORS.green,
+                                colorTokens.projectGreen,
                               fontSize: 13,
                               fontWeight: 900,
                               lineHeight: 1.2,
@@ -2284,7 +2268,7 @@ const TeacherProjects = () => {
                           <Typography
                             sx={{
                               color:
-                                COLORS.muted,
+                                colorTokens.projectMuted,
                               fontSize: 7.6,
                             }}
                           >
@@ -2294,7 +2278,7 @@ const TeacherProjects = () => {
                           <Typography
                             sx={{
                               color:
-                                COLORS.red,
+                                colorTokens.projectRed,
                               fontSize: 13,
                               fontWeight: 900,
                               lineHeight: 1.2,
@@ -2332,7 +2316,7 @@ const TeacherProjects = () => {
                             px: 1.1,
                             borderRadius: 1.6,
                             background:
-                              COLORS.navy,
+                              colorTokens.projectNavy,
                             color: "white",
                             whiteSpace: "nowrap",
                             fontSize: 8.8,
@@ -2348,7 +2332,7 @@ const TeacherProjects = () => {
                             },
                             "&:hover": {
                               background:
-                                COLORS.navyLight,
+                                colorTokens.projectNavyLight,
                             },
                           }}
                         >
@@ -2376,9 +2360,9 @@ const TeacherProjects = () => {
                               px: 0.8,
                               borderRadius: 1.6,
                               borderColor:
-                                COLORS.border,
+                                colorTokens.projectBorder,
                               color:
-                                COLORS.navy,
+                                colorTokens.projectNavy,
                               whiteSpace:
                                 "nowrap",
                               fontSize: 8.7,
@@ -2405,9 +2389,9 @@ const TeacherProjects = () => {
                                 width: 31,
                                 height: 31,
                                 borderRadius: 1.6,
-                                border: `1px solid ${COLORS.border}`,
+                                border: `1px solid ${colorTokens.projectBorder}`,
                                 color:
-                                  COLORS.red,
+                                  colorTokens.projectRed,
                                 flexShrink: 0,
                                 "& svg": {
                                   fontSize: 17,
@@ -2444,7 +2428,7 @@ const TeacherProjects = () => {
         <DialogTitle
           sx={{
             p: 2,
-            borderBottom: `1px solid ${COLORS.border}`,
+            borderBottom: `1px solid ${colorTokens.projectBorder}`,
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -2459,8 +2443,8 @@ const TeacherProjects = () => {
                 borderRadius: 3,
                 display: "grid",
                 placeItems: "center",
-                background: COLORS.goldSoft,
-                color: COLORS.gold,
+                background: colorTokens.projectGoldSoft,
+                color: colorTokens.projectGold,
               }}
             >
               <AssignmentRounded />
@@ -2469,7 +2453,7 @@ const TeacherProjects = () => {
               <Typography sx={{ fontWeight: 900, fontSize: 19 }}>
                 {form.id ? "تعديل المشروع" : "إنشاء مشروع جديد"}
               </Typography>
-              <Typography sx={{ color: COLORS.muted, fontSize: 12 }}>
+              <Typography sx={{ color: colorTokens.projectMuted, fontSize: 12 }}>
                 حدد بيانات المشروع والفصول المستهدفة
               </Typography>
             </Box>
@@ -2605,8 +2589,8 @@ const TeacherProjects = () => {
                 minHeight: 54,
                 borderRadius: 3,
                 borderStyle: "dashed",
-                borderColor: COLORS.gold,
-                color: COLORS.gold,
+                borderColor: colorTokens.projectGold,
+                color: colorTokens.projectGold,
                 fontWeight: 900,
               }}
             >
@@ -2628,11 +2612,11 @@ const TeacherProjects = () => {
           </Box>
         </DialogContent>
 
-        <DialogActions sx={{ p: 2, borderTop: `1px solid ${COLORS.border}` }}>
+        <DialogActions sx={{ p: 2, borderTop: `1px solid ${colorTokens.projectBorder}` }}>
           <Button
             onClick={closeFormDialog}
             disabled={saving}
-            sx={{ color: COLORS.muted, fontWeight: 900 }}
+            sx={{ color: colorTokens.projectMuted, fontWeight: 900 }}
           >
             إلغاء
           </Button>
@@ -2652,10 +2636,10 @@ const TeacherProjects = () => {
             sx={{
               minWidth: 145,
               borderRadius: 3,
-              background: COLORS.navy,
+              background: colorTokens.projectNavy,
               color: "white",
               fontWeight: 900,
-              "&:hover": { background: COLORS.navyLight },
+              "&:hover": { background: colorTokens.projectNavyLight },
             }}
           >
             {saving
@@ -2679,7 +2663,7 @@ const TeacherProjects = () => {
           حذف المشروع
         </DialogTitle>
         <DialogContent>
-          <Typography sx={{ color: COLORS.muted, lineHeight: 1.8 }}>
+          <Typography sx={{ color: colorTokens.projectMuted, lineHeight: 1.8 }}>
             سيتم حذف مشروع <strong>{deleteTarget?.title}</strong> نهائيًا. هل تريد المتابعة؟
           </Typography>
         </DialogContent>
@@ -2687,7 +2671,7 @@ const TeacherProjects = () => {
           <Button
             onClick={() => setDeleteTarget(null)}
             disabled={deleting}
-            sx={{ color: COLORS.muted, fontWeight: 900 }}
+            sx={{ color: colorTokens.projectMuted, fontWeight: 900 }}
           >
             إلغاء
           </Button>
@@ -2703,7 +2687,7 @@ const TeacherProjects = () => {
               )
             }
             sx={{
-              background: COLORS.red,
+              background: colorTokens.projectRed,
               color: "white",
               borderRadius: 3,
               fontWeight: 900,

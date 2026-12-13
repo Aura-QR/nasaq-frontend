@@ -34,28 +34,7 @@ import {
   formatMoney,
   mapBusServiceType,
 } from "@/utils/financial/financialUtils";
-
-// =====================================================
-// COLORS
-// =====================================================
-
-const COLORS = {
-  navy: "#244a70",
-  deepNavy: "#122f4d",
-  blue: "#4e8dcc",
-  blueLight: "#edf6ff",
-  green: "#43a978",
-  greenLight: "#eaf8f1",
-  red: "#d76760",
-  redLight: "#fff0ef",
-  gold: "#d3a44f",
-  goldLight: "#fff8e9",
-  purple: "#8068c9",
-  purpleLight: "#f3efff",
-  gray: "#87939e",
-  grayLight: "#f6f8fa",
-  border: "#e7edf2",
-};
+import { colorTokens } from "../../../utils/theme/colorTokens.js";
 
 const statusMap = {
   paid: "مدفوعة",
@@ -211,9 +190,9 @@ const getStatusTheme = (status) => {
 
   if (value === "paid") {
     return {
-      color: COLORS.green,
+      color: colorTokens.green,
       background:
-        COLORS.greenLight,
+        colorTokens.greenLight,
     };
   }
 
@@ -222,9 +201,9 @@ const getStatusTheme = (status) => {
     value === "pending"
   ) {
     return {
-      color: COLORS.gold,
+      color: colorTokens.gold,
       background:
-        COLORS.goldLight,
+        colorTokens.goldPale,
     };
   }
 
@@ -233,16 +212,16 @@ const getStatusTheme = (status) => {
     "not-enrolled"
   ) {
     return {
-      color: COLORS.gray,
+      color: colorTokens.gray,
       background:
-        COLORS.grayLight,
+        colorTokens.grayLight,
     };
   }
 
   return {
-    color: COLORS.red,
+    color: colorTokens.red,
     background:
-      COLORS.redLight,
+      colorTokens.redLight,
   };
 };
 
@@ -347,7 +326,7 @@ const MyFinancialSummary = () => {
               minHeight: 230,
               borderRadius:
                 "22px",
-              border: `1px solid ${COLORS.border}`,
+              border: `1px solid ${colorTokens.financialBorder}`,
               display: "grid",
               placeItems:
                 "center",
@@ -363,9 +342,9 @@ const MyFinancialSummary = () => {
                   width: 58,
                   height: 58,
                   bgcolor:
-                    COLORS.blueLight,
+                    colorTokens.blueLight,
                   color:
-                    COLORS.blue,
+                    colorTokens.blue,
                 }}
               >
                 <AccountBalanceWalletRounded />
@@ -374,7 +353,7 @@ const MyFinancialSummary = () => {
               <Typography
                 sx={{
                   color:
-                    COLORS.deepNavy,
+                    colorTokens.navyDeep,
                   fontWeight: 900,
                   fontSize: "15px",
                 }}
@@ -453,7 +432,7 @@ const MyFinancialSummary = () => {
               md: 1.8,
             },
             borderRadius: "20px",
-            border: `1px solid ${COLORS.border}`,
+            border: `1px solid ${colorTokens.financialBorder}`,
             background:
               "linear-gradient(90deg,#ffffff 0%,#fbfdff 58%,#fffaf2 100%)",
           }}
@@ -483,9 +462,9 @@ const MyFinancialSummary = () => {
                   borderRadius:
                     "13px",
                   bgcolor:
-                    COLORS.blueLight,
+                    colorTokens.blueLight,
                   color:
-                    COLORS.blue,
+                    colorTokens.blue,
                 }}
               >
                 <AccountBalanceWalletRounded />
@@ -495,7 +474,7 @@ const MyFinancialSummary = () => {
                 <Typography
                   sx={{
                     color:
-                      COLORS.deepNavy,
+                      colorTokens.navyDeep,
                     fontSize: "14px",
                     fontWeight: 900,
                   }}
@@ -507,7 +486,7 @@ const MyFinancialSummary = () => {
                   sx={{
                     mt: 0.15,
                     color:
-                      COLORS.gray,
+                      colorTokens.gray,
                     fontSize: "8px",
                   }}
                 >
@@ -526,18 +505,18 @@ const MyFinancialSummary = () => {
               <OverviewChip
                 icon={SchoolRounded}
                 label={`السنة الدراسية: ${academicYearLabel}`}
-                color={COLORS.blue}
+                color={colorTokens.blue}
                 background={
-                  COLORS.blueLight
+                  colorTokens.blueLight
                 }
               />
 
               <OverviewChip
                 icon={RouteRounded}
                 label={`${trips.length} رحلة`}
-                color={COLORS.green}
+                color={colorTokens.green}
                 background={
-                  COLORS.greenLight
+                  colorTokens.greenLight
                 }
               />
 
@@ -552,13 +531,13 @@ const MyFinancialSummary = () => {
                 }
                 color={
                   bus?.enrolled
-                    ? COLORS.gold
-                    : COLORS.gray
+                    ? colorTokens.gold
+                    : colorTokens.gray
                 }
                 background={
                   bus?.enrolled
-                    ? COLORS.goldLight
-                    : COLORS.grayLight
+                    ? colorTokens.goldPale
+                    : colorTokens.grayLight
                 }
               />
             </Stack>
@@ -595,9 +574,9 @@ const MyFinancialSummary = () => {
               tuition
             )}
             counts={tuitionCounts}
-            accent={COLORS.blue}
+            accent={colorTokens.blue}
             accentBackground={
-              COLORS.blueLight
+              colorTokens.blueLight
             }
           />
 
@@ -626,9 +605,9 @@ const MyFinancialSummary = () => {
                 : 0
             }
             counts={busCounts}
-            accent={COLORS.gold}
+            accent={colorTokens.gold}
             accentBackground={
-              COLORS.goldLight
+              colorTokens.goldPale
             }
             note={
               bus?.enrolled
@@ -658,7 +637,7 @@ const MyFinancialSummary = () => {
               md: 1.8,
             },
             borderRadius: "20px",
-            border: `1px solid ${COLORS.border}`,
+            border: `1px solid ${colorTokens.financialBorder}`,
           }}
         >
           <Stack
@@ -674,7 +653,7 @@ const MyFinancialSummary = () => {
               <Typography
                 sx={{
                   color:
-                    COLORS.deepNavy,
+                    colorTokens.navyDeep,
                   fontWeight: 900,
                   fontSize: "15px",
                 }}
@@ -685,7 +664,7 @@ const MyFinancialSummary = () => {
               <Typography
                 sx={{
                   mt: 0.15,
-                  color: COLORS.gray,
+                  color: colorTokens.gray,
                   fontSize: "8px",
                 }}
               >
@@ -702,14 +681,14 @@ const MyFinancialSummary = () => {
               sx={{
                 height: 29,
                 bgcolor:
-                  COLORS.greenLight,
+                  colorTokens.greenLight,
                 color:
-                  COLORS.green,
+                  colorTokens.green,
                 fontWeight: 900,
                 fontSize: "8px",
                 "& .MuiChip-icon": {
                   color:
-                    COLORS.green,
+                    colorTokens.green,
                   fontSize: 14,
                 },
               }}
@@ -753,7 +732,7 @@ const MyFinancialSummary = () => {
                 borderRadius:
                   "14px",
                 bgcolor:
-                  COLORS.grayLight,
+                  colorTokens.grayLight,
                 border:
                   "1px dashed #dfe5eb",
               }}
@@ -773,7 +752,7 @@ const MyFinancialSummary = () => {
                 <Typography
                   sx={{
                     color:
-                      COLORS.deepNavy,
+                      colorTokens.navyDeep,
                     fontSize: "10px",
                     fontWeight: 800,
                   }}
@@ -806,7 +785,7 @@ const PageHeader = ({
       },
       py: 1.1,
       borderRadius: "18px",
-      border: `1px solid ${COLORS.border}`,
+      border: `1px solid ${colorTokens.financialBorder}`,
       background:
         "linear-gradient(90deg,#ffffff 0%,#f7fbff 100%)",
     }}
@@ -828,8 +807,8 @@ const PageHeader = ({
             height: 38,
             borderRadius: "12px",
             bgcolor:
-              COLORS.blueLight,
-            color: COLORS.navy,
+              colorTokens.blueLight,
+            color: colorTokens.navy,
             border:
               "1px solid #dde9f4",
             "&:hover": {
@@ -844,7 +823,7 @@ const PageHeader = ({
           <Typography
             sx={{
               color:
-                COLORS.deepNavy,
+                colorTokens.navyDeep,
               fontWeight: 900,
               fontSize: {
                 xs: "16px",
@@ -857,7 +836,7 @@ const PageHeader = ({
 
           <Typography
             sx={{
-              color: COLORS.gray,
+              color: colorTokens.gray,
               fontSize: "8px",
             }}
           >
@@ -874,8 +853,8 @@ const PageHeader = ({
           height: 42,
           borderRadius: "13px",
           bgcolor:
-            COLORS.purpleLight,
-          color: COLORS.purple,
+            colorTokens.purpleLight,
+          color: colorTokens.purple,
         }}
       >
         <PaymentsRounded />
@@ -939,7 +918,7 @@ const SummaryCard = ({
           md: 1.8,
         },
         borderRadius: "20px",
-        border: `1px solid ${COLORS.border}`,
+        border: `1px solid ${colorTokens.financialBorder}`,
       }}
     >
       <Stack
@@ -976,7 +955,7 @@ const SummaryCard = ({
             <Typography
               sx={{
                 color:
-                  COLORS.deepNavy,
+                  colorTokens.navyDeep,
                 fontSize: "13px",
                 fontWeight: 900,
               }}
@@ -988,7 +967,7 @@ const SummaryCard = ({
               sx={{
                 mt: 0.1,
                 color:
-                  COLORS.gray,
+                  colorTokens.gray,
                 fontSize: "7.5px",
               }}
             >
@@ -1038,9 +1017,9 @@ const SummaryCard = ({
           value={formatMoney(
             totalPaid
           )}
-          color={COLORS.green}
+          color={colorTokens.green}
           background={
-            COLORS.greenLight
+            colorTokens.greenLight
           }
           icon={PaymentsRounded}
         />
@@ -1050,9 +1029,9 @@ const SummaryCard = ({
           value={formatMoney(
             remaining
           )}
-          color={COLORS.red}
+          color={colorTokens.red}
           background={
-            COLORS.redLight
+            colorTokens.redLight
           }
           icon={
             AccountBalanceWalletRounded
@@ -1074,7 +1053,7 @@ const SummaryCard = ({
         <CountTile
           label="مدفوع"
           value={counts?.paid || 0}
-          color={COLORS.green}
+          color={colorTokens.green}
         />
 
         <CountTile
@@ -1082,7 +1061,7 @@ const SummaryCard = ({
           value={
             counts?.pending || 0
           }
-          color={COLORS.gold}
+          color={colorTokens.gold}
         />
 
         <CountTile
@@ -1090,7 +1069,7 @@ const SummaryCard = ({
           value={
             counts?.overdue || 0
           }
-          color={COLORS.red}
+          color={colorTokens.red}
         />
       </Box>
 
@@ -1105,19 +1084,19 @@ const SummaryCard = ({
             py: 0.7,
             borderRadius: "10px",
             bgcolor:
-              COLORS.grayLight,
+              colorTokens.grayLight,
           }}
         >
           <EventNoteRounded
             sx={{
-              color: COLORS.gray,
+              color: colorTokens.gray,
               fontSize: 15,
             }}
           />
 
           <Typography
             sx={{
-              color: COLORS.gray,
+              color: colorTokens.gray,
               fontSize: "8px",
               fontWeight: 700,
             }}
@@ -1207,7 +1186,7 @@ const CountTile = ({
       py: 0.8,
       borderRadius: "11px",
       bgcolor:
-        COLORS.grayLight,
+        colorTokens.grayLight,
       display: "flex",
       alignItems: "center",
       justifyContent:
@@ -1216,7 +1195,7 @@ const CountTile = ({
   >
     <Typography
       sx={{
-        color: COLORS.gray,
+        color: colorTokens.gray,
         fontSize: "7.5px",
         fontWeight: 700,
       }}
@@ -1255,7 +1234,7 @@ const TripCard = ({
         p: 1.1,
         borderRadius: "14px",
         bgcolor: "#fff",
-        border: `1px solid ${COLORS.border}`,
+        border: `1px solid ${colorTokens.financialBorder}`,
       }}
     >
       <Stack
@@ -1280,9 +1259,9 @@ const TripCard = ({
               borderRadius:
                 "11px",
               bgcolor:
-                COLORS.greenLight,
+                colorTokens.greenLight,
               color:
-                COLORS.green,
+                colorTokens.green,
             }}
           >
             <RouteRounded
@@ -1301,7 +1280,7 @@ const TripCard = ({
               noWrap
               sx={{
                 color:
-                  COLORS.deepNavy,
+                  colorTokens.navyDeep,
                 fontSize: "10px",
                 fontWeight: 900,
               }}
@@ -1315,7 +1294,7 @@ const TripCard = ({
               sx={{
                 mt: 0.1,
                 color:
-                  COLORS.gray,
+                  colorTokens.gray,
                 fontSize: "7px",
               }}
             >

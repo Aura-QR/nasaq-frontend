@@ -65,21 +65,7 @@ import {
   fetchSingleSubject,
 } from "@/APIs/school/subjects";
 import { TEACHER_UI } from "@/shared/ui/teacherUi";
-
-const COLORS = {
-  navy: "#173f65",
-  navyDark: "#122f4d",
-  navySoft: "#eef3f7",
-  gold: "#c89224",
-  goldSoft: "#fff3d8",
-  green: "#18865d",
-  greenSoft: "#eaf7f1",
-  red: "#d14343",
-  redSoft: "#fff0f0",
-  muted: "#8996a5",
-  border: "#e1e7ec",
-  page: "#ffffff",
-};
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const DAYS = {
   sunday: "الأحد",
@@ -532,8 +518,8 @@ const getPreparationDate = (preparation) => {
 };
 
 const PREPARATION_STATUS_META = {
-  draft: { label: "مسودة", color: COLORS.gold, background: COLORS.goldSoft },
-  completed: { label: "تم التحضير", color: COLORS.green, background: COLORS.greenSoft },
+  draft: { label: "مسودة", color: colorTokens.teacherGold, background: colorTokens.amberSoft },
+  completed: { label: "تم التحضير", color: colorTokens.teacherGreen, background: colorTokens.teacherGreenSoft },
 };
 
 const getPreparationStatus = (preparation) => {
@@ -630,10 +616,10 @@ const loadTeacherPreparations = async (teacherId, lectures) => {
 
 const StatCard = ({ title, value, helper, icon, tone = "blue" }) => {
   const tones = {
-    blue: { color: COLORS.navy, bg: COLORS.navySoft },
-    gold: { color: COLORS.gold, bg: COLORS.goldSoft },
-    green: { color: COLORS.green, bg: COLORS.greenSoft },
-    red: { color: COLORS.red, bg: COLORS.redSoft },
+    blue: { color: colorTokens.teacherNavy, bg: colorTokens.navySoft },
+    gold: { color: colorTokens.teacherGold, bg: colorTokens.amberSoft },
+    green: { color: colorTokens.teacherGreen, bg: colorTokens.teacherGreenSoft },
+    red: { color: colorTokens.teacherRed, bg: colorTokens.teacherRedSoft },
   };
   const selected = tones[tone] || tones.blue;
 
@@ -642,7 +628,7 @@ const StatCard = ({ title, value, helper, icon, tone = "blue" }) => {
       elevation={0}
       sx={{
         ...TEACHER_UI.statCard,
-        border: `1px solid ${COLORS.border}`,
+        border: `1px solid ${colorTokens.teacherBorder}`,
         bgcolor: "#fff",
         display: "flex",
         alignItems: "center",
@@ -651,10 +637,10 @@ const StatCard = ({ title, value, helper, icon, tone = "blue" }) => {
       }}
     >
       <Box sx={{ minWidth: 0 }}>
-        <Typography sx={{ color: COLORS.muted, fontSize: 13, fontWeight: 800 }}>
+        <Typography sx={{ color: colorTokens.teacherMuted, fontSize: 13, fontWeight: 800 }}>
           {title}
         </Typography>
-        <Typography sx={{ color: COLORS.navyDark, fontSize: { xs: 24, sm: 28, md: 32 }, fontWeight: 900, lineHeight: 1.15 }}>
+        <Typography sx={{ color: colorTokens.navyDeep, fontSize: { xs: 24, sm: 28, md: 32 }, fontWeight: 900, lineHeight: 1.15 }}>
           {value}
         </Typography>
         <Typography noWrap sx={{ color: "#a0aab5", fontSize: 12, fontWeight: 600, mt: 0.35 }}>
@@ -1045,7 +1031,7 @@ const TeacherPreparations = () => {
               }
               sx={{
                 ...TEACHER_UI.button,
-                color: COLORS.navyDark,
+                color: colorTokens.navyDeep,
                 bgcolor: "#ffdc83",
                 "&:hover": { bgcolor: "#f5ca5c" },
               }}
@@ -1110,7 +1096,7 @@ const TeacherPreparations = () => {
           sx={{
             ...TEACHER_UI.section,
             mt: 1.1,
-            border: `1px solid ${COLORS.border}`,
+            border: `1px solid ${colorTokens.teacherBorder}`,
             bgcolor: "#fff",
           }}
         >
@@ -1124,7 +1110,7 @@ const TeacherPreparations = () => {
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
-                      <SearchRounded sx={{ color: COLORS.muted }} />
+                      <SearchRounded sx={{ color: colorTokens.teacherMuted }} />
                     </InputAdornment>
                   ),
                 }}
@@ -1189,9 +1175,9 @@ const TeacherPreparations = () => {
                   sx={{
                     width: "100%",
                     height: 40,
-                    border: `1px solid ${COLORS.border}`,
+                    border: `1px solid ${colorTokens.teacherBorder}`,
                     borderRadius: 2,
-                    color: COLORS.navy,
+                    color: colorTokens.teacherNavy,
                   }}
                 >
                   <FilterAltOffRounded fontSize="small" />
@@ -1206,7 +1192,7 @@ const TeacherPreparations = () => {
           sx={{
             ...TEACHER_UI.section,
             mt: 1.1,
-            border: `1px solid ${COLORS.border}`,
+            border: `1px solid ${colorTokens.teacherBorder}`,
             bgcolor: "#fff",
           }}
         >
@@ -1218,17 +1204,17 @@ const TeacherPreparations = () => {
             sx={{ mb: 1 }}
           >
             <Box>
-              <Typography sx={{ color: COLORS.navyDark, fontSize: 16, fontWeight: 900 }}>
+              <Typography sx={{ color: colorTokens.navyDeep, fontSize: 16, fontWeight: 900 }}>
                 تحاضير الحصص
               </Typography>
-              <Typography sx={{ color: COLORS.muted, fontSize: 9 }}>
+              <Typography sx={{ color: colorTokens.teacherMuted, fontSize: 9 }}>
                 يظهر كل تحضير أمام الحصة المرتبط بها
               </Typography>
             </Box>
             <Chip
               label={`${filteredRows.length} حصة`}
               size="small"
-              sx={{ fontSize: 8.5, fontWeight: 900, bgcolor: COLORS.navySoft, color: COLORS.navy }}
+              sx={{ fontSize: 8.5, fontWeight: 900, bgcolor: colorTokens.navySoft, color: colorTokens.teacherNavy }}
             />
           </Stack>
 
@@ -1243,10 +1229,10 @@ const TeacherPreparations = () => {
             >
               <Stack alignItems="center" gap={0.7}>
                 <MenuBookRounded sx={{ fontSize: 40, color: "#b5c0ca" }} />
-                <Typography sx={{ color: COLORS.navyDark, fontSize: 14, fontWeight: 900 }}>
+                <Typography sx={{ color: colorTokens.navyDeep, fontSize: 14, fontWeight: 900 }}>
                   لا توجد تحاضير مطابقة
                 </Typography>
-                <Typography sx={{ color: COLORS.muted, fontSize: 9 }}>
+                <Typography sx={{ color: colorTokens.teacherMuted, fontSize: 9 }}>
                   غيّر الفلاتر أو أضف تحضيرًا جديدًا للحصة التالية
                 </Typography>
               </Stack>
@@ -1261,7 +1247,7 @@ const TeacherPreparations = () => {
                 const preparationStatus = getPreparationStatus(preparation);
                 const statusMeta = prepared
                   ? PREPARATION_STATUS_META[preparationStatus] || PREPARATION_STATUS_META.draft
-                  : { label: "تحتاج تحضير", color: COLORS.gold, background: COLORS.goldSoft };
+                  : { label: "تحتاج تحضير", color: colorTokens.teacherGold, background: colorTokens.amberSoft };
                 const lessonTitle = getPreparationLessonTitle(preparation);
                 const assignmentsCount = getAssignmentCount(preparation);
                 const canEditPreparation = prepared;
@@ -1292,8 +1278,8 @@ const TeacherPreparations = () => {
                             borderRadius: 2,
                             display: "grid",
                             placeItems: "center",
-                            color: preparationStatus === "completed" ? COLORS.green : COLORS.gold,
-                            bgcolor: preparationStatus === "completed" ? COLORS.greenSoft : COLORS.goldSoft,
+                            color: preparationStatus === "completed" ? colorTokens.teacherGreen : colorTokens.teacherGold,
+                            bgcolor: preparationStatus === "completed" ? colorTokens.teacherGreenSoft : colorTokens.amberSoft,
                             flexShrink: 0,
                           }}
                         >
@@ -1301,7 +1287,7 @@ const TeacherPreparations = () => {
                         </Box>
                         <Box sx={{ minWidth: 0 }}>
                           <Stack direction="row" alignItems="center" gap={0.8} flexWrap="wrap">
-                            <Typography noWrap sx={{ color: COLORS.navyDark, fontSize: 15, fontWeight: 900 }}>
+                            <Typography noWrap sx={{ color: colorTokens.navyDeep, fontSize: 15, fontWeight: 900 }}>
                               {row.subject.name}
                               {row.subject.code ? ` - ${row.subject.code}` : ""}
                             </Typography>
@@ -1317,11 +1303,11 @@ const TeacherPreparations = () => {
                               }}
                             />
                           </Stack>
-                          <Typography noWrap sx={{ color: COLORS.muted, fontSize: 12.5, mt: 0.3 }}>
+                          <Typography noWrap sx={{ color: colorTokens.teacherMuted, fontSize: 12.5, mt: 0.3 }}>
                             {row.classData.label} • {getDayLabel(row.lecture)} • {getSlotLabel(row.lecture)}
                           </Typography>
                           {prepared && lessonTitle ? (
-                            <Typography noWrap sx={{ color: COLORS.navy, fontSize: 11.5, mt: 0.25, fontWeight: 800 }}>
+                            <Typography noWrap sx={{ color: colorTokens.teacherNavy, fontSize: 11.5, mt: 0.25, fontWeight: 800 }}>
                               الدرس: {lessonTitle}
                             </Typography>
                           ) : null}
@@ -1345,7 +1331,7 @@ const TeacherPreparations = () => {
                                       : `/teacher/preparations/edit/${preparationId}`
                                   )
                                 }
-                                sx={{ width: 32, height: 32, color: COLORS.navy, bgcolor: COLORS.navySoft }}
+                                sx={{ width: 32, height: 32, color: colorTokens.teacherNavy, bgcolor: colorTokens.navySoft }}
                               >
                                 <VisibilityRounded sx={{ fontSize: 17 }} />
                               </IconButton>
@@ -1354,7 +1340,7 @@ const TeacherPreparations = () => {
                             <Tooltip title="تعديل التحضير">
                               <IconButton
                                 onClick={() => navigate(`/teacher/preparations/edit/${preparationId}`)}
-                                sx={{ width: 32, height: 32, color: COLORS.gold, bgcolor: COLORS.goldSoft }}
+                                sx={{ width: 32, height: 32, color: colorTokens.teacherGold, bgcolor: colorTokens.amberSoft }}
                               >
                                 <EditRounded sx={{ fontSize: 17 }} />
                               </IconButton>
@@ -1366,7 +1352,7 @@ const TeacherPreparations = () => {
                                 <IconButton
                                   disabled={deletingId === preparationId}
                                   onClick={() => handleDelete(preparation)}
-                                  sx={{ width: 32, height: 32, color: COLORS.red, bgcolor: COLORS.redSoft }}
+                                  sx={{ width: 32, height: 32, color: colorTokens.teacherRed, bgcolor: colorTokens.teacherRedSoft }}
                                 >
                                   {deletingId === preparationId ? (
                                     <CircularProgress size={15} color="inherit" />
@@ -1389,7 +1375,7 @@ const TeacherPreparations = () => {
                             sx={{
                               ...TEACHER_UI.button,
                               color: "#fff",
-                              bgcolor: COLORS.gold,
+                              bgcolor: colorTokens.teacherGold,
                               "&:hover": { bgcolor: "#ae7610" },
                             }}
                           >

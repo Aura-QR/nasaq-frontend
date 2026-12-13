@@ -62,24 +62,9 @@ import {
 import { TEACHER_UI } from "@/shared/ui/teacherUi";
 
 import nasaqLogo from "../../images/wadq-logo.png";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const DATE_LOCALE = "ar-EG-u-nu-latn";
-
-const COLORS = {
-  navy: "#1A466D",
-  navyLight: "#2D648F",
-  navyDeep: "#122F4D",
-  gold: "#D3A44F",
-  goldSoft: "#FBF0D8",
-  green: "#1F8A5B",
-  greenSoft: "#E7F6EF",
-  red: "#CC4B4B",
-  redSoft: "#FDECEC",
-  muted: "#7A8CA3",
-  border: "rgba(36,74,112,.12)",
-  surface: "#FFFFFF",
-  soft: "#F7F9FC",
-};
 
 const STATUS_OPTIONS = [
   { value: "all", label: "كل النتائج" },
@@ -520,10 +505,10 @@ const extractExamResults = (examDetail) => {
 
 const StatCard = ({ icon, label, value, helper, tone = "navy" }) => {
   const palette = {
-    navy: [COLORS.navy, "rgba(36,74,112,.08)"],
-    green: [COLORS.green, COLORS.greenSoft],
-    gold: ["#B77B13", COLORS.goldSoft],
-    red: [COLORS.red, COLORS.redSoft],
+    navy: [colorTokens.gradingNavy, "rgba(36,74,112,.08)"],
+    green: [colorTokens.gradingGreen, colorTokens.gradingGreenSoft],
+    gold: ["#B77B13", colorTokens.goldSoft],
+    red: [colorTokens.gradingRed, colorTokens.gradingRedSoft],
   }[tone];
 
   return (
@@ -535,8 +520,8 @@ const StatCard = ({ icon, label, value, helper, tone = "navy" }) => {
         gridTemplateColumns: "38px minmax(0,1fr)",
         alignItems: "center",
         gap: 1,
-        border: `1px solid ${COLORS.border}`,
-        backgroundColor: COLORS.surface,
+        border: `1px solid ${colorTokens.gradingBorder}`,
+        backgroundColor: colorTokens.white,
       }}
     >
       <Box
@@ -555,7 +540,7 @@ const StatCard = ({ icon, label, value, helper, tone = "navy" }) => {
       <Box sx={{ minWidth: 0 }}>
         <Typography
           sx={{
-            color: COLORS.muted,
+            color: colorTokens.gradingMuted,
             fontSize: "9px",
             fontWeight: 800,
           }}
@@ -565,7 +550,7 @@ const StatCard = ({ icon, label, value, helper, tone = "navy" }) => {
         <Typography
           sx={{
             mt: 0.1,
-            color: COLORS.navyDeep,
+            color: colorTokens.navyDeep,
             fontSize: "22px",
             lineHeight: 1.1,
             fontWeight: 900,
@@ -577,7 +562,7 @@ const StatCard = ({ icon, label, value, helper, tone = "navy" }) => {
           noWrap
           sx={{
             mt: 0.25,
-            color: COLORS.muted,
+            color: colorTokens.gradingMuted,
             fontSize: "8px",
           }}
         >
@@ -1120,7 +1105,7 @@ const TeacherExamGrading = () => {
             justifyContent: "space-between",
             gap: 1.5,
             color: "white",
-            background: `linear-gradient(110deg, ${COLORS.navy} 0%, ${COLORS.navyLight} 100%)`,
+            background: `linear-gradient(110deg, ${colorTokens.gradingNavy} 0%, ${colorTokens.gradingNavyLight} 100%)`,
             "&::before": {
               content: '\"\"',
               position: "absolute",
@@ -1321,8 +1306,8 @@ const TeacherExamGrading = () => {
             elevation={0}
             sx={{
               ...TEACHER_UI.section,
-              border: `1px solid ${COLORS.border}`,
-              backgroundColor: COLORS.surface,
+              border: `1px solid ${colorTokens.gradingBorder}`,
+              backgroundColor: colorTokens.white,
             }}
           >
             <Stack
@@ -1335,7 +1320,7 @@ const TeacherExamGrading = () => {
                 <Typography sx={{ fontSize: "14px", fontWeight: 900 }}>
                   الاختبارات
                 </Typography>
-                <Typography sx={{ color: COLORS.muted, fontSize: "8px" }}>
+                <Typography sx={{ color: colorTokens.gradingMuted, fontSize: "8px" }}>
                   اختر اختبارًا لعرض نتائج طلابه
                 </Typography>
               </Box>
@@ -1363,7 +1348,7 @@ const TeacherExamGrading = () => {
                 mt: 1,
                 "& .MuiOutlinedInput-root": {
                   ...TEACHER_UI.field,
-                  backgroundColor: COLORS.soft,
+                  backgroundColor: colorTokens.gradingSurface,
                 },
               }}
             />
@@ -1388,7 +1373,7 @@ const TeacherExamGrading = () => {
                     textAlign: "center",
                   }}
                 >
-                  <Typography sx={{ color: COLORS.muted, fontSize: "10px" }}>
+                  <Typography sx={{ color: colorTokens.gradingMuted, fontSize: "10px" }}>
                     لا توجد اختبارات مطابقة
                   </Typography>
                 </Box>
@@ -1415,13 +1400,13 @@ const TeacherExamGrading = () => {
                         display: "block",
                         textAlign: "right",
                         border: `1px solid ${
-                          active ? COLORS.navyLight : COLORS.border
+                          active ? colorTokens.gradingNavyLight : colorTokens.gradingBorder
                         }`,
                         borderRadius: 2,
-                        color: COLORS.navyDeep,
+                        color: colorTokens.navyDeep,
                         backgroundColor: active
                           ? "rgba(45,100,143,.08)"
-                          : COLORS.surface,
+                          : colorTokens.white,
                         textTransform: "none",
                         "&:hover": {
                           backgroundColor: "rgba(45,100,143,.06)",
@@ -1445,7 +1430,7 @@ const TeacherExamGrading = () => {
                             noWrap
                             sx={{
                               mt: 0.2,
-                              color: COLORS.muted,
+                              color: colorTokens.gradingMuted,
                               fontSize: "8px",
                             }}
                           >
@@ -1482,8 +1467,8 @@ const TeacherExamGrading = () => {
             sx={{
               ...TEACHER_UI.section,
               minHeight: 340,
-              border: `1px solid ${COLORS.border}`,
-              backgroundColor: COLORS.surface,
+              border: `1px solid ${colorTokens.gradingBorder}`,
+              backgroundColor: colorTokens.white,
             }}
           >
             {selectedExamId &&
@@ -1518,7 +1503,7 @@ const TeacherExamGrading = () => {
                       display: "grid",
                       placeItems: "center",
                       color: "#B77B13",
-                      backgroundColor: COLORS.goldSoft,
+                      backgroundColor: colorTokens.goldSoft,
                       borderRadius: 2.2,
                     }}
                   >
@@ -1542,7 +1527,7 @@ const TeacherExamGrading = () => {
                       {getExamTitle(selectedDetail || selectedExam)}
                     </Typography>
                     <Typography
-                      sx={{ mt: 0.2, color: COLORS.muted, fontSize: "8.5px" }}
+                      sx={{ mt: 0.2, color: colorTokens.gradingMuted, fontSize: "8.5px" }}
                     >
                       {getSubjectLabel(selectedDetail || selectedExam)} • الدرجة النهائية {maxScore}
                     </Typography>
@@ -1599,7 +1584,7 @@ const TeacherExamGrading = () => {
                       flex: 1,
                       "& .MuiOutlinedInput-root": {
                         ...TEACHER_UI.field,
-                        backgroundColor: COLORS.soft,
+                        backgroundColor: colorTokens.gradingSurface,
                       },
                     }}
                   />
@@ -1633,7 +1618,7 @@ const TeacherExamGrading = () => {
                   >
                     <Stack alignItems="center" spacing={0.8}>
                       <CircularProgress size={26} />
-                      <Typography sx={{ color: COLORS.muted, fontSize: "9px" }}>
+                      <Typography sx={{ color: colorTokens.gradingMuted, fontSize: "9px" }}>
                         جاري تحميل نتائج الاختبار...
                       </Typography>
                     </Stack>
@@ -1658,9 +1643,9 @@ const TeacherExamGrading = () => {
                           height: 50,
                           display: "grid",
                           placeItems: "center",
-                          color: COLORS.gold,
+                          color: colorTokens.gold,
                           backgroundColor:
-                            COLORS.goldSoft,
+                            colorTokens.goldSoft,
                           borderRadius: 2,
                         }}
                       >
@@ -1678,7 +1663,7 @@ const TeacherExamGrading = () => {
 
                       <Typography
                         sx={{
-                          color: COLORS.muted,
+                          color: colorTokens.gradingMuted,
                           fontSize: "8.5px",
                         }}
                       >
@@ -1695,7 +1680,7 @@ const TeacherExamGrading = () => {
                       placeItems: "center",
                     }}
                   >
-                    <Typography sx={{ color: COLORS.muted, fontSize: "10px" }}>
+                    <Typography sx={{ color: colorTokens.gradingMuted, fontSize: "10px" }}>
                       لا توجد نتائج مطابقة للبحث أو الفلتر
                     </Typography>
                   </Box>
@@ -1743,10 +1728,10 @@ const TeacherExamGrading = () => {
                               height: 42,
                               display: "grid",
                               placeItems: "center",
-                              color: graded ? COLORS.green : "#B77B13",
+                              color: graded ? colorTokens.gradingGreen : "#B77B13",
                               backgroundColor: graded
-                                ? COLORS.greenSoft
-                                : COLORS.goldSoft,
+                                ? colorTokens.gradingGreenSoft
+                                : colorTokens.goldSoft,
                               borderRadius: 2,
                             }}
                           >
@@ -1763,13 +1748,13 @@ const TeacherExamGrading = () => {
                             {!!email && (
                               <Typography
                                 noWrap
-                                sx={{ mt: 0.15, color: COLORS.muted, fontSize: "7.5px" }}
+                                sx={{ mt: 0.15, color: colorTokens.gradingMuted, fontSize: "7.5px" }}
                               >
                                 {email}
                               </Typography>
                             )}
                             <Typography
-                              sx={{ mt: 0.25, color: COLORS.muted, fontSize: "7.5px" }}
+                              sx={{ mt: 0.25, color: colorTokens.gradingMuted, fontSize: "7.5px" }}
                             >
                               {getAttemptStatusLabel(result)}
                             </Typography>
@@ -1785,10 +1770,10 @@ const TeacherExamGrading = () => {
                               size="small"
                               sx={{
                                 height: 22,
-                                color: graded ? COLORS.green : "#9B6810",
+                                color: graded ? colorTokens.gradingGreen : "#9B6810",
                                 backgroundColor: graded
-                                  ? COLORS.greenSoft
-                                  : COLORS.goldSoft,
+                                  ? colorTokens.gradingGreenSoft
+                                  : colorTokens.goldSoft,
                                 fontSize: "8px",
                                 fontWeight: 900,
                               }}
@@ -1804,7 +1789,7 @@ const TeacherExamGrading = () => {
                                     sx={{
                                       width: 30,
                                       height: 30,
-                                      border: `1px solid ${COLORS.border}`,
+                                      border: `1px solid ${colorTokens.gradingBorder}`,
                                     }}
                                   >
                                     <VisibilityRounded sx={{ fontSize: 16 }} />
@@ -1829,8 +1814,8 @@ const TeacherExamGrading = () => {
                                   ...TEACHER_UI.button,
                                   minHeight: 30,
                                   color: "white",
-                                  backgroundColor: COLORS.navy,
-                                  "&:hover": { backgroundColor: COLORS.navyDeep },
+                                  backgroundColor: colorTokens.gradingNavy,
+                                  "&:hover": { backgroundColor: colorTokens.navyDeep },
                                 }}
                               >
                                 {graded ? "تعديل" : "تصحيح"}
@@ -1859,7 +1844,7 @@ const TeacherExamGrading = () => {
           <Typography sx={{ fontSize: "16px", fontWeight: 900 }}>
             تصحيح نتيجة الطالب
           </Typography>
-          <Typography sx={{ mt: 0.25, color: COLORS.muted, fontSize: "9px" }}>
+          <Typography sx={{ mt: 0.25, color: colorTokens.gradingMuted, fontSize: "9px" }}>
             {gradeTarget ? getStudentName(gradeTarget) : ""} • الدرجة من {maxScore}
           </Typography>
         </DialogTitle>
@@ -1908,10 +1893,10 @@ const TeacherExamGrading = () => {
             }
             sx={{
               color: "white",
-              backgroundColor: COLORS.navy,
+              backgroundColor: colorTokens.gradingNavy,
               borderRadius: 2,
               fontWeight: 900,
-              "&:hover": { backgroundColor: COLORS.navyDeep },
+              "&:hover": { backgroundColor: colorTokens.navyDeep },
             }}
           >
             حفظ الدرجة
@@ -1945,17 +1930,17 @@ const TeacherExamGrading = () => {
                   elevation={0}
                   sx={{
                     p: 1.2,
-                    border: `1px solid ${COLORS.border}`,
+                    border: `1px solid ${colorTokens.gradingBorder}`,
                     borderRadius: 2,
                   }}
                 >
                   <Typography sx={{ fontSize: "10px", fontWeight: 900 }}>
                     {index + 1}. {toArabicDigits(row.question)}
                   </Typography>
-                  <Typography sx={{ mt: 0.7, color: COLORS.muted, fontSize: "9px", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+                  <Typography sx={{ mt: 0.7, color: colorTokens.gradingMuted, fontSize: "9px", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
                     إجابة الطالب: <b>{toArabicDigits(row.studentAnswer)}</b>
                   </Typography>
-                  <Typography sx={{ mt: 0.35, color: COLORS.green, fontSize: "9px", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+                  <Typography sx={{ mt: 0.35, color: colorTokens.gradingGreen, fontSize: "9px", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
                     {row.essay ? "الإجابة النموذجية" : "الإجابة الصحيحة"}: <b>{toArabicDigits(row.correctAnswer)}</b>
                   </Typography>
                   {row.score && (
@@ -1964,7 +1949,7 @@ const TeacherExamGrading = () => {
                     </Typography>
                   )}
                   {row.feedback && (
-                    <Typography sx={{ mt: 0.35, color: COLORS.muted, fontSize: "9px" }}>
+                    <Typography sx={{ mt: 0.35, color: colorTokens.gradingMuted, fontSize: "9px" }}>
                       ملاحظة المعلم: {row.feedback}
                     </Typography>
                   )}

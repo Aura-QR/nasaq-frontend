@@ -33,6 +33,7 @@ import { fetchSubjectOfferings } from "@/APIs/school/subjectOfferings";
 import { getSchoolTeachersList } from "@/APIs/school/teachers";
 import { fetchTeacherAssignments, fetchLectures } from "@/APIs/school/lectures";
 import Container from "@/components/Container/Container";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const EXCUSE_LABELS = {
   accepted: { label: "بعذر مقبول", color: "#25865A", bg: "#EAF8F1" },
@@ -96,12 +97,6 @@ const safeNumber = (value) => Number.isFinite(Number(value)) ? Number(value) : 0
 const teacherName = (item) => item?.name || item?.fullName || item?.teacherName || item?.username || `معلم ${normalizeId(item).slice(-5)}`;
 const assignmentClassId = (item) => normalizeId(item?.classId || item?.class);
 const assignmentOfferingId = (item) => normalizeId(item?.subjectOfferingId || item?.subjectOffering);
-
-const COLORS = {
-  navyDark: "var(--color-navy-dark, #1b3d61)",
-  gold: "var(--color-gold, #d3a44f)",
-  muted: "var(--color-muted, #7b8794)",
-};
 
 const RateCell = ({ value }) => {
   if (value === null || value === undefined) {
@@ -306,7 +301,7 @@ const DailyTrackingReport = () => {
           <Stack direction={{ xs: "column", md: "row" }} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between" gap={1.5}>
             <Box>
               <Stack direction="row" gap={0.8} alignItems="center" flexWrap="wrap">
-                <Typography sx={{ color: isTeacher ? "#fff" : COLORS.navyDark, fontWeight: 900, fontSize: { xs: "23px", md: "29px" } }}>
+                <Typography sx={{ color: isTeacher ? "#fff" : colorTokens.navyDarkCss, fontWeight: 900, fontSize: { xs: "23px", md: "29px" } }}>
                   {isTeacher ? "تقرير المتابعة" : "سجل المتابعة اليومي"}
                 </Typography>
                 <Chip
@@ -314,19 +309,19 @@ const DailyTrackingReport = () => {
                   size="small"
                   sx={{
                     backgroundColor: isTeacher ? "rgba(242,215,146,0.16)" : "rgba(211,164,79,0.12)",
-                    color: isTeacher ? "var(--color-gold-light, #f2d792)" : COLORS.navyDark,
+                    color: isTeacher ? "var(--color-gold-light, #f2d792)" : colorTokens.navyDarkCss,
                     border: isTeacher ? "1px solid rgba(242,215,146,0.18)" : "none",
                     fontWeight: 800,
                   }}
                 />
               </Stack>
-              <Typography sx={{ mt: 0.45, color: isTeacher ? "rgba(255,255,255,0.7)" : COLORS.muted, fontSize: "10.5px" }}>
+              <Typography sx={{ mt: 0.45, color: isTeacher ? "rgba(255,255,255,0.7)" : colorTokens.mutedCss, fontSize: "10.5px" }}>
                 {isTeacher
                   ? "ملخص متابعة فصولك للحضور والمشاركة وحلّ الواجب والاختبارات القصيرة — لا يؤثر في الدرجات."
                   : "رصد سلوكي للحضور والمشاركة وحلّ الواجب والاختبارات القصيرة — لا يؤثر في الدرجات."}
               </Typography>
             </Box>
-            <AssessmentRounded sx={{ fontSize: 40, color: isTeacher ? "var(--color-gold-light, #f2d792)" : COLORS.gold }} />
+            <AssessmentRounded sx={{ fontSize: 40, color: isTeacher ? "var(--color-gold-light, #f2d792)" : colorTokens.goldCss }} />
           </Stack>
         </Paper>
 
@@ -349,12 +344,12 @@ const DailyTrackingReport = () => {
             )}
             <TextField type="date" size="small" label="من" value={startDate} onChange={(event) => setStartDate(event.target.value)} InputLabelProps={{ shrink: true }} />
             <TextField type="date" size="small" label="إلى" value={endDate} onChange={(event) => setEndDate(event.target.value)} InputLabelProps={{ shrink: true }} />
-            <Button variant="contained" onClick={loadReport} disabled={loading || loadingOptions || !classId} startIcon={loading ? <CircularProgress size={15} color="inherit" /> : <SearchRounded />} sx={{ minHeight: 40, borderRadius: "11px", bgcolor: COLORS.navyDark, "&:hover": { bgcolor: "#15324f" }, fontWeight: 900, whiteSpace: "nowrap" }}>
+            <Button variant="contained" onClick={loadReport} disabled={loading || loadingOptions || !classId} startIcon={loading ? <CircularProgress size={15} color="inherit" /> : <SearchRounded />} sx={{ minHeight: 40, borderRadius: "11px", bgcolor: colorTokens.navyDarkCss, "&:hover": { bgcolor: "#15324f" }, fontWeight: 900, whiteSpace: "nowrap" }}>
               عرض التقرير
             </Button>
           </Box>
           {!isTeacher && teacherId && !teacherAssignments.length && !loadingOptions && (
-            <Typography sx={{ mt: 1, color: COLORS.muted, fontSize: "10px" }}>لا توجد إسنادات دراسية لهذا المعلم حاليًا.</Typography>
+            <Typography sx={{ mt: 1, color: colorTokens.mutedCss, fontSize: "10px" }}>لا توجد إسنادات دراسية لهذا المعلم حاليًا.</Typography>
           )}
         </Paper>
 

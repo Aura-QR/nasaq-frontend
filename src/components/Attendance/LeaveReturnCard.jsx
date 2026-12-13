@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
 import { requestBrowserLocation } from "@/utils/geolocation";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const clock = (value) => {
   if (!value) return "";
@@ -84,7 +85,7 @@ const LeaveReturnCard = ({ loadLeaves, submitReturn, onReturned, refreshKey }) =
           onClick={record}
           disabled={busy}
           startIcon={busy ? <CircularProgress size={16} color="inherit" /> : <KeyboardReturnRounded />}
-          sx={{ borderRadius: "11px", fontWeight: 900, backgroundColor: "#244A70", boxShadow: "none" }}
+          sx={{ borderRadius: "11px", fontWeight: 900, backgroundColor: colorTokens.navy, boxShadow: "none" }}
         >
           {busy ? "جارٍ تسجيل العودة" : "تسجيل العودة من الاستئذان"}
         </Button>

@@ -14,6 +14,7 @@ import {
   createStaffMember, deleteStaffMember, fetchStaffMembers, updateStaffMember,
 } from "@/APIs/school/staffMembers";
 import { fetchSchoolSettings } from "@/APIs/school/schoolSettings";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 /*
  * موظفو الخدمات — a guard, a cleaner, a driver.
@@ -233,7 +234,7 @@ const StaffMembers = () => {
       <Stack spacing={2} sx={{ py: 2 }} dir="rtl">
         <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" alignItems={{ sm: "center" }} gap={1}>
           <Stack direction="row" spacing={1} alignItems="center">
-            <BadgeRounded sx={{ color: "#244A70" }} />
+            <BadgeRounded sx={{ color: colorTokens.navy }} />
             <Box>
               <Typography sx={{ fontWeight: 900, fontSize: 18 }}>موظفو الخدمات</Typography>
               <Typography sx={{ fontSize: 12, color: "text.secondary" }}>

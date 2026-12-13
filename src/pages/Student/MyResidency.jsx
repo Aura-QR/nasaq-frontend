@@ -6,6 +6,7 @@ import { useOutletContext } from "react-router-dom";
 import Container from "@/components/Container/Container";
 import { fetchMyResidency, isSaudiStudent, uploadMyResidency } from "@/APIs/school/residencyDocuments";
 import { ResidencyDocumentCard, ResidencyUploadDialog } from "@/components/Residency/ResidencyParts";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 /** يرفع الطالب (ولي الأمر) وثيقة إقامته، فتراجعها المدرسة. */
 const MyResidency = () => {
@@ -50,7 +51,7 @@ const MyResidency = () => {
               </Typography>
             </Box>
             {!saudi && (
-              <Button variant="contained" startIcon={<UploadFileRounded />} onClick={() => setOpen(true)} sx={{ fontWeight: 900, bgcolor: "#244a70" }}>
+              <Button variant="contained" startIcon={<UploadFileRounded />} onClick={() => setOpen(true)} sx={{ fontWeight: 900, bgcolor: colorTokens.navy }}>
                 رفع وثيقة
               </Button>
             )}

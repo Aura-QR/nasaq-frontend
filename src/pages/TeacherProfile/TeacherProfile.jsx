@@ -54,22 +54,9 @@ import { fetchMyTeacherSubjects } from "@/APIs/school/subjects";
 import { fetchMyTeacherProfile } from "@/APIs/users/teachers";
 import { TEACHER_UI } from "@/shared/ui/teacherUi";
 import nasaqLogo from "@/images/wadq-logo.png";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const PROFILE_STORAGE_KEY = "nasaq_teacher_profile_draft";
-
-const COLORS = {
-  navy: "#173f65",
-  navyDark: "#122f4d",
-  navySoft: "#eef3f7",
-  gold: "#c89224",
-  goldSoft: "#fff3d8",
-  green: "#18865d",
-  greenSoft: "#eaf7f1",
-  red: "#d14343",
-  redSoft: "#fff0f0",
-  muted: "#8996a5",
-  border: "#e1e7ec",
-};
 
 const emptyProfileForm = {
   name: "",
@@ -365,9 +352,9 @@ const uniqueByLabel = (items, prefix) => {
 
 const StatCard = ({ title, value, helper, icon, tone = "blue" }) => {
   const tones = {
-    blue: { color: COLORS.navy, bg: COLORS.navySoft },
-    gold: { color: COLORS.gold, bg: COLORS.goldSoft },
-    green: { color: COLORS.green, bg: COLORS.greenSoft },
+    blue: { color: colorTokens.teacherNavy, bg: colorTokens.navySoft },
+    gold: { color: colorTokens.teacherGold, bg: colorTokens.amberSoft },
+    green: { color: colorTokens.teacherGreen, bg: colorTokens.teacherGreenSoft },
   };
   const selected = tones[tone] || tones.blue;
 
@@ -376,7 +363,7 @@ const StatCard = ({ title, value, helper, icon, tone = "blue" }) => {
       elevation={0}
       sx={{
         ...TEACHER_UI.statCard,
-        border: `1px solid ${COLORS.border}`,
+        border: `1px solid ${colorTokens.teacherBorder}`,
         bgcolor: "#fff",
         minHeight: 68,
         px: 1.35,
@@ -388,12 +375,12 @@ const StatCard = ({ title, value, helper, icon, tone = "blue" }) => {
       }}
     >
       <Box sx={{ minWidth: 0 }}>
-        <Typography sx={{ color: COLORS.muted, fontSize: 13, fontWeight: 800 }}>
+        <Typography sx={{ color: colorTokens.teacherMuted, fontSize: 13, fontWeight: 800 }}>
           {title}
         </Typography>
         <Typography
           sx={{
-            color: COLORS.navyDark,
+            color: colorTokens.navyDeep,
             fontSize: { xs: 24, sm: 28, md: 32 },
             fontWeight: 900,
             lineHeight: 1.15,
@@ -433,17 +420,17 @@ const CompactDialogTitle = ({ title, subtitle, onClose, icon }) => (
             display: "grid",
             placeItems: "center",
             borderRadius: 1.8,
-            color: COLORS.gold,
-            bgcolor: COLORS.goldSoft,
+            color: colorTokens.teacherGold,
+            bgcolor: colorTokens.amberSoft,
           }}
         >
           {icon}
         </Box>
         <Box>
-          <Typography sx={{ color: COLORS.navyDark, fontSize: 15, fontWeight: 900 }}>
+          <Typography sx={{ color: colorTokens.navyDeep, fontSize: 15, fontWeight: 900 }}>
             {title}
           </Typography>
-          <Typography sx={{ color: COLORS.muted, fontSize: 9, mt: 0.15 }}>
+          <Typography sx={{ color: colorTokens.teacherMuted, fontSize: 9, mt: 0.15 }}>
             {subtitle}
           </Typography>
         </Box>
@@ -470,7 +457,7 @@ const PasswordField = ({
     <Typography
       sx={{
         mb: 0.65,
-        color: COLORS.navyDark,
+        color: colorTokens.navyDeep,
         fontSize: 10.5,
         fontWeight: 900,
       }}
@@ -495,7 +482,7 @@ const PasswordField = ({
               edge="end"
               onClick={onToggleVisibility}
               aria-label={visible ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}
-              sx={{ color: COLORS.muted }}
+              sx={{ color: colorTokens.teacherMuted }}
             >
               {visible ? <VisibilityOffOutlined /> : <VisibilityOutlined />}
             </IconButton>
@@ -895,7 +882,7 @@ const TeacherProfile = () => {
             position: "relative",
             overflow: "hidden",
             color: "#fff",
-            bgcolor: COLORS.navy,
+            bgcolor: colorTokens.teacherNavy,
             background: "linear-gradient(115deg, #173f65 0%, #2e638e 100%)",
             display: "flex",
             alignItems: "center",
@@ -1038,7 +1025,7 @@ const TeacherProfile = () => {
             sx={{
               p: { xs: 1.35, sm: 1.55 },
               borderRadius: 2.7,
-              border: `1px solid ${COLORS.border}`,
+              border: `1px solid ${colorTokens.teacherBorder}`,
               bgcolor: "#fff",
             }}
           >
@@ -1048,7 +1035,7 @@ const TeacherProfile = () => {
                   width: 58,
                   height: 58,
                   flexShrink: 0,
-                  bgcolor: COLORS.navy,
+                  bgcolor: colorTokens.teacherNavy,
                   color: "#fff",
                   fontSize: 18,
                   fontWeight: 900,
@@ -1061,13 +1048,13 @@ const TeacherProfile = () => {
               <Box sx={{ minWidth: 0, flex: 1 }}>
                 <Typography
                   noWrap
-                  sx={{ color: COLORS.navyDark, fontSize: 18, fontWeight: 900 }}
+                  sx={{ color: colorTokens.navyDeep, fontSize: 18, fontWeight: 900 }}
                 >
                   {displayName}
                 </Typography>
                 <Typography
                   noWrap
-                  sx={{ color: COLORS.muted, fontSize: 13, mt: 0.2 }}
+                  sx={{ color: colorTokens.teacherMuted, fontSize: 13, mt: 0.2 }}
                 >
                   {specialization || "معلم"}
                 </Typography>
@@ -1077,8 +1064,8 @@ const TeacherProfile = () => {
                   sx={{
                     mt: 0.8,
                     height: 26,
-                    color: isActive ? COLORS.green : COLORS.red,
-                    bgcolor: isActive ? COLORS.greenSoft : COLORS.redSoft,
+                    color: isActive ? colorTokens.teacherGreen : colorTokens.teacherRed,
+                    bgcolor: isActive ? colorTokens.teacherGreenSoft : colorTokens.teacherRedSoft,
                     fontSize: 11.5,
                     fontWeight: 900,
                   }}
@@ -1092,7 +1079,7 @@ const TeacherProfile = () => {
                 p: 1.5,
                 borderRadius: "14px",
                 bgcolor: "#f8fafc",
-                border: `1px solid ${COLORS.border}`,
+                border: `1px solid ${colorTokens.teacherBorder}`,
               }}
             >
               {email && (
@@ -1104,21 +1091,21 @@ const TeacherProfile = () => {
                       display: "grid",
                       placeItems: "center",
                       borderRadius: "10px",
-                      color: COLORS.navy,
-                      bgcolor: COLORS.navySoft,
+                      color: colorTokens.teacherNavy,
+                      bgcolor: colorTokens.navySoft,
                       flexShrink: 0,
                     }}
                   >
                     <EmailOutlined sx={{ fontSize: 18 }} />
                   </Box>
                   <Box sx={{ minWidth: 0, flex: 1 }}>
-                    <Typography sx={{ color: COLORS.muted, fontSize: 12, fontWeight: 800 }}>
+                    <Typography sx={{ color: colorTokens.teacherMuted, fontSize: 12, fontWeight: 800 }}>
                       البريد الإلكتروني
                     </Typography>
                     <Typography
                       noWrap
                       dir="ltr"
-                      sx={{ color: COLORS.navyDark, fontSize: 13.5, fontWeight: 900, textAlign: "left" }}
+                      sx={{ color: colorTokens.navyDeep, fontSize: 13.5, fontWeight: 900, textAlign: "left" }}
                     >
                       {email}
                     </Typography>
@@ -1135,21 +1122,21 @@ const TeacherProfile = () => {
                       display: "grid",
                       placeItems: "center",
                       borderRadius: "10px",
-                      color: COLORS.green,
-                      bgcolor: COLORS.greenSoft,
+                      color: colorTokens.teacherGreen,
+                      bgcolor: colorTokens.teacherGreenSoft,
                       flexShrink: 0,
                     }}
                   >
                     <LocalPhoneOutlined sx={{ fontSize: 18 }} />
                   </Box>
                   <Box sx={{ minWidth: 0, flex: 1 }}>
-                    <Typography sx={{ color: COLORS.muted, fontSize: 12, fontWeight: 800 }}>
+                    <Typography sx={{ color: colorTokens.teacherMuted, fontSize: 12, fontWeight: 800 }}>
                       رقم الهاتف
                     </Typography>
                     <Typography
                       noWrap
                       dir="ltr"
-                      sx={{ color: COLORS.navyDark, fontSize: 13.5, fontWeight: 900, textAlign: "left" }}
+                      sx={{ color: colorTokens.navyDeep, fontSize: 13.5, fontWeight: 900, textAlign: "left" }}
                     >
                       {phone}
                     </Typography>
@@ -1171,13 +1158,13 @@ const TeacherProfile = () => {
                 onClick={openProfileDialog}
                 sx={{
                   minHeight: 42,
-                  bgcolor: COLORS.navy,
+                  bgcolor: colorTokens.teacherNavy,
                   borderRadius: "12px",
                   fontSize: 13,
                   fontWeight: 900,
                   boxShadow: "none",
                   whiteSpace: "nowrap",
-                  "&:hover": { bgcolor: COLORS.navyDark, boxShadow: "none" },
+                  "&:hover": { bgcolor: colorTokens.navyDeep, boxShadow: "none" },
                 }}
               >
                 <Stack direction="row" alignItems="center" justifyContent="center" gap={0.6}>
@@ -1191,13 +1178,13 @@ const TeacherProfile = () => {
                 onClick={openPasswordDialog}
                 sx={{
                   minHeight: 42,
-                  color: COLORS.navy,
+                  color: colorTokens.teacherNavy,
                   borderColor: "#b9c8d4",
                   borderRadius: "12px",
                   fontSize: 13,
                   fontWeight: 900,
                   whiteSpace: "nowrap",
-                  "&:hover": { borderColor: COLORS.navy, bgcolor: COLORS.navySoft },
+                  "&:hover": { borderColor: colorTokens.teacherNavy, bgcolor: colorTokens.navySoft },
                 }}
               >
                 <Stack direction="row" alignItems="center" justifyContent="center" gap={0.6}>
@@ -1213,7 +1200,7 @@ const TeacherProfile = () => {
             sx={{
               p: { xs: 1.35, sm: 1.55 },
               borderRadius: 2.7,
-              border: `1px solid ${COLORS.border}`,
+              border: `1px solid ${colorTokens.teacherBorder}`,
               bgcolor: "#fff",
             }}
           >
@@ -1225,10 +1212,10 @@ const TeacherProfile = () => {
               sx={{ mb: 1 }}
             >
               <Box>
-                <Typography sx={{ color: COLORS.navyDark, fontSize: 14, fontWeight: 900 }}>
+                <Typography sx={{ color: colorTokens.navyDeep, fontSize: 14, fontWeight: 900 }}>
                   المواد والفصول
                 </Typography>
-                <Typography sx={{ color: COLORS.muted, fontSize: 8.5, mt: 0.08 }}>
+                <Typography sx={{ color: colorTokens.teacherMuted, fontSize: 8.5, mt: 0.08 }}>
                   الارتباطات الحالية في جدولك الدراسي
                 </Typography>
               </Box>
@@ -1237,8 +1224,8 @@ const TeacherProfile = () => {
                 label={`${uniqueSubjects.length} مادة · ${uniqueClasses.length} فصل`}
                 sx={{
                   height: 23,
-                  color: COLORS.navy,
-                  bgcolor: COLORS.navySoft,
+                  color: colorTokens.teacherNavy,
+                  bgcolor: colorTokens.navySoft,
                   fontSize: 8.2,
                   fontWeight: 900,
                 }}
@@ -1258,7 +1245,7 @@ const TeacherProfile = () => {
                   p: 1.05,
                   borderRadius: 2,
                   bgcolor: "#f8fafc",
-                  border: `1px solid ${COLORS.border}`,
+                  border: `1px solid ${colorTokens.teacherBorder}`,
                 }}
               >
                 <Stack direction="row" alignItems="center" justifyContent="space-between" gap={0.8} sx={{ mb: 0.75 }}>
@@ -1270,17 +1257,17 @@ const TeacherProfile = () => {
                         display: "grid",
                         placeItems: "center",
                         borderRadius: 1.35,
-                        color: COLORS.gold,
-                        bgcolor: COLORS.goldSoft,
+                        color: colorTokens.teacherGold,
+                        bgcolor: colorTokens.amberSoft,
                       }}
                     >
                       <MenuBookRounded sx={{ fontSize: 16 }} />
                     </Box>
                     <Box>
-                      <Typography sx={{ color: COLORS.navyDark, fontSize: 10.2, fontWeight: 900 }}>
+                      <Typography sx={{ color: colorTokens.navyDeep, fontSize: 10.2, fontWeight: 900 }}>
                         المواد الدراسية
                       </Typography>
-                      <Typography sx={{ color: COLORS.muted, fontSize: 7.9 }}>
+                      <Typography sx={{ color: colorTokens.teacherMuted, fontSize: 7.9 }}>
                         المواد المسندة إليك
                       </Typography>
                     </Box>
@@ -1288,7 +1275,7 @@ const TeacherProfile = () => {
                   <Chip
                     size="small"
                     label={uniqueSubjects.length}
-                    sx={{ height: 21, minWidth: 28, bgcolor: COLORS.goldSoft, color: COLORS.gold, fontSize: 8, fontWeight: 900 }}
+                    sx={{ height: 21, minWidth: 28, bgcolor: colorTokens.amberSoft, color: colorTokens.teacherGold, fontSize: 8, fontWeight: 900 }}
                   />
                 </Stack>
 
@@ -1300,16 +1287,16 @@ const TeacherProfile = () => {
                         label={getEntityLabel(subject, `مادة ${index + 1}`)}
                         sx={{
                           height: 24,
-                          color: COLORS.navy,
+                          color: colorTokens.teacherNavy,
                           bgcolor: "#fff",
-                          border: `1px solid ${COLORS.border}`,
+                          border: `1px solid ${colorTokens.teacherBorder}`,
                           fontSize: 8.4,
                           fontWeight: 900,
                         }}
                       />
                     ))
                   ) : (
-                    <Typography sx={{ color: COLORS.muted, fontSize: 8.4 }}>
+                    <Typography sx={{ color: colorTokens.teacherMuted, fontSize: 8.4 }}>
                       لا توجد مواد مرتبطة حاليًا.
                     </Typography>
                   )}
@@ -1322,7 +1309,7 @@ const TeacherProfile = () => {
                   p: 1.05,
                   borderRadius: 2,
                   bgcolor: "#f8fafc",
-                  border: `1px solid ${COLORS.border}`,
+                  border: `1px solid ${colorTokens.teacherBorder}`,
                 }}
               >
                 <Stack direction="row" alignItems="center" justifyContent="space-between" gap={0.8} sx={{ mb: 0.75 }}>
@@ -1334,17 +1321,17 @@ const TeacherProfile = () => {
                         display: "grid",
                         placeItems: "center",
                         borderRadius: 1.35,
-                        color: COLORS.green,
-                        bgcolor: COLORS.greenSoft,
+                        color: colorTokens.teacherGreen,
+                        bgcolor: colorTokens.teacherGreenSoft,
                       }}
                     >
                       <GroupsRounded sx={{ fontSize: 16 }} />
                     </Box>
                     <Box>
-                      <Typography sx={{ color: COLORS.navyDark, fontSize: 10.2, fontWeight: 900 }}>
+                      <Typography sx={{ color: colorTokens.navyDeep, fontSize: 10.2, fontWeight: 900 }}>
                         الفصول الدراسية
                       </Typography>
-                      <Typography sx={{ color: COLORS.muted, fontSize: 7.9 }}>
+                      <Typography sx={{ color: colorTokens.teacherMuted, fontSize: 7.9 }}>
                         الفصول المرتبطة بجدولك
                       </Typography>
                     </Box>
@@ -1352,7 +1339,7 @@ const TeacherProfile = () => {
                   <Chip
                     size="small"
                     label={uniqueClasses.length}
-                    sx={{ height: 21, minWidth: 28, bgcolor: COLORS.greenSoft, color: COLORS.green, fontSize: 8, fontWeight: 900 }}
+                    sx={{ height: 21, minWidth: 28, bgcolor: colorTokens.teacherGreenSoft, color: colorTokens.teacherGreen, fontSize: 8, fontWeight: 900 }}
                   />
                 </Stack>
 
@@ -1364,16 +1351,16 @@ const TeacherProfile = () => {
                         label={getEntityLabel(schoolClass, `فصل ${index + 1}`)}
                         sx={{
                           height: 24,
-                          color: COLORS.green,
+                          color: colorTokens.teacherGreen,
                           bgcolor: "#fff",
-                          border: `1px solid ${COLORS.border}`,
+                          border: `1px solid ${colorTokens.teacherBorder}`,
                           fontSize: 8.4,
                           fontWeight: 900,
                         }}
                       />
                     ))
                   ) : (
-                    <Typography sx={{ color: COLORS.muted, fontSize: 8.4 }}>
+                    <Typography sx={{ color: colorTokens.teacherMuted, fontSize: 8.4 }}>
                       لا توجد فصول مرتبطة حاليًا.
                     </Typography>
                   )}
@@ -1385,10 +1372,10 @@ const TeacherProfile = () => {
 
             <Stack direction="row" alignItems="center" justifyContent="space-between" gap={1} sx={{ mb: 0.7 }}>
               <Box>
-                <Typography sx={{ color: COLORS.navyDark, fontSize: 11.2, fontWeight: 900 }}>
+                <Typography sx={{ color: colorTokens.navyDeep, fontSize: 11.2, fontWeight: 900 }}>
                   وصول سريع
                 </Typography>
-                <Typography sx={{ color: COLORS.muted, fontSize: 7.9 }}>
+                <Typography sx={{ color: colorTokens.teacherMuted, fontSize: 7.9 }}>
                   انتقل مباشرة إلى أهم صفحاتك
                 </Typography>
               </Box>
@@ -1414,13 +1401,13 @@ const TeacherProfile = () => {
                   sx={{
                     minHeight: 43,
                     px: 0.65,
-                    color: COLORS.navy,
-                    borderColor: COLORS.border,
+                    color: colorTokens.teacherNavy,
+                    borderColor: colorTokens.teacherBorder,
                     borderRadius: 1.7,
                     bgcolor: "#fff",
                     fontSize: 8.5,
                     fontWeight: 900,
-                    "&:hover": { borderColor: "#b7c7d4", bgcolor: COLORS.navySoft },
+                    "&:hover": { borderColor: "#b7c7d4", bgcolor: colorTokens.navySoft },
                   }}
                 >
                   <Stack direction="row" alignItems="center" justifyContent="center" gap={0.45}>
@@ -1431,8 +1418,8 @@ const TeacherProfile = () => {
                         display: "grid",
                         placeItems: "center",
                         borderRadius: 1.1,
-                        color: COLORS.navy,
-                        bgcolor: COLORS.navySoft,
+                        color: colorTokens.teacherNavy,
+                        bgcolor: colorTokens.navySoft,
                         flexShrink: 0,
                         "& svg": { fontSize: 15 },
                       }}
@@ -1535,7 +1522,7 @@ const TeacherProfile = () => {
           </Grid>
         </DialogContent>
         <DialogActions sx={{ px: 2.2, pb: 2, pt: 0.5 }}>
-          <Button onClick={() => setProfileDialogOpen(false)} sx={{ color: COLORS.muted, fontWeight: 800 }}>
+          <Button onClick={() => setProfileDialogOpen(false)} sx={{ color: colorTokens.teacherMuted, fontWeight: 800 }}>
             إلغاء
           </Button>
           <Button
@@ -1543,11 +1530,11 @@ const TeacherProfile = () => {
             startIcon={<SaveRounded />}
             onClick={saveProfileDraft}
             sx={{
-              bgcolor: COLORS.navy,
+              bgcolor: colorTokens.teacherNavy,
               borderRadius: 1.8,
               fontWeight: 900,
               boxShadow: "none",
-              "&:hover": { bgcolor: COLORS.navyDark, boxShadow: "none" },
+              "&:hover": { bgcolor: colorTokens.navyDeep, boxShadow: "none" },
             }}
           >
             حفظ التعديلات
@@ -1584,8 +1571,8 @@ const TeacherProfile = () => {
                 sx={{
                   width: 42,
                   height: 42,
-                  color: COLORS.navy,
-                  bgcolor: COLORS.goldSoft,
+                  color: colorTokens.teacherNavy,
+                  bgcolor: colorTokens.amberSoft,
                 }}
               >
                 <LockResetRounded />
@@ -1616,11 +1603,11 @@ const TeacherProfile = () => {
               px: 1.4,
               py: 1.1,
               borderRadius: 2.2,
-              border: `1px solid ${COLORS.border}`,
+              border: `1px solid ${colorTokens.teacherBorder}`,
               bgcolor: "#fff",
             }}
           >
-            <Typography sx={{ color: COLORS.navy, fontSize: 9.5, fontWeight: 800, lineHeight: 1.8 }}>
+            <Typography sx={{ color: colorTokens.teacherNavy, fontSize: 9.5, fontWeight: 800, lineHeight: 1.8 }}>
               كلمة المرور الجديدة لازم تكون 6 أحرف على الأقل. لن يتم تخزين أي كلمة مرور داخل المتصفح.
             </Typography>
           </Box>
@@ -1696,7 +1683,7 @@ const TeacherProfile = () => {
             sx={{
               minWidth: 105,
               minHeight: 42,
-              color: COLORS.navy,
+              color: colorTokens.teacherNavy,
               borderColor: "#c9d4dd",
               borderRadius: 2,
               fontWeight: 900,
@@ -1711,11 +1698,11 @@ const TeacherProfile = () => {
             sx={{
               flex: 1,
               minHeight: 42,
-              bgcolor: COLORS.navy,
+              bgcolor: colorTokens.teacherNavy,
               borderRadius: 2,
               fontWeight: 900,
               boxShadow: "none",
-              "&:hover": { bgcolor: COLORS.navyDark, boxShadow: "none" },
+              "&:hover": { bgcolor: colorTokens.navyDeep, boxShadow: "none" },
             }}
           >
             حفظ كلمة المرور الجديدة

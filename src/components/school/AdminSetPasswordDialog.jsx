@@ -31,6 +31,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const MIN_PASSWORD_LENGTH = 6;
 
@@ -323,7 +324,7 @@ const AdminSetPasswordDialog = ({
                           : copyState ===
                               "error"
                             ? "#A44343"
-                            : "#244a70",
+                            : colorTokens.navy,
                       backgroundColor:
                         copyState ===
                         "success"
@@ -382,7 +383,7 @@ const AdminSetPasswordDialog = ({
                 alignItems:
                   "center",
                 gap: 1,
-                color: "#244a70",
+                color: colorTokens.navy,
               }}
             >
               <LockResetRounded />
@@ -524,7 +525,7 @@ const AdminSetPasswordDialog = ({
             sx={{
               minWidth: 92,
               backgroundColor:
-                "#244a70",
+                colorTokens.navy,
             }}
           >
             تم
@@ -563,7 +564,7 @@ const AdminSetPasswordDialog = ({
               sx={{
                 minWidth: 92,
                 backgroundColor:
-                  "#244a70",
+                  colorTokens.navy,
               }}
             >
               حفظ

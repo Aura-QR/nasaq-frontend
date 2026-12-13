@@ -8,6 +8,7 @@ import {
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 
 import { useRef, useState } from "react";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const HiddenEyeIcon = () => (
   <svg
@@ -222,7 +223,7 @@ const Input = ({
               transform: "translateY(-50%)",
 
               "&:hover": {
-                color: "var(--color-navy, #244a70)",
+                color: `var(--color-navy, ${colorTokens.navy})`,
                 backgroundColor: "rgba(36, 74, 112, 0.07)",
               },
             }}

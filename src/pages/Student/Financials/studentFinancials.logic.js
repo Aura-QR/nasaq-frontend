@@ -1,19 +1,21 @@
+import { colorTokens } from "../../../utils/theme/colorTokens.js";
+
 export const STUDENT_FINANCIAL_COLORS = {
-  navy: "#244a70",
-  deepNavy: "#122f4d",
-  blue: "#4e8dcc",
-  blueLight: "#edf6ff",
-  green: "#43a978",
-  greenLight: "#eaf8f1",
-  red: "#d76760",
-  redLight: "#fff0ef",
-  gold: "#d3a44f",
-  goldLight: "#fff8e9",
-  purple: "#8068c9",
-  purpleLight: "#f3efff",
-  gray: "#87939e",
-  grayLight: "#f6f8fa",
-  border: "#e7edf2",
+  navy: colorTokens.navy,
+  deepNavy: colorTokens.navyDeep,
+  blue: colorTokens.blue,
+  blueLight: colorTokens.blueLight,
+  green: colorTokens.green,
+  greenLight: colorTokens.greenLight,
+  red: colorTokens.red,
+  redLight: colorTokens.redLight,
+  gold: colorTokens.gold,
+  goldLight: colorTokens.goldPale,
+  purple: colorTokens.purple,
+  purpleLight: colorTokens.purpleLight,
+  gray: colorTokens.gray,
+  grayLight: colorTokens.grayLight,
+  border: colorTokens.financialBorder,
 };
 
 export const FEE_STATUS_LABELS = {

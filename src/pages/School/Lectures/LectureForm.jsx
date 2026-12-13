@@ -882,7 +882,7 @@ const LectureForm = ({ mode = "create" }) => {
     });
 
     if (!isLecturePayloadComplete(payload)) {
-      toast.error("أكملي بيانات الحصة المطلوبة");
+      toast.error("يرجى إكمال بيانات الحصة المطلوبة");
       return;
     }
 

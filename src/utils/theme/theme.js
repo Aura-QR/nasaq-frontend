@@ -1,4 +1,5 @@
 import { createTheme } from "@mui/material/styles";
+import { colorTokens } from "./colorTokens.js";
 
 export const theme = createTheme({
   direction: "rtl",
@@ -62,13 +63,13 @@ export const theme = createTheme({
 
     // Shared Nasaq brand & status tokens (FE-8) — adopted page-by-page alongside FE-6.
     brand: {
-      navy: "#244A70",
-      navyDeep: "#122F4D",
+      navy: colorTokens.navy,
+      navyDeep: colorTokens.navyDeep,
       goldLight: "#F2D792",
       goldHover: "#e8be6b",
       logoutTint: "#ffd2d2",
       amberText: "#8a5f12",
-      amberSoft: "#fff3d8",
+      amberSoft: colorTokens.amberSoft,
       successMain: "#287a51",
       successHover: "#226744",
       successSoft: "#e7f6ed",

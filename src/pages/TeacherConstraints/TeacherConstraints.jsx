@@ -53,6 +53,7 @@ import {
   toggleSlot as toggleSlotIn,
   toggleWholeDay as toggleWholeDayIn,
 } from "@/shared/timetable/teacherAvailability";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 /*
  * متى لا يجوز جدولة المعلم.
@@ -65,14 +66,6 @@ import {
  * الشبكة هي الواجهة كلها: معلم في كل صف، ويوم في كل عمود، والخانة تُنقر
  * فتُحجب. والقيود لكل ترم على حدة لأن نصاب المعلم يُعاد ترتيبه مع كل ترم.
  */
-
-const COLORS = {
-  navy: "#244a70",
-  navyDeep: "#122f4d",
-  muted: "#7e8791",
-  red: "#c0392b",
-  green: "#18865d",
-};
 
 const DAYS = [
   { key: "sunday", label: "الأحد" },
@@ -416,7 +409,7 @@ const TeacherConstraints = () => {
                   display: "grid",
                   placeItems: "center",
                   borderRadius: "12px",
-                  color: COLORS.navy,
+                  color: colorTokens.navy,
                   backgroundColor: "#eef3f7",
                 }}
               >
@@ -425,11 +418,11 @@ const TeacherConstraints = () => {
 
               <Box>
                 <Typography
-                  sx={{ fontWeight: 900, fontSize: 17, color: COLORS.navyDeep }}
+                  sx={{ fontWeight: 900, fontSize: 17, color: colorTokens.navyDeep }}
                 >
                   أوقات عدم إتاحة المعلمين
                 </Typography>
-                <Typography sx={{ fontSize: 11, color: COLORS.muted }}>
+                <Typography sx={{ fontSize: 11, color: colorTokens.muted }}>
                   حدّد الأيام والحصص التي لا يُجدَّل فيها المعلم. المولّد
                   يلتزم بها التزامًا تامًا.
                 </Typography>
@@ -475,7 +468,7 @@ const TeacherConstraints = () => {
                 InputProps={{
                   startAdornment: (
                     <SearchRounded
-                      sx={{ fontSize: 18, color: COLORS.muted, ml: 0.6 }}
+                      sx={{ fontSize: 18, color: colorTokens.muted, ml: 0.6 }}
                     />
                   ),
                 }}
@@ -490,7 +483,7 @@ const TeacherConstraints = () => {
             <Chip
               size="small"
               label={`${teachers.length} معلم`}
-              sx={{ fontWeight: 800, bgcolor: "#eef3f7", color: COLORS.navy }}
+              sx={{ fontWeight: 800, bgcolor: "#eef3f7", color: colorTokens.navy }}
             />
             <Chip
               size="small"
@@ -498,13 +491,13 @@ const TeacherConstraints = () => {
               sx={{
                 fontWeight: 800,
                 bgcolor: constrainedCount ? "#fff3d8" : "#f1f3f5",
-                color: constrainedCount ? "#9a6a1e" : COLORS.muted,
+                color: constrainedCount ? "#9a6a1e" : colorTokens.muted,
               }}
             />
             <Chip
               size="small"
               label={`${workingDays.length} أيام عمل`}
-              sx={{ fontWeight: 800, bgcolor: "#edf6f2", color: COLORS.green }}
+              sx={{ fontWeight: 800, bgcolor: "#edf6f2", color: colorTokens.teacherGreen }}
             />
           </Stack>
         </Paper>
@@ -563,7 +556,7 @@ const TeacherConstraints = () => {
                         sx={{
                           fontWeight: 900,
                           fontSize: 13.5,
-                          color: COLORS.navyDeep,
+                          color: colorTokens.navyDeep,
                         }}
                       >
                         {teacher.name}
@@ -612,8 +605,8 @@ const TeacherConstraints = () => {
                         sx={{
                           fontWeight: 900,
                           fontSize: 11,
-                          bgcolor: COLORS.navy,
-                          "&:hover": { bgcolor: COLORS.navyDeep },
+                          bgcolor: colorTokens.navy,
+                          "&:hover": { bgcolor: colorTokens.navyDeep },
                         }}
                       >
                         حفظ
@@ -663,7 +656,7 @@ const TeacherConstraints = () => {
                                   fontWeight: 900,
                                   fontSize: 11,
                                   color:
-                                    state === "all" ? COLORS.red : COLORS.navy,
+                                    state === "all" ? colorTokens.constraintsRed : colorTokens.navy,
                                   backgroundColor:
                                     state === "all"
                                       ? "rgba(192,57,43,0.10)"
@@ -706,9 +699,9 @@ const TeacherConstraints = () => {
                                       fontSize: 9.5,
                                       fontWeight: 800,
                                       userSelect: "none",
-                                      color: blocked ? "#fff" : COLORS.muted,
+                                      color: blocked ? "#fff" : colorTokens.muted,
                                       backgroundColor: blocked
-                                        ? COLORS.red
+                                        ? colorTokens.constraintsRed
                                         : "#eef1f4",
                                     }}
                                   >

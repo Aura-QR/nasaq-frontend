@@ -45,61 +45,34 @@ import {
   useStudentExams,
   useStudentSubjects,
 } from "@/utils/hooks/apis/student/useStudent";
-
-// =====================================================
-// COLORS
-// =====================================================
-
-const COLORS = {
-  navy: "#244a70",
-  deepNavy: "#122f4d",
-  gold: "#d3a44f",
-
-  blue: "#4e8dcc",
-  blueLight: "#edf6ff",
-
-  purple: "#8068c9",
-  purpleLight: "#f3efff",
-
-  orange: "#e69a43",
-  orangeLight: "#fff3e4",
-
-  green: "#43a978",
-  greenLight: "#eaf8f1",
-
-  red: "#d76760",
-  redLight: "#fff0ef",
-
-  gray: "#84919d",
-  grayLight: "#f5f7f9",
-};
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const STATUS_UI = {
   pending: {
     label: "متاح الآن",
-    color: COLORS.orange,
-    background: COLORS.orangeLight,
+    color: colorTokens.orange,
+    background: colorTokens.orangeLight,
     icon: EventAvailableRounded,
   },
 
   upcoming: {
     label: "لم يبدأ بعد",
-    color: COLORS.blue,
-    background: COLORS.blueLight,
+    color: colorTokens.blue,
+    background: colorTokens.blueLight,
     icon: HourglassBottomRounded,
   },
 
   completed: {
     label: "مكتمل",
-    color: COLORS.green,
-    background: COLORS.greenLight,
+    color: colorTokens.green,
+    background: colorTokens.greenLight,
     icon: CheckCircleRounded,
   },
 
   overdue: {
     label: "منتهي",
-    color: COLORS.red,
-    background: COLORS.redLight,
+    color: colorTokens.red,
+    background: colorTokens.redLight,
     icon: ErrorOutlineRounded,
   },
 };
@@ -913,7 +886,7 @@ const MyExams = () => {
                   "13px",
 
                 color:
-                  COLORS.navy,
+                  colorTokens.navy,
 
                 backgroundColor:
                   "#f2f6fa",
@@ -947,10 +920,10 @@ const MyExams = () => {
                   "14px",
 
                 color:
-                  COLORS.purple,
+                  colorTokens.purple,
 
                 backgroundColor:
-                  COLORS.purpleLight,
+                  colorTokens.purpleLight,
               }}
             >
               <AssignmentRounded
@@ -965,7 +938,7 @@ const MyExams = () => {
                 component="h1"
                 sx={{
                   color:
-                    COLORS.deepNavy,
+                    colorTokens.navyDeep,
 
                   fontSize: {
                     xs: "18px",
@@ -1010,7 +983,7 @@ const MyExams = () => {
                 height: 33,
 
                 color:
-                  COLORS.navy,
+                  colorTokens.navy,
 
                 backgroundColor:
                   "#f5f8fa",
@@ -1026,7 +999,7 @@ const MyExams = () => {
                 "& .MuiChip-icon":
                   {
                     color:
-                      COLORS.gold,
+                      colorTokens.gold,
 
                     fontSize:
                       "17px",
@@ -1065,10 +1038,10 @@ const MyExams = () => {
               AssignmentRounded
             }
             color={
-              COLORS.blue
+              colorTokens.blue
             }
             background={
-              COLORS.blueLight
+              colorTokens.blueLight
             }
           />
 
@@ -1081,10 +1054,10 @@ const MyExams = () => {
               EventAvailableRounded
             }
             color={
-              COLORS.orange
+              colorTokens.orange
             }
             background={
-              COLORS.orangeLight
+              colorTokens.orangeLight
             }
           />
 
@@ -1097,10 +1070,10 @@ const MyExams = () => {
               HourglassBottomRounded
             }
             color={
-              COLORS.purple
+              colorTokens.purple
             }
             background={
-              COLORS.purpleLight
+              colorTokens.purpleLight
             }
           />
 
@@ -1113,10 +1086,10 @@ const MyExams = () => {
               CheckCircleRounded
             }
             color={
-              COLORS.green
+              colorTokens.green
             }
             background={
-              COLORS.greenLight
+              colorTokens.greenLight
             }
           />
 
@@ -1129,10 +1102,10 @@ const MyExams = () => {
               ErrorOutlineRounded
             }
             color={
-              COLORS.red
+              colorTokens.red
             }
             background={
-              COLORS.redLight
+              colorTokens.redLight
             }
           />
         </Box>
@@ -1188,7 +1161,7 @@ const MyExams = () => {
             <TuneRounded
               sx={{
                 color:
-                  COLORS.blue,
+                  colorTokens.blue,
 
                 fontSize: 19,
               }}
@@ -1197,7 +1170,7 @@ const MyExams = () => {
             <Typography
               sx={{
                 color:
-                  COLORS.deepNavy,
+                  colorTokens.navyDeep,
 
                 fontSize:
                   "10px",
@@ -1361,7 +1334,7 @@ const MyExams = () => {
               <Typography
                 sx={{
                   color:
-                    COLORS.deepNavy,
+                    colorTokens.navyDeep,
 
                   fontSize: {
                     xs: "14px",
@@ -1516,7 +1489,7 @@ const ExamStat = ({
         <Typography
           sx={{
             color:
-              COLORS.deepNavy,
+              colorTokens.navyDeep,
 
             fontSize: "18px",
 
@@ -1567,16 +1540,16 @@ const FilterChip = ({
 
         color: active
           ? "#fff"
-          : COLORS.navy,
+          : colorTokens.navy,
 
         backgroundColor:
           active
-            ? COLORS.navy
+            ? colorTokens.navy
             : "#f8fafb",
 
         border:
           active
-            ? "1px solid #244a70"
+            ? `1px solid ${colorTokens.navy}`
             : "1px solid rgba(36,74,112,.08)",
 
         fontSize: "8px",
@@ -1681,14 +1654,14 @@ const ExamCard = ({
             color:
               exam.examType ===
               "final"
-                ? COLORS.purple
-                : COLORS.blue,
+                ? colorTokens.purple
+                : colorTokens.blue,
 
             backgroundColor:
               exam.examType ===
               "final"
-                ? COLORS.purpleLight
-                : COLORS.blueLight,
+                ? colorTokens.purpleLight
+                : colorTokens.blueLight,
           }}
         >
           <AssignmentRounded
@@ -1736,7 +1709,7 @@ const ExamCard = ({
           mt: 1.3,
 
           color:
-            COLORS.deepNavy,
+            colorTokens.navyDeep,
 
           fontSize: "12px",
 
@@ -1826,7 +1799,7 @@ const ExamCard = ({
           color: "#fff",
 
           backgroundColor:
-            COLORS.navy,
+            colorTokens.navy,
 
           fontSize: "9px",
 
@@ -1977,13 +1950,13 @@ const EmptyExams = ({
               "24px",
 
             color: !hasClass
-              ? COLORS.orange
-              : COLORS.purple,
+              ? colorTokens.orange
+              : colorTokens.purple,
 
             backgroundColor:
               !hasClass
-                ? COLORS.orangeLight
-                : COLORS.purpleLight,
+                ? colorTokens.orangeLight
+                : colorTokens.purpleLight,
           }}
         >
           {!hasClass ? (
@@ -2004,7 +1977,7 @@ const EmptyExams = ({
         <Typography
           sx={{
             color:
-              COLORS.deepNavy,
+              colorTokens.navyDeep,
 
             fontSize: {
               xs: "15px",

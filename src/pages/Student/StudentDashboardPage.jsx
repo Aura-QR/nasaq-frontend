@@ -39,22 +39,7 @@ import {
   useStudentSubjects,
 } from "@/utils/hooks/apis/student/useStudent";
 import RemoteLessonsCard from "@/components/RemoteLessons/RemoteLessonsCard";
-
-const COLORS = {
-  navy: "#244a70",
-  deepNavy: "#122f4d",
-  gold: "#d3a44f",
-  blue: "#4e8dcc",
-  blueLight: "#edf6ff",
-  purple: "#8068c9",
-  purpleLight: "#f3efff",
-  orange: "#e69a43",
-  orangeLight: "#fff3e4",
-  green: "#43a978",
-  greenLight: "#eaf8f1",
-  red: "#d76760",
-  redLight: "#fff0ef",
-};
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const DAYS = {
   sunday: 0,
@@ -239,32 +224,32 @@ const QUICK_ACTIONS = [
     description: "كل المواد الدراسية",
     icon: AutoStoriesRounded,
     path: "/student-dashboard/subjects",
-    background: COLORS.blueLight,
-    color: COLORS.blue,
+    background: colorTokens.blueLight,
+    color: colorTokens.blue,
   },
   {
     title: "جدولي",
     description: "حصصك ومواعيدك",
     icon: CalendarMonthRounded,
     path: "/student-dashboard/schedule",
-    background: COLORS.purpleLight,
-    color: COLORS.purple,
+    background: colorTokens.purpleLight,
+    color: colorTokens.purple,
   },
   {
     title: "اختباراتي",
     description: "الاختبارات القادمة",
     icon: AssignmentRounded,
     path: "/student-dashboard/exams",
-    background: COLORS.orangeLight,
-    color: COLORS.orange,
+    background: colorTokens.orangeLight,
+    color: colorTokens.orange,
   },
   {
     title: "واجباتي",
     description: "المهام المطلوبة",
     icon: TaskAltRounded,
     path: "/student-dashboard/assignments",
-    background: COLORS.greenLight,
-    color: COLORS.green,
+    background: colorTokens.greenLight,
+    color: colorTokens.green,
   },
   {
     title: "صفي",
@@ -272,7 +257,7 @@ const QUICK_ACTIONS = [
     icon: SchoolRounded,
     path: "/student-dashboard/my-class",
     background: "#fff7e8",
-    color: COLORS.gold,
+    color: colorTokens.gold,
   },
 ];
 
@@ -323,7 +308,7 @@ const MORE_ACTIONS = [
 const SectionHeader = ({ title, subtitle, actionLabel, onAction }) => (
   <Stack direction="row" alignItems="center" justifyContent="space-between" mb={1.2}>
     <Box>
-      <Typography sx={{ color: COLORS.deepNavy, fontSize: "14px", fontWeight: 900 }}>
+      <Typography sx={{ color: colorTokens.navyDeep, fontSize: "14px", fontWeight: 900 }}>
         {title}
       </Typography>
       {subtitle && (
@@ -338,7 +323,7 @@ const SectionHeader = ({ title, subtitle, actionLabel, onAction }) => (
         onClick={onAction}
         endIcon={<ChevronLeftRounded />}
         sx={{
-          color: COLORS.navy,
+          color: colorTokens.navy,
           fontSize: "9px",
           fontWeight: 800,
           textTransform: "none",
@@ -356,7 +341,7 @@ const EmptyState = ({ icon: Icon, title, color = "#b7c3ce" }) => (
     <Typography
       sx={{
         mt: 0.5,
-        color: COLORS.deepNavy,
+        color: colorTokens.navyDeep,
         fontSize: "10.5px",
         fontWeight: 800,
       }}
@@ -500,8 +485,8 @@ const StudentDashboardPage = () => {
         description: getTeacherName(nextLecture),
         meta: getSlotLabel(nextLecture),
         icon: ScheduleRounded,
-        color: COLORS.blue,
-        background: COLORS.blueLight,
+        color: colorTokens.blue,
+        background: colorTokens.blueLight,
         path: "/student-dashboard/schedule",
       };
     }
@@ -518,8 +503,8 @@ const StudentDashboardPage = () => {
       description: getExamType(nextItem?.examType),
       meta: formatDate(nextItem?.startDate) || "قريباً",
       icon: isAssignment ? TaskAltRounded : AssignmentRounded,
-      color: isAssignment ? COLORS.green : COLORS.orange,
-      background: isAssignment ? COLORS.greenLight : COLORS.orangeLight,
+      color: isAssignment ? colorTokens.green : colorTokens.orange,
+      background: isAssignment ? colorTokens.greenLight : colorTokens.orangeLight,
       path: isAssignment
         ? "/student-dashboard/assignments"
         : "/student-dashboard/exams",
@@ -531,29 +516,29 @@ const StudentDashboardPage = () => {
       title: "موادي",
       value: subjects.length,
       icon: MenuBookRounded,
-      background: COLORS.blueLight,
-      color: COLORS.blue,
+      background: colorTokens.blueLight,
+      color: colorTokens.blue,
     },
     {
       title: "حصص اليوم",
       value: todayLectures.length,
       icon: ScheduleRounded,
-      background: COLORS.purpleLight,
-      color: COLORS.purple,
+      background: colorTokens.purpleLight,
+      color: colorTokens.purple,
     },
     {
       title: "اختبارات قادمة",
       value: upcomingExams.length,
       icon: AssignmentRounded,
-      background: COLORS.orangeLight,
-      color: COLORS.orange,
+      background: colorTokens.orangeLight,
+      color: colorTokens.orange,
     },
     {
       title: "سجل الغياب",
       value: absenceCount,
       icon: AccessTimeRounded,
-      background: COLORS.redLight,
-      color: COLORS.red,
+      background: colorTokens.redLight,
+      color: colorTokens.red,
     },
   ];
 
@@ -646,7 +631,7 @@ const StudentDashboardPage = () => {
         >
           <Box>
             <Stack direction="row" spacing={0.6} alignItems="center">
-              <CelebrationRounded sx={{ color: COLORS.gold, fontSize: 19 }} />
+              <CelebrationRounded sx={{ color: colorTokens.gold, fontSize: 19 }} />
               <Typography sx={{ color: "#7f8b96", fontSize: "11px", fontWeight: 700 }}>
                 أهلاً يا {firstName}
               </Typography>
@@ -656,7 +641,7 @@ const StudentDashboardPage = () => {
               component="h1"
               sx={{
                 mt: 0.55,
-                color: COLORS.deepNavy,
+                color: colorTokens.navyDeep,
                 fontSize: { xs: "24px", sm: "28px", md: "32px" },
                 lineHeight: 1.25,
                 fontWeight: 900,
@@ -681,7 +666,7 @@ const StudentDashboardPage = () => {
                   label={className}
                   size="small"
                   sx={{
-                    color: COLORS.navy,
+                    color: colorTokens.navy,
                     backgroundColor: "rgba(36,74,112,.08)",
                     fontWeight: 800,
                     fontSize: "9px",
@@ -770,7 +755,7 @@ const StudentDashboardPage = () => {
                   <Box sx={{ flex: 1, minWidth: 0 }}>
                     <Typography
                       noWrap
-                      sx={{ color: COLORS.deepNavy, fontSize: "11px", fontWeight: 900 }}
+                      sx={{ color: colorTokens.navyDeep, fontSize: "11px", fontWeight: 900 }}
                     >
                       {nextActivity.title}
                     </Typography>
@@ -801,7 +786,7 @@ const StudentDashboardPage = () => {
                       display: "grid",
                       placeItems: "center",
                       borderRadius: "14px",
-                      color: COLORS.gold,
+                      color: colorTokens.gold,
                       backgroundColor: "#fff7e5",
                     }}
                   >
@@ -810,7 +795,7 @@ const StudentDashboardPage = () => {
 
                   <Box>
                     <Typography
-                      sx={{ color: COLORS.deepNavy, fontSize: "10.5px", fontWeight: 900 }}
+                      sx={{ color: colorTokens.navyDeep, fontSize: "10.5px", fontWeight: 900 }}
                     >
                       لا يوجد شيء قريب
                     </Typography>
@@ -835,7 +820,7 @@ const StudentDashboardPage = () => {
         component="h2"
         sx={{
           mb: 1,
-          color: COLORS.deepNavy,
+          color: colorTokens.navyDeep,
           fontSize: { xs: "16px", md: "18px" },
           fontWeight: 900,
         }}
@@ -892,7 +877,7 @@ const StudentDashboardPage = () => {
                 <Icon sx={{ fontSize: 23 }} />
               </Box>
 
-              <Typography sx={{ color: COLORS.deepNavy, fontSize: "12px", fontWeight: 900 }}>
+              <Typography sx={{ color: colorTokens.navyDeep, fontSize: "12px", fontWeight: 900 }}>
                 {action.title}
               </Typography>
               <Typography sx={{ mt: 0.2, color: "#87939e", fontSize: "8.5px" }}>
@@ -951,7 +936,7 @@ const StudentDashboardPage = () => {
 
               <Box>
                 <Typography
-                  sx={{ color: COLORS.deepNavy, fontSize: "18px", fontWeight: 900, lineHeight: 1 }}
+                  sx={{ color: colorTokens.navyDeep, fontSize: "18px", fontWeight: 900, lineHeight: 1 }}
                 >
                   {stat.value}
                 </Typography>
@@ -1011,8 +996,8 @@ const StudentDashboardPage = () => {
                       p: 0.7,
                       textAlign: "center",
                       borderRadius: "10px",
-                      color: COLORS.navy,
-                      backgroundColor: COLORS.blueLight,
+                      color: colorTokens.navy,
+                      backgroundColor: colorTokens.blueLight,
                     }}
                   >
                     <Typography sx={{ fontSize: "8px", fontWeight: 900 }}>
@@ -1025,14 +1010,14 @@ const StudentDashboardPage = () => {
                       width: 3,
                       height: 32,
                       borderRadius: "20px",
-                      backgroundColor: index === 0 ? COLORS.gold : "#dfe6ec",
+                      backgroundColor: index === 0 ? colorTokens.gold : "#dfe6ec",
                     }}
                   />
 
                   <Box sx={{ flex: 1, minWidth: 0 }}>
                     <Typography
                       noWrap
-                      sx={{ color: COLORS.deepNavy, fontSize: "10.5px", fontWeight: 900 }}
+                      sx={{ color: colorTokens.navyDeep, fontSize: "10.5px", fontWeight: 900 }}
                     >
                       {getSubjectName(lecture)}
                     </Typography>
@@ -1088,8 +1073,8 @@ const StudentDashboardPage = () => {
                       display: "grid",
                       placeItems: "center",
                       borderRadius: "12px",
-                      color: COLORS.orange,
-                      backgroundColor: COLORS.orangeLight,
+                      color: colorTokens.orange,
+                      backgroundColor: colorTokens.orangeLight,
                     }}
                   >
                     <AssignmentRounded sx={{ fontSize: 20 }} />
@@ -1098,7 +1083,7 @@ const StudentDashboardPage = () => {
                   <Box sx={{ flex: 1, minWidth: 0 }}>
                     <Typography
                       noWrap
-                      sx={{ color: COLORS.deepNavy, fontSize: "10px", fontWeight: 900 }}
+                      sx={{ color: colorTokens.navyDeep, fontSize: "10px", fontWeight: 900 }}
                     >
                       {getSubjectName(exam)}
                     </Typography>
@@ -1107,7 +1092,7 @@ const StudentDashboardPage = () => {
                     </Typography>
                   </Box>
 
-                  <Typography sx={{ color: COLORS.orange, fontSize: "8px", fontWeight: 900 }}>
+                  <Typography sx={{ color: colorTokens.orange, fontSize: "8px", fontWeight: 900 }}>
                     {formatDate(exam?.startDate)}
                   </Typography>
                 </Box>
@@ -1117,7 +1102,7 @@ const StudentDashboardPage = () => {
             <EmptyState
               icon={TaskAltRounded}
               title="لا توجد اختبارات قادمة"
-              color={COLORS.green}
+              color={colorTokens.green}
             />
           )}
         </Paper>
@@ -1130,7 +1115,7 @@ const StudentDashboardPage = () => {
         <Box>
           <Typography
             sx={{
-              color: COLORS.deepNavy,
+              color: colorTokens.navyDeep,
               fontSize: { xs: "16px", md: "18px" },
               fontWeight: 900,
             }}
@@ -1146,7 +1131,7 @@ const StudentDashboardPage = () => {
           onClick={() => navigate("/student-dashboard/subjects")}
           endIcon={<ChevronLeftRounded />}
           sx={{
-            color: COLORS.navy,
+            color: colorTokens.navy,
             fontSize: "9px",
             fontWeight: 800,
             textTransform: "none",
@@ -1171,10 +1156,10 @@ const StudentDashboardPage = () => {
         >
           {visibleSubjects.map((subject, index) => {
             const styles = [
-              { background: COLORS.blueLight, color: COLORS.blue },
-              { background: COLORS.greenLight, color: COLORS.green },
-              { background: COLORS.orangeLight, color: COLORS.orange },
-              { background: COLORS.purpleLight, color: COLORS.purple },
+              { background: colorTokens.blueLight, color: colorTokens.blue },
+              { background: colorTokens.greenLight, color: colorTokens.green },
+              { background: colorTokens.orangeLight, color: colorTokens.orange },
+              { background: colorTokens.purpleLight, color: colorTokens.purple },
             ];
 
             const style = styles[index % styles.length];
@@ -1215,7 +1200,7 @@ const StudentDashboardPage = () => {
 
                 <Typography
                   noWrap
-                  sx={{ color: COLORS.deepNavy, fontSize: "11px", fontWeight: 900 }}
+                  sx={{ color: colorTokens.navyDeep, fontSize: "11px", fontWeight: 900 }}
                 >
                   {getSubjectName(subject)}
                 </Typography>
@@ -1240,7 +1225,7 @@ const StudentDashboardPage = () => {
         >
           <AutoStoriesRounded sx={{ color: "#b2bec9", fontSize: 38 }} />
           <Typography
-            sx={{ mt: 0.5, color: COLORS.deepNavy, fontSize: "10px", fontWeight: 800 }}
+            sx={{ mt: 0.5, color: colorTokens.navyDeep, fontSize: "10px", fontWeight: 800 }}
           >
             لا توجد مواد مسجلة حاليًا
           </Typography>
@@ -1259,7 +1244,7 @@ const StudentDashboardPage = () => {
           backgroundColor: "#fff",
         }}
       >
-        <Typography sx={{ mb: 1, color: COLORS.deepNavy, fontSize: "13px", fontWeight: 900 }}>
+        <Typography sx={{ mb: 1, color: colorTokens.navyDeep, fontSize: "13px", fontWeight: 900 }}>
           المزيد
         </Typography>
 
@@ -1295,14 +1280,14 @@ const StudentDashboardPage = () => {
                     display: "grid",
                     placeItems: "center",
                     borderRadius: "11px",
-                    color: COLORS.navy,
+                    color: colorTokens.navy,
                     backgroundColor: "#fff",
                   }}
                 >
                   <Icon sx={{ fontSize: 19 }} />
                 </Box>
 
-                <Typography sx={{ flex: 1, color: COLORS.deepNavy, fontSize: "10px", fontWeight: 800 }}>
+                <Typography sx={{ flex: 1, color: colorTokens.navyDeep, fontSize: "10px", fontWeight: 800 }}>
                   {action.title}
                 </Typography>
 

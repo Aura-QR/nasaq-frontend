@@ -8,6 +8,7 @@ import Container from "@/components/Container/Container";
 import ClassForm from "@/components/SchoolClasses/ClassForm";
 import { getSchoolClassById, updateSchoolClass } from "@/APIs/school/classes";
 import { extractClass } from "@/utils/school/classData";
+import { colorTokens } from "../../../utils/theme/colorTokens.js";
 
 const Edit = () => {
   const { id } = useParams();
@@ -62,7 +63,7 @@ const Edit = () => {
               </Stack>
               <Typography sx={{ mt: .35, color: "#7e8791", fontSize: "10px" }}>عدّل الهيكل الأكاديمي أو البيانات الأساسية للفصل.</Typography>
             </Box>
-            <Button variant="outlined" startIcon={<ArrowBackRounded />} onClick={() => navigate(`/school/classes/${id}`)} sx={{ minHeight: 42, borderRadius: "12px", color: "#244a70", borderColor: "rgba(36,74,112,.18)", fontWeight: 800 }}>الرجوع للتفاصيل</Button>
+            <Button variant="outlined" startIcon={<ArrowBackRounded />} onClick={() => navigate(`/school/classes/${id}`)} sx={{ minHeight: 42, borderRadius: "12px", color: colorTokens.navy, borderColor: "rgba(36,74,112,.18)", fontWeight: 800 }}>الرجوع للتفاصيل</Button>
           </Stack>
         </Paper>
 

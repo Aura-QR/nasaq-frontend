@@ -24,7 +24,7 @@
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  color: var(--color-navy, #244a70);
+  color: var(--color-navy);
   background: #eaf0f6;
   flex-shrink: 0;
 }
@@ -110,7 +110,7 @@
 }
 
 .platform-stats-metric.MuiPaper-root {
-  --metric-accent: #244a70;
+  --metric-accent: var(--color-navy);
   --metric-tint: #eaf0f6;
   padding: 16px 18px;
   border-block-start: 3px solid var(--metric-accent);
@@ -183,7 +183,7 @@
 }
 
 .platform-stats-table:focus-visible {
-  outline: 2px solid var(--color-navy, #244a70);
+  outline: 2px solid var(--color-navy);
   outline-offset: 2px;
 }
 

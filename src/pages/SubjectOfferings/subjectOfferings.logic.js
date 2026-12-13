@@ -2,6 +2,7 @@ import {
   normalizePreference,
   planRowChanged,
 } from "../../shared/timetable/slotPreference.js";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 export const ASSESSMENT_LABELS = {
   continuous: "تقويم مستمر",
@@ -9,16 +10,16 @@ export const ASSESSMENT_LABELS = {
 };
 
 export const COLORS = {
-  navy: "#122f4d",
-  navy2: "#244a70",
-  gold: "#b78430",
-  goldSoft: "#fbf0d8",
-  page: "#fff",
-  border: "#ded8cd",
-  muted: "#7e8791",
-  green: "#16865f",
-  red: "#d14343",
-  amber: "#b7791f",
+  navy: colorTokens.navyDeep,
+  navy2: colorTokens.navy,
+  gold: colorTokens.goldDark,
+  goldSoft: colorTokens.goldSoft,
+  page: colorTokens.white,
+  border: colorTokens.border,
+  muted: colorTokens.muted,
+  green: colorTokens.assignmentGreen,
+  red: colorTokens.teacherRed,
+  amber: colorTokens.amber,
 };
 
 export const idOf = (value) =>

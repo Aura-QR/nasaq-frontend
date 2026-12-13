@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { Alert, Box, Button, CircularProgress, MenuItem, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography } from "@mui/material";
 import RatingChip from "@/components/ClassRecord/RatingChip";
 import { fetchRegisterOptions, fetchRegisterSheet, saveRegisterSheet, approveRegisterSheet, reopenRegisterSheet, fetchClassRegisterReport } from "@/APIs/school/gradeRegister";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const idOf = (x) => String(x?._id || x?.id || x || "");
 const mark = (n) => n === null || n === undefined ? "غير مكتمل" : Number(n).toLocaleString("ar-SA", { maximumFractionDigits: 2 });
@@ -76,7 +77,7 @@ export default function GradeRegister() {
   const continuous = sheet?.assessmentType === "continuous";
   // Role-aware presentation only. Register API, authorization and calculations stay unchanged.
   const palette = {
-    navy: "var(--color-navy, #244a70)",
+    navy: `var(--color-navy, ${colorTokens.navy})`,
     dark: "var(--color-navy-deep, #1b3d61)",
     gold: "var(--color-gold, #d3a44f)",
     text: "#173653",
@@ -100,7 +101,7 @@ export default function GradeRegister() {
           <Button variant="outlined" onClick={() => navigate(-1)} sx={{ ...outlinedSx, fontSize: 12 }}>العودة للوحة التحكم</Button>
         </Box>
       ) : (
-        <Box sx={{ borderRadius: "16px", background: "linear-gradient(110deg, #193b5d 0%, #244a70 75%, #315f86 100%)", color: "#fff", py: { xs: 1.5, md: 1.7 }, px: { xs: 2, md: 2.5 }, mb: 1.75, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 1.5 }}>
+        <Box sx={{ borderRadius: "16px", background: `linear-gradient(110deg, #193b5d 0%, ${colorTokens.navy} 75%, #315f86 100%)`, color: "#fff", py: { xs: 1.5, md: 1.7 }, px: { xs: 2, md: 2.5 }, mb: 1.75, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 1.5 }}>
           <Box>
             <Typography sx={{ fontSize: 11, fontWeight: 800, color: "#f4ce82" }}>بوابة المعلم</Typography>
             <Typography component="h1" sx={{ fontWeight: 900, fontSize: { xs: 22, md: 26 }, lineHeight: 1.6 }}>السجل السنوي</Typography>

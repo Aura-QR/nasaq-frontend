@@ -32,6 +32,7 @@ import {
   getClassFormValues,
   getEntityId,
 } from "@/utils/school/classData";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const fieldSx = {
   "& .MuiOutlinedInput-root": {
@@ -258,10 +259,10 @@ const ClassForm = ({ initialData = null, mode = "add", loading = false, onSubmit
 
       <Paper elevation={0} sx={{ mt: 1.1, p: 1.2, border: "1px solid rgba(36,74,112,.08)", borderRadius: "16px", backgroundColor: "#fffcf7" }}>
         <Stack direction={{ xs: "column-reverse", sm: "row" }} gap={.8}>
-          <Button type="submit" disabled={loading} variant="contained" startIcon={loading ? <CircularProgress size={16} color="inherit" /> : <SaveRounded />} sx={{ minWidth: { xs: "100%", sm: 180 }, minHeight: 44, borderRadius: "12px", backgroundColor: "#244a70", boxShadow: "none", fontWeight: 800, "&:hover": { backgroundColor: "#1b3d61", boxShadow: "none" } }}>
+          <Button type="submit" disabled={loading} variant="contained" startIcon={loading ? <CircularProgress size={16} color="inherit" /> : <SaveRounded />} sx={{ minWidth: { xs: "100%", sm: 180 }, minHeight: 44, borderRadius: "12px", backgroundColor: colorTokens.navy, boxShadow: "none", fontWeight: 800, "&:hover": { backgroundColor: "#1b3d61", boxShadow: "none" } }}>
             {mode === "edit" ? "حفظ التعديلات" : "إضافة الفصل"}
           </Button>
-          <Button type="button" disabled={loading} variant="outlined" onClick={onCancel} sx={{ minWidth: { xs: "100%", sm: 120 }, minHeight: 44, borderRadius: "12px", color: "#244a70", borderColor: "rgba(36,74,112,.18)", fontWeight: 800 }}>إلغاء</Button>
+          <Button type="button" disabled={loading} variant="outlined" onClick={onCancel} sx={{ minWidth: { xs: "100%", sm: 120 }, minHeight: 44, borderRadius: "12px", color: colorTokens.navy, borderColor: "rgba(36,74,112,.18)", fontWeight: 800 }}>إلغاء</Button>
         </Stack>
       </Paper>
     </Box>

@@ -10,6 +10,7 @@ import {
   createRemoteDay, deleteRemoteDay, fetchRemoteDayPlan, fetchRemoteDays, fetchTeacherLinks, setTeacherLink,
 } from "@/APIs/school/remoteLearning";
 import { fetchStages } from "@/APIs/school/stages";
+import { colorTokens } from "../../../utils/theme/colorTokens.js";
 
 /*
  * التعليم عن بُعد — صفحة الإدارة.
@@ -122,7 +123,7 @@ export default function RemoteLearningAdmin() {
       <Box dir="rtl" sx={{ pb: 4 }}>
         <Paper elevation={0} sx={{ ...card, mt: 0 }}>
           <Stack direction="row" alignItems="center" gap={1}>
-            <Box sx={{ width: 42, height: 42, display: "grid", placeItems: "center", borderRadius: "13px", bgcolor: "#EDF6FF", color: "#244A70" }}><LaptopChromebookRounded /></Box>
+            <Box sx={{ width: 42, height: 42, display: "grid", placeItems: "center", borderRadius: "13px", bgcolor: "#EDF6FF", color: colorTokens.navy }}><LaptopChromebookRounded /></Box>
             <Box>
               <Typography sx={{ fontSize: 18, fontWeight: 900, color: "#122F4D" }}>التعليم عن بُعد</Typography>
               <Typography sx={{ fontSize: 11, color: "#83909D" }}>

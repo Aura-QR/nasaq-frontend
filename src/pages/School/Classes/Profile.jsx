@@ -61,6 +61,7 @@ import {
   isClassActive,
 } from "@/utils/school/classData";
 import usePermissions from "@/utils/hooks/usePermissions";
+import { colorTokens } from "../../../utils/theme/colorTokens.js";
 
 const studentName = (student) =>
   String(student?.name || [student?.firstName, student?.fatherName, student?.familyName].filter(Boolean).join(" ") || "طالب");
@@ -159,7 +160,7 @@ const Profile = () => {
                 <Typography sx={{ color: "#7e8791", fontSize: "9px" }}>{getClassGradeLevelName(item)}</Typography>
                 <Typography sx={{ color: "#c4bcae" }}>•</Typography>
                 <Typography sx={{ color: "#7e8791", fontSize: "9px" }}>{getClassAcademicYear(item)}</Typography>
-                <Chip size="small" label={`الغرفة ${getClassRoomNumber(item)}`} sx={{ height: 22, color: "#244a70", backgroundColor: "rgba(36,74,112,.07)", fontSize: "7.2px", fontWeight: 800 }} />
+                <Chip size="small" label={`الغرفة ${getClassRoomNumber(item)}`} sx={{ height: 22, color: colorTokens.navy, backgroundColor: "rgba(36,74,112,.07)", fontSize: "7.2px", fontWeight: 800 }} />
               </Stack>
             </Box>
             <Stack
@@ -177,7 +178,7 @@ const Profile = () => {
                   variant="outlined"
                   startIcon={<ArrowBackRounded />}
                   onClick={() => navigate("/school/classes")}
-                  sx={{ minHeight: 40, minWidth: 106, px: 1.6, borderRadius: "11px", color: "#244a70", borderColor: "rgba(36,74,112,.18)", fontWeight: 800 }}
+                  sx={{ minHeight: 40, minWidth: 106, px: 1.6, borderRadius: "11px", color: colorTokens.navy, borderColor: "rgba(36,74,112,.18)", fontWeight: 800 }}
                 >
                   رجوع
                 </Button>
@@ -187,7 +188,7 @@ const Profile = () => {
                   startIcon={<RefreshRounded />}
                   disabled={refreshing}
                   onClick={() => load({ force: true, silent: true })}
-                  sx={{ minHeight: 40, minWidth: 106, px: 1.6, borderRadius: "11px", color: "#244a70", borderColor: "rgba(36,74,112,.18)", fontWeight: 800 }}
+                  sx={{ minHeight: 40, minWidth: 106, px: 1.6, borderRadius: "11px", color: colorTokens.navy, borderColor: "rgba(36,74,112,.18)", fontWeight: 800 }}
                 >
                   تحديث
                 </Button>
@@ -196,7 +197,7 @@ const Profile = () => {
                   variant="outlined"
                   startIcon={<ScheduleRounded />}
                   onClick={() => navigate(`/school/classes/${id}/schedule`)}
-                  sx={{ minHeight: 40, minWidth: 106, px: 1.6, borderRadius: "11px", color: "#244a70", borderColor: "rgba(36,74,112,.18)", fontWeight: 800 }}
+                  sx={{ minHeight: 40, minWidth: 106, px: 1.6, borderRadius: "11px", color: colorTokens.navy, borderColor: "rgba(36,74,112,.18)", fontWeight: 800 }}
                 >
                   الجدول
                 </Button>
@@ -224,7 +225,7 @@ const Profile = () => {
                       variant="contained"
                       startIcon={<EditRounded />}
                       onClick={() => navigate(`/school/classes/edit/${id}`)}
-                      sx={{ minHeight: 40, minWidth: 106, px: 1.6, borderRadius: "11px", backgroundColor: "#244a70", boxShadow: "none", fontWeight: 800, "&:hover": { backgroundColor: "#1b3d61", boxShadow: "none" } }}
+                      sx={{ minHeight: 40, minWidth: 106, px: 1.6, borderRadius: "11px", backgroundColor: colorTokens.navy, boxShadow: "none", fontWeight: 800, "&:hover": { backgroundColor: "#1b3d61", boxShadow: "none" } }}
                     >
                       تعديل
                     </Button>
@@ -280,7 +281,7 @@ const Profile = () => {
         </Paper>
 
         <Paper elevation={0} sx={{ mt: 1.1, overflow: "hidden", border: "1px solid #ded8cd", borderRadius: "18px", backgroundColor: "#fff" }}>
-          <Box sx={{ px: 1.5, py: 1.15, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1, borderBottom: "1px solid #ded8cd" }}><Box><Typography sx={{ color: "#122f4d", fontSize: "16px", fontWeight: 800 }}>طلاب الفصل</Typography><Typography sx={{ color: "#7e8791", fontSize: "8.5px" }}>الطلاب المرتبطون بالفصل من خلال التسجيلات.</Typography></Box><Chip size="small" icon={<EventSeatRounded />} label={`${count} طالب`} sx={{ color: "#244a70", backgroundColor: "rgba(36,74,112,.07)", fontWeight: 800 }} /></Box>
+          <Box sx={{ px: 1.5, py: 1.15, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1, borderBottom: "1px solid #ded8cd" }}><Box><Typography sx={{ color: "#122f4d", fontSize: "16px", fontWeight: 800 }}>طلاب الفصل</Typography><Typography sx={{ color: "#7e8791", fontSize: "8.5px" }}>الطلاب المرتبطون بالفصل من خلال التسجيلات.</Typography></Box><Chip size="small" icon={<EventSeatRounded />} label={`${count} طالب`} sx={{ color: colorTokens.navy, backgroundColor: "rgba(36,74,112,.07)", fontWeight: 800 }} /></Box>
           {students.length ? <TableContainer><Table><TableHead><TableRow sx={{ backgroundColor: "#f1f5fa" }}><TableCell>الطالب</TableCell><TableCell align="center">البريد</TableCell><TableCell align="center">الهاتف</TableCell></TableRow></TableHead><TableBody>{students.map((student, index) => <TableRow key={getEntityId(student) || index}><TableCell sx={{ fontWeight: 800 }}>{studentName(student)}</TableCell><TableCell align="center">{student?.email || "—"}</TableCell><TableCell align="center">{student?.phoneNumber || student?.phone || "—"}</TableCell></TableRow>)}</TableBody></Table></TableContainer> : <Box sx={{ minHeight: 190, display: "grid", placeItems: "center", py: 3, px: 2, textAlign: "center" }}><Box><GroupsRounded sx={{ fontSize: 46, color: "#d3a44f" }} /><Typography sx={{ mt: .8, color: "#122f4d", fontSize: "14px", fontWeight: 800 }}>لا يوجد طلاب مسجلون في الفصل</Typography><Typography sx={{ mt: .3, color: "#7e8791", fontSize: "9px" }}>يظهر الطلاب هنا بعد إنشاء تسجيلات مرتبطة بهذا الفصل.</Typography></Box></Box>}
         </Paper>
 

@@ -41,6 +41,7 @@ import { useAttendances } from "@/utils/hooks/apis/useAttendances";
 import usePermissions from "@/utils/hooks/usePermissions";
 import { fetchClasses } from "@/APIs/school/classes";
 import { fetchAcademicYears } from "@/APIs/school/academicYears";
+import { colorTokens } from "../../../utils/theme/colorTokens.js";
 
 const getArray = (value) =>
   Array.isArray(value) ? value : [];
@@ -407,7 +408,7 @@ const AttendanceTable = ({
                               "11px",
                             color: "#ffffff",
                             backgroundColor:
-                              "#244a70",
+                              colorTokens.navy,
                             fontSize: "11px",
                             fontWeight: 800,
                           }}

@@ -37,28 +37,13 @@ import {
   useGradesCriteria,
   useStudentSubjects,
 } from "@/utils/hooks/apis/student/useStudent";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const subjectFallback = {
   subjectName: "مادة دراسية",
   subjectCode: "",
   teacherName: "غير محدد",
   termLabel: "الفصل الدراسي",
-};
-
-const COLORS = {
-  navy: "#244a70",
-  deepNavy: "#122f4d",
-  gold: "#d3a44f",
-  blue: "#4e8dcc",
-  blueLight: "#edf6ff",
-  green: "#43a978",
-  greenLight: "#eaf8f1",
-  orange: "#e69a43",
-  orangeLight: "#fff3e4",
-  purple: "#8068c9",
-  purpleLight: "#f3efff",
-  pink: "#d77993",
-  pinkLight: "#fff0f4",
 };
 
 const sectionConfigs = [
@@ -68,8 +53,8 @@ const sectionConfigs = [
     helperText: "الدرجة النهائية المعتمدة في المادة",
     entryLabel: "النتيجة النهائية",
     Icon: EmojiEventsRounded,
-    color: COLORS.blue,
-    background: COLORS.blueLight,
+    color: colorTokens.blue,
+    background: colorTokens.blueLight,
     border: "#d7e8fa",
   },
   {
@@ -78,8 +63,8 @@ const sectionConfigs = [
     helperText: "الحضور والمشاركة والتفاعل",
     entryLabel: "النشاط الصفي",
     Icon: FactCheckRounded,
-    color: COLORS.pink,
-    background: COLORS.pinkLight,
+    color: colorTokens.pink,
+    background: colorTokens.pinkLight,
     border: "#f1dce4",
   },
   {
@@ -88,8 +73,8 @@ const sectionConfigs = [
     helperText: "متابعة أداء الطالب في الواجبات",
     entryLabel: "واجب",
     Icon: AssignmentRounded,
-    color: COLORS.orange,
-    background: COLORS.orangeLight,
+    color: colorTokens.orange,
+    background: colorTokens.orangeLight,
     border: "#f3dfc4",
   },
   {
@@ -98,8 +83,8 @@ const sectionConfigs = [
     helperText: "نتائج التقييمات القصيرة",
     entryLabel: "اختبار قصير",
     Icon: QuizRounded,
-    color: COLORS.green,
-    background: COLORS.greenLight,
+    color: colorTokens.green,
+    background: colorTokens.greenLight,
     border: "#d5ecdf",
   },
   {
@@ -108,8 +93,8 @@ const sectionConfigs = [
     helperText: "مستوى الإنجاز في المشاريع",
     entryLabel: "مشروع",
     Icon: BarChartRounded,
-    color: COLORS.purple,
-    background: COLORS.purpleLight,
+    color: colorTokens.purple,
+    background: colorTokens.purpleLight,
     border: "#e3dcf8",
   },
 ];
@@ -338,18 +323,18 @@ const SubjectGrades = () => {
     const writtenMax = record?.maxScores?.written ?? (isFinal ? 20 : 60);
     const finalMax = record?.maxScores?.final ?? 40;
     const scoreCards = record ? [
-      { label: "المهام والمشاركة", score: record.performance, max: performanceMax, icon: <FactCheckRounded />, color: COLORS.blue, tint: COLORS.blueLight },
-      { label: "التقييم التحريري", score: record.written, max: writtenMax, icon: <AssignmentRounded />, color: COLORS.purple, tint: COLORS.purpleLight },
-      ...(isFinal ? [{ label: "اختبار نهاية الفترة", score: record.final, max: finalMax, icon: <QuizRounded />, color: COLORS.orange, tint: COLORS.orangeLight }] : []),
+      { label: "المهام والمشاركة", score: record.performance, max: performanceMax, icon: <FactCheckRounded />, color: colorTokens.blue, tint: colorTokens.blueLight },
+      { label: "التقييم التحريري", score: record.written, max: writtenMax, icon: <AssignmentRounded />, color: colorTokens.purple, tint: colorTokens.purpleLight },
+      ...(isFinal ? [{ label: "اختبار نهاية الفترة", score: record.final, max: finalMax, icon: <QuizRounded />, color: colorTokens.orange, tint: colorTokens.orangeLight }] : []),
     ] : [];
     const scorePercent = approved && record?.total != null ? getPercentage(Number(record.total), 100) : 0;
     return (
       <Container noSidebar={true}>
         <Box dir="rtl" sx={{ width: "100%", maxWidth: 1040, mx: "auto", px: { xs: 1.5, sm: 2.5 }, py: { xs: 2, md: 3 } }}>
           <Stack direction="row" alignItems="center" gap={1.5} sx={{ mb: 2.2 }}>
-            <IconButton aria-label="العودة إلى المواد" onClick={() => navigate("/student-dashboard/subjects")} sx={{ border: "1px solid #dce5ee", bgcolor: "white", borderRadius: "12px", color: COLORS.navy }}><ArrowForwardRounded /></IconButton>
+            <IconButton aria-label="العودة إلى المواد" onClick={() => navigate("/student-dashboard/subjects")} sx={{ border: "1px solid #dce5ee", bgcolor: "white", borderRadius: "12px", color: colorTokens.navy }}><ArrowForwardRounded /></IconButton>
             <Box>
-              <Typography component="h1" sx={{ fontWeight: 900, color: COLORS.deepNavy, fontSize: { xs: 21, sm: 25 }, lineHeight: 1.5 }}>درجاتي — السجل السنوي</Typography>
+              <Typography component="h1" sx={{ fontWeight: 900, color: colorTokens.navyDeep, fontSize: { xs: 21, sm: 25 }, lineHeight: 1.5 }}>درجاتي — السجل السنوي</Typography>
               <Typography sx={{ color: "#7b8998", fontSize: 12 }}>متابعة درجات المواد المعتمدة</Typography>
             </Box>
           </Stack>
@@ -361,30 +346,30 @@ const SubjectGrades = () => {
               <Paper elevation={0} sx={{ px: { xs: 2, sm: 2.5 }, py: 2, border: "1px solid #e2eaf1", borderRadius: "18px", background: "#fff" }}>
                 <Stack direction="row" alignItems="center" justifyContent="space-between" flexWrap="wrap" gap={1.5}>
                   <Stack direction="row" alignItems="center" gap={1.4}>
-                    <Box sx={{ width: 45, height: 45, display: "grid", placeItems: "center", borderRadius: "13px", bgcolor: COLORS.blueLight, color: COLORS.navy }}><MenuBookRounded /></Box>
-                    <Box><Typography sx={{ fontWeight: 800, fontSize: 18, color: COLORS.deepNavy }}>{record.subjectName || subjectDetails.subjectName}</Typography><Typography sx={{ color: "#8593a2", fontSize: 12 }}>{record.term?.name || subjectDetails.termLabel}</Typography></Box>
+                    <Box sx={{ width: 45, height: 45, display: "grid", placeItems: "center", borderRadius: "13px", bgcolor: colorTokens.blueLight, color: colorTokens.navy }}><MenuBookRounded /></Box>
+                    <Box><Typography sx={{ fontWeight: 800, fontSize: 18, color: colorTokens.navyDeep }}>{record.subjectName || subjectDetails.subjectName}</Typography><Typography sx={{ color: "#8593a2", fontSize: 12 }}>{record.term?.name || subjectDetails.termLabel}</Typography></Box>
                   </Stack>
                   <Chip size="small" icon={approved ? <FactCheckRounded /> : undefined} label={approved ? "معتمد" : "لم يُعتمد بعد"} sx={{ color: approved ? "#187e59" : "#976321", bgcolor: approved ? "#e9f7ef" : "#fff4df", fontWeight: 800, "& .MuiChip-icon": { color: "inherit" } }} />
                 </Stack>
               </Paper>
               {!approved ? (
                 <Paper elevation={0} sx={{ p: { xs: 2.5, sm: 3 }, border: "1px solid #f0dfbd", bgcolor: "#fffaf0", borderRadius: "18px" }}>
-                  <Typography sx={{ fontWeight: 800, color: COLORS.deepNavy, mb: .5 }}>الدرجات غير متاحة حاليًا</Typography>
+                  <Typography sx={{ fontWeight: 800, color: colorTokens.navyDeep, mb: .5 }}>الدرجات غير متاحة حاليًا</Typography>
                   <Typography sx={{ fontSize: 13, color: "#8c7653" }}>ستظهر درجات هذه المادة بعد اعتماد السجل السنوي من إدارة المدرسة.</Typography>
                 </Paper>
               ) : (
                 <>
                   <Paper elevation={0} sx={{ p: { xs: 2.2, sm: 2.8 }, border: "1px solid #dce8f3", borderRadius: "18px", background: "linear-gradient(115deg,#f4f9fe,#fff)" }}>
                     <Stack direction={{ xs: "column", sm: "row" }} alignItems={{ xs: "stretch", sm: "center" }} justifyContent="space-between" gap={1.8}>
-                      <Box><Typography sx={{ fontSize: 13, fontWeight: 700, color: "#687e94" }}>المجموع النهائي</Typography><Stack direction="row" alignItems="baseline" gap={.8}><Typography sx={{ fontSize: { xs: 33, sm: 39 }, fontWeight: 900, color: COLORS.deepNavy, lineHeight: 1.5 }}>{fmt(record.total)}</Typography><Typography sx={{ color: "#8191a1", fontWeight: 600 }}>/ 100</Typography></Stack></Box>
-                      <Box sx={{ minWidth: { sm: 185 }, alignSelf: { xs: "stretch", sm: "center" } }}><Typography sx={{ fontSize: 12, color: COLORS.navy, fontWeight: 800, mb: .8, textAlign: "left" }}>{scorePercent}%</Typography><Box sx={{ height: 9, overflow: "hidden", bgcolor: "#e1e9f1", borderRadius: 9 }}><Box sx={{ height: "100%", width: `${scorePercent}%`, bgcolor: COLORS.green, borderRadius: 9 }} /></Box></Box>
+                      <Box><Typography sx={{ fontSize: 13, fontWeight: 700, color: "#687e94" }}>المجموع النهائي</Typography><Stack direction="row" alignItems="baseline" gap={.8}><Typography sx={{ fontSize: { xs: 33, sm: 39 }, fontWeight: 900, color: colorTokens.navyDeep, lineHeight: 1.5 }}>{fmt(record.total)}</Typography><Typography sx={{ color: "#8191a1", fontWeight: 600 }}>/ 100</Typography></Stack></Box>
+                      <Box sx={{ minWidth: { sm: 185 }, alignSelf: { xs: "stretch", sm: "center" } }}><Typography sx={{ fontSize: 12, color: colorTokens.navy, fontWeight: 800, mb: .8, textAlign: "left" }}>{scorePercent}%</Typography><Box sx={{ height: 9, overflow: "hidden", bgcolor: "#e1e9f1", borderRadius: 9 }}><Box sx={{ height: "100%", width: `${scorePercent}%`, bgcolor: colorTokens.green, borderRadius: 9 }} /></Box></Box>
                     </Stack>
                   </Paper>
                   <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: `repeat(${scoreCards.length}, minmax(0, 1fr))` }, gap: 1.5 }}>
                     {scoreCards.map(card => (
                       <Paper key={card.label} elevation={0} sx={{ border: "1px solid #e4ebf2", borderRadius: "16px", p: 2, minWidth: 0 }}>
-                        <Stack direction="row" alignItems="center" gap={1} sx={{ mb: 1.5 }}><Box sx={{ width: 35, height: 35, display: "grid", placeItems: "center", borderRadius: "10px", bgcolor: card.tint, color: card.color }}>{card.icon}</Box><Typography sx={{ color: COLORS.deepNavy, fontWeight: 750, fontSize: 13 }}>{card.label}</Typography></Stack>
-                        <Stack direction="row" alignItems="baseline" gap={.5}><Typography sx={{ fontSize: 25, fontWeight: 900, color: COLORS.deepNavy }}>{fmt(card.score)}</Typography><Typography sx={{ fontSize: 12, color: "#7b8b9b" }}>/ {fmt(card.max)}</Typography></Stack>
+                        <Stack direction="row" alignItems="center" gap={1} sx={{ mb: 1.5 }}><Box sx={{ width: 35, height: 35, display: "grid", placeItems: "center", borderRadius: "10px", bgcolor: card.tint, color: card.color }}>{card.icon}</Box><Typography sx={{ color: colorTokens.navyDeep, fontWeight: 750, fontSize: 13 }}>{card.label}</Typography></Stack>
+                        <Stack direction="row" alignItems="baseline" gap={.5}><Typography sx={{ fontSize: 25, fontWeight: 900, color: colorTokens.navyDeep }}>{fmt(card.score)}</Typography><Typography sx={{ fontSize: 12, color: "#7b8b9b" }}>/ {fmt(card.max)}</Typography></Stack>
                         <Box sx={{ bgcolor: "#edf2f7", height: 5, borderRadius: 6, mt: 1.5, overflow: "hidden" }}><Box sx={{ bgcolor: card.color, width: `${getPercentage(Number(card.score) || 0, Number(card.max))}%`, height: "100%", borderRadius: 6 }} /></Box>
                       </Paper>
                     ))}
@@ -422,7 +407,7 @@ const SubjectGrades = () => {
                 width: 40,
                 height: 40,
                 borderRadius: "12px",
-                color: COLORS.navy,
+                color: colorTokens.navy,
                 backgroundColor: "#f2f6fa",
                 border: "1px solid rgba(36,74,112,.06)",
                 "&:hover": { backgroundColor: "#e8f0f7" },
@@ -438,8 +423,8 @@ const SubjectGrades = () => {
                 display: { xs: "none", sm: "grid" },
                 placeItems: "center",
                 borderRadius: "13px",
-                color: COLORS.blue,
-                backgroundColor: COLORS.blueLight,
+                color: colorTokens.blue,
+                backgroundColor: colorTokens.blueLight,
               }}
             >
               <TrendingUpRounded sx={{ fontSize: 21 }} />
@@ -449,7 +434,7 @@ const SubjectGrades = () => {
               <Typography
                 component="h1"
                 sx={{
-                  color: COLORS.deepNavy,
+                  color: colorTokens.navyDeep,
                   fontSize: { xs: "17px", md: "20px" },
                   fontWeight: 900,
                 }}
@@ -522,7 +507,7 @@ const SubjectGrades = () => {
                     placeItems: "center",
                     flexShrink: 0,
                     borderRadius: "16px",
-                    color: COLORS.blue,
+                    color: colorTokens.blue,
                     backgroundColor: "#fff",
                     border: "1px solid rgba(78,141,204,.14)",
                   }}
@@ -539,7 +524,7 @@ const SubjectGrades = () => {
                         sx={{
                           height: 24,
                           color: "#fff",
-                          backgroundColor: COLORS.blue,
+                          backgroundColor: colorTokens.blue,
                           fontSize: "8px",
                           fontWeight: 900,
                         }}
@@ -551,10 +536,10 @@ const SubjectGrades = () => {
                       size="small"
                       sx={{
                         height: 24,
-                        color: gradesData ? COLORS.green : COLORS.orange,
+                        color: gradesData ? colorTokens.green : colorTokens.orange,
                         backgroundColor: gradesData
-                          ? COLORS.greenLight
-                          : COLORS.orangeLight,
+                          ? colorTokens.greenLight
+                          : colorTokens.orangeLight,
                         fontSize: "8px",
                         fontWeight: 900,
                       }}
@@ -564,7 +549,7 @@ const SubjectGrades = () => {
                   <Typography
                     noWrap
                     sx={{
-                      color: COLORS.deepNavy,
+                      color: colorTokens.navyDeep,
                       fontSize: { xs: "21px", md: "26px" },
                       lineHeight: 1.2,
                       fontWeight: 900,
@@ -615,7 +600,7 @@ const SubjectGrades = () => {
                 <Typography
                   sx={{
                     mt: 0.2,
-                    color: COLORS.deepNavy,
+                    color: colorTokens.navyDeep,
                     fontSize: "22px",
                     fontWeight: 900,
                   }}
@@ -650,11 +635,11 @@ const SubjectGrades = () => {
                   value={overallPercentage}
                   size={72}
                   thickness={4}
-                  sx={{ position: "absolute", color: COLORS.blue }}
+                  sx={{ position: "absolute", color: colorTokens.blue }}
                 />
 
                 <Typography
-                  sx={{ color: COLORS.deepNavy, fontSize: "15px", fontWeight: 900 }}
+                  sx={{ color: colorTokens.navyDeep, fontSize: "15px", fontWeight: 900 }}
                 >
                   {overallPercentage}%
                 </Typography>
@@ -679,8 +664,8 @@ const SubjectGrades = () => {
             value={`${overallSummary.grade}/${overallSummary.max}`}
             note="مجموع درجاتك في المادة"
             Icon={SchoolRounded}
-            color={COLORS.green}
-            background={COLORS.greenLight}
+            color={colorTokens.green}
+            background={colorTokens.greenLight}
           />
 
           <SummaryCard
@@ -688,8 +673,8 @@ const SubjectGrades = () => {
             value={`${overallPercentage}%`}
             note="أداؤك في عناصر التقييم"
             Icon={TrendingUpRounded}
-            color={COLORS.blue}
-            background={COLORS.blueLight}
+            color={colorTokens.blue}
+            background={colorTokens.blueLight}
           />
 
           <SummaryCard
@@ -697,8 +682,8 @@ const SubjectGrades = () => {
             value={overallSummary.items}
             note="عدد العناصر المسجلة"
             Icon={FactCheckRounded}
-            color={COLORS.orange}
-            background={COLORS.orangeLight}
+            color={colorTokens.orange}
+            background={colorTokens.orangeLight}
           />
         </Box>
 
@@ -711,7 +696,7 @@ const SubjectGrades = () => {
           <Box>
             <Typography
               sx={{
-                color: COLORS.deepNavy,
+                color: colorTokens.navyDeep,
                 fontSize: { xs: "14px", md: "16px" },
                 fontWeight: 900,
               }}
@@ -729,7 +714,7 @@ const SubjectGrades = () => {
             size="small"
             sx={{
               height: 27,
-              color: COLORS.navy,
+              color: colorTokens.navy,
               backgroundColor: "#f3f6f9",
               fontSize: "8px",
               fontWeight: 800,
@@ -762,13 +747,13 @@ const InfoChip = ({ icon: Icon, label }) => (
     label={label}
     sx={{
       height: 31,
-      color: COLORS.navy,
+      color: colorTokens.navy,
       backgroundColor: "rgba(255,255,255,.82)",
       border: "1px solid rgba(36,74,112,.06)",
       fontSize: "8px",
       fontWeight: 800,
       "& .MuiChip-icon": {
-        color: COLORS.gold,
+        color: colorTokens.gold,
         fontSize: "15px",
       },
     }}
@@ -806,7 +791,7 @@ const SummaryCard = ({ label, value, note, Icon, color, background }) => (
     <Box sx={{ minWidth: 0 }}>
       <Typography
         sx={{
-          color: COLORS.deepNavy,
+          color: colorTokens.navyDeep,
           fontSize: "17px",
           lineHeight: 1,
           fontWeight: 900,
@@ -864,7 +849,7 @@ const GradeSectionCard = ({ section }) => {
           <Box sx={{ minWidth: 0 }}>
             <Typography
               noWrap
-              sx={{ color: COLORS.deepNavy, fontSize: "11px", fontWeight: 900 }}
+              sx={{ color: colorTokens.navyDeep, fontSize: "11px", fontWeight: 900 }}
             >
               {section.label}
             </Typography>
@@ -899,7 +884,7 @@ const GradeSectionCard = ({ section }) => {
             الدرجة الحالية
           </Typography>
 
-          <Typography sx={{ color: COLORS.deepNavy, fontSize: "8px", fontWeight: 900 }}>
+          <Typography sx={{ color: colorTokens.navyDeep, fontSize: "8px", fontWeight: 900 }}>
             {section.totalGrade} / {section.totalMax}
           </Typography>
         </Stack>
@@ -941,7 +926,7 @@ const GradeSectionCard = ({ section }) => {
             <Box sx={{ minWidth: 0 }}>
               <Typography
                 noWrap
-                sx={{ color: COLORS.deepNavy, fontSize: "8.5px", fontWeight: 800 }}
+                sx={{ color: colorTokens.navyDeep, fontSize: "8.5px", fontWeight: 800 }}
               >
                 {entry.title}
               </Typography>

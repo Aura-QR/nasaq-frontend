@@ -27,6 +27,7 @@ import {
 import {
   clearAuthSession,
 } from "@/shared/auth/session";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const ROLE_HOME_PATHS = {
   SUPER_ADMIN:
@@ -310,7 +311,7 @@ const NoAccess = () => {
             height: 5,
 
             background:
-              "linear-gradient(90deg, #244a70, #d3a44f, #244a70)",
+              `linear-gradient(90deg, ${colorTokens.navy}, #d3a44f, ${colorTokens.navy})`,
           }}
         />
 
@@ -327,7 +328,7 @@ const NoAccess = () => {
               mb: 2.25,
 
               color:
-                "#244a70",
+                colorTokens.navy,
 
               backgroundColor:
                 "rgba(36,74,112,0.07)",
@@ -497,7 +498,7 @@ const NoAccess = () => {
               component="span"
               sx={{
                 color:
-                  "#244a70",
+                  colorTokens.navy,
 
                 fontWeight:
                   800,
@@ -588,7 +589,7 @@ const NoAccess = () => {
 
                 "&:hover": {
                   background:
-                    "linear-gradient(135deg, #244a70 0%, #122f4d 100%)",
+                    `linear-gradient(135deg, ${colorTokens.navy} 0%, #122f4d 100%)`,
 
                   transform:
                     "translateY(-1px)",

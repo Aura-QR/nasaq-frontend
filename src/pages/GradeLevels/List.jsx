@@ -61,6 +61,7 @@ import {
 } from "@/APIs/school/stages";
 
 import usePermissions from "@/utils/hooks/usePermissions";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const unwrapData = (
   response
@@ -868,7 +869,7 @@ const GradeLevelsList = () => {
                     "12px",
 
                   color:
-                    "#244a70",
+                    colorTokens.navy,
 
                   borderColor:
                     "rgba(36,74,112,0.18)",
@@ -914,7 +915,7 @@ const GradeLevelsList = () => {
                       "#ffffff",
 
                     backgroundColor:
-                      "#244a70",
+                      colorTokens.navy,
 
                     boxShadow:
                       "none",
@@ -1360,7 +1361,7 @@ const GradeLevelsList = () => {
                           "11px",
 
                         backgroundColor:
-                          "#244a70",
+                          colorTokens.navy,
 
                         fontWeight: 800,
                       }}
@@ -1399,7 +1400,7 @@ const GradeLevelsList = () => {
                           width: "28%",
 
                           color:
-                            "#244a70",
+                            colorTokens.navy,
 
                           fontSize:
                             "9px",
@@ -1416,7 +1417,7 @@ const GradeLevelsList = () => {
                           width: "22%",
 
                           color:
-                            "#244a70",
+                            colorTokens.navy,
 
                           fontSize:
                             "9px",
@@ -1433,7 +1434,7 @@ const GradeLevelsList = () => {
                           width: "16%",
 
                           color:
-                            "#244a70",
+                            colorTokens.navy,
 
                           fontSize:
                             "9px",
@@ -1450,7 +1451,7 @@ const GradeLevelsList = () => {
                           width: "22%",
 
                           color:
-                            "#244a70",
+                            colorTokens.navy,
 
                           fontSize:
                             "9px",
@@ -1467,7 +1468,7 @@ const GradeLevelsList = () => {
                           width: "12%",
 
                           color:
-                            "#244a70",
+                            colorTokens.navy,
 
                           fontSize:
                             "9px",
@@ -1552,7 +1553,7 @@ const GradeLevelsList = () => {
                                         flexShrink: 0,
 
                                         color:
-                                          "#244a70",
+                                          colorTokens.navy,
 
                                         backgroundColor:
                                           "rgba(36,74,112,0.08)",
@@ -1614,7 +1615,7 @@ const GradeLevelsList = () => {
                                     }
                                     sx={{
                                       color:
-                                        "#244a70",
+                                        colorTokens.navy,
 
                                       backgroundColor:
                                         "rgba(36,74,112,0.07)",
@@ -1627,7 +1628,7 @@ const GradeLevelsList = () => {
                                       "& .MuiChip-icon":
                                         {
                                           color:
-                                            "#244a70",
+                                            colorTokens.navy,
 
                                           fontSize: 14,
                                         },
@@ -1724,7 +1725,7 @@ const GradeLevelsList = () => {
                                             height: 34,
 
                                             color:
-                                              "#244a70",
+                                              colorTokens.navy,
 
                                             backgroundColor:
                                               "rgba(36,74,112,0.08)",
@@ -1932,7 +1933,7 @@ const GradeLevelsList = () => {
                                   }
                                   sx={{
                                     color:
-                                      "#244a70",
+                                      colorTokens.navy,
 
                                     fontWeight: 800,
                                   }}

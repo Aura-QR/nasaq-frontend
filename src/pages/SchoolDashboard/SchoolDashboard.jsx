@@ -54,12 +54,7 @@ import {
   matchModulePermission,
   normalizePermissions as normalizeSharedPermissions,
 } from "@/shared/auth/permissions";
-
-const COLORS = {
-  navyDark: "var(--color-navy-dark, #1b3d61)",
-  gold: "var(--color-gold, #d3a44f)",
-  muted: "var(--color-muted, #7b8794)",
-};
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const normalizeRole = (role) =>
   String(role || "")
@@ -169,7 +164,7 @@ const StatCard = ({
       <Box>
         <Typography
           sx={{
-            color: COLORS.muted,
+            color: colorTokens.mutedCss,
             fontSize: "11px",
             fontWeight: 800,
           }}
@@ -180,7 +175,7 @@ const StatCard = ({
         <Typography
           sx={{
             mt: 0.4,
-            color: valueColor || COLORS.navyDark,
+            color: valueColor || colorTokens.navyDarkCss,
             fontSize: {
               xs: "22px",
               md: "25px",
@@ -196,7 +191,7 @@ const StatCard = ({
           <Typography
             sx={{
               mt: 0.65,
-              color: COLORS.muted,
+              color: colorTokens.mutedCss,
               fontSize: "9.5px",
             }}
           >
@@ -212,7 +207,7 @@ const StatCard = ({
           borderRadius: "14px",
           display: "grid",
           placeItems: "center",
-          color: COLORS.gold,
+          color: colorTokens.goldCss,
           background: "rgba(211,164,79,0.12)",
           border: "1px solid rgba(211,164,79,0.20)",
           flexShrink: 0,
@@ -249,7 +244,7 @@ const Section = ({
     >
       <Typography
         sx={{
-          color: COLORS.navyDark,
+          color: colorTokens.navyDarkCss,
           fontSize: "16px",
           fontWeight: 900,
         }}
@@ -261,7 +256,7 @@ const Section = ({
         <Typography
           sx={{
             mt: 0.35,
-            color: COLORS.muted,
+            color: colorTokens.mutedCss,
             fontSize: "10px",
           }}
         >
@@ -293,7 +288,7 @@ const QuickAction = ({
       justifyContent: "flex-start",
       borderRadius: "14px",
       borderColor: "rgba(36,74,112,0.12)",
-      color: COLORS.navyDark,
+      color: colorTokens.navyDarkCss,
       backgroundColor: "#fff",
       textTransform: "none",
       "&:hover": {
@@ -315,7 +310,7 @@ const QuickAction = ({
           borderRadius: "12px",
           display: "grid",
           placeItems: "center",
-          color: COLORS.gold,
+          color: colorTokens.goldCss,
           background: "rgba(211,164,79,0.11)",
           flexShrink: 0,
         }}
@@ -337,7 +332,7 @@ const QuickAction = ({
           sx={{
             mt: 0.2,
             fontSize: "9px",
-            color: COLORS.muted,
+            color: colorTokens.mutedCss,
           }}
         >
           {description}
@@ -394,7 +389,7 @@ const ManagerPermissionCard = ({
         <Box>
           <Typography
             sx={{
-              color: COLORS.navyDark,
+              color: colorTokens.navyDarkCss,
               fontWeight: 900,
               fontSize: "12px",
             }}
@@ -453,7 +448,7 @@ const ManagerPermissionCard = ({
             borderRadius: "12px",
             display: "grid",
             placeItems: "center",
-            color: COLORS.gold,
+            color: colorTokens.goldCss,
             background:
               "rgba(211,164,79,0.11)",
             flexShrink: 0,
@@ -761,7 +756,7 @@ const SchoolDashboard = () => {
           <Typography
             sx={{
               mt: 1.5,
-              color: COLORS.muted,
+              color: colorTokens.mutedCss,
               fontSize: "11px",
             }}
           >
@@ -824,7 +819,7 @@ const SchoolDashboard = () => {
                 <Typography
                   sx={{
                     color:
-                      COLORS.navyDark,
+                      colorTokens.navyDarkCss,
                     fontWeight: 900,
                     fontSize: {
                       xs: "23px",
@@ -844,7 +839,7 @@ const SchoolDashboard = () => {
                         backgroundColor:
                           "rgba(211,164,79,0.12)",
                         color:
-                          COLORS.navyDark,
+                          colorTokens.navyDarkCss,
                         fontWeight: 800,
                       }}
                     />
@@ -873,7 +868,7 @@ const SchoolDashboard = () => {
                           school.subscriptionStatus ===
                           "active"
                             ? "#0E7A5E"
-                            : COLORS.navyDark,
+                            : colorTokens.navyDarkCss,
                         fontWeight: 800,
                       }}
                     />
@@ -883,7 +878,7 @@ const SchoolDashboard = () => {
               <Typography
                 sx={{
                   mt: 0.45,
-                  color: COLORS.muted,
+                  color: colorTokens.mutedCss,
                   fontSize: "10.5px",
                 }}
               >
@@ -908,7 +903,7 @@ const SchoolDashboard = () => {
                 borderColor:
                   "rgba(36,74,112,0.15)",
                 color:
-                  COLORS.navyDark,
+                  colorTokens.navyDarkCss,
                 fontWeight: 800,
                 textTransform:
                   "none",
@@ -936,7 +931,7 @@ const SchoolDashboard = () => {
             <Typography
               sx={{
                 color:
-                  COLORS.navyDark,
+                  colorTokens.navyDarkCss,
                 fontSize:
                   "10.5px",
                 fontWeight: 700,
@@ -1276,7 +1271,7 @@ const SchoolDashboard = () => {
                       ? "#d94c4c"
                       : netIncome > 0
                       ? "#0E7A5E"
-                      : COLORS.navyDark
+                      : colorTokens.navyDarkCss
                   }
                   icon={
                     netIncome < 0

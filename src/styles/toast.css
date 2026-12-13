@@ -5,7 +5,7 @@
 }
 
 .nasaq-toast {
-  --toast-accent: #244a70;
+  --toast-accent: var(--color-navy);
   --toast-soft: #f4f7fa;
 
   min-height: 70px !important;
@@ -113,7 +113,7 @@
 }
 
 .nasaq-toast.Toastify__toast--default {
-  --toast-accent: #244a70;
+  --toast-accent: var(--color-navy);
   --toast-soft: #f4f7fa;
 }
 

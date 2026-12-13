@@ -1,13 +1,15 @@
+import { colorTokens } from "../../../utils/theme/colorTokens.js";
+
 export const COLORS = {
-  navy: "#122f4d",
-  navy2: "#244a70",
-  gold: "#b78430",
-  goldSoft: "#fbf0d8",
-  page: "#ffffff",
-  border: "#e1e6eb",
-  muted: "#778491",
-  green: "#16865f",
-  red: "#d14343",
+  navy: colorTokens.navyDeep,
+  navy2: colorTokens.navy,
+  gold: colorTokens.goldDark,
+  goldSoft: colorTokens.goldSoft,
+  page: colorTokens.white,
+  border: colorTokens.assignmentBorder,
+  muted: colorTokens.assignmentMuted,
+  green: colorTokens.assignmentGreen,
+  red: colorTokens.teacherRed,
 };
 
 export const idOf = (value) =>

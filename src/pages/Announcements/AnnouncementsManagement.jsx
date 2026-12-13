@@ -5,6 +5,7 @@ import usePermissions from "@/utils/hooks/usePermissions";
 import Container from "@/components/Container/Container";
 import { announcementMediaUrl, fetchAnnouncements, createAnnouncement, updateAnnouncement, deleteAnnouncement, setAnnouncementStatus, updateAnnouncementOrder, uploadAnnouncementFile } from "@/APIs/school/announcements";
 import { AnnouncementCard } from "@/components/Announcements/AnnouncementCarousel";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const types = { honor_roll: "الطلاب المتميزون", program: "إعلان برنامج", video: "فيديو توعوي" };
 const statuses = { all: "الكل", live: "ظاهر الآن", scheduled: "مجدول", expired: "منتهي", paused: "موقوف" };
@@ -54,7 +55,7 @@ export default function AnnouncementsManagement() {
   return <Container><Box dir="rtl" sx={{ p: { xs: 1, md: 2 }, maxWidth: 1200, mx: "auto" }}>
     <Stack direction="row" justifyContent="space-between" alignItems="center" flexWrap="wrap" gap={2} mb={3}>
       <Box><Typography variant="h4" sx={{ fontWeight: 900, color: "#193957" }}>الإعلانات</Typography><Typography color="text.secondary">نظّم المحتوى الذي يظهر في لوحات المدرسة، المعلمين والطلاب</Typography></Box>
-      {permissions.add && <Button onClick={openNew} variant="contained" startIcon={<AddRounded />} sx={{ bgcolor: "#244a70", borderRadius: 2, fontWeight: 800 }}>إعلان جديد</Button>}
+      {permissions.add && <Button onClick={openNew} variant="contained" startIcon={<AddRounded />} sx={{ bgcolor: colorTokens.navy, borderRadius: 2, fontWeight: 800 }}>إعلان جديد</Button>}
     </Stack>
     {error && <Alert severity="error" onClose={() => setError("")} sx={{ mb: 2 }}>{error}</Alert>}
     <Paper variant="outlined" sx={{ borderRadius: 3, p: 1.5, mb: 2 }}><Stack direction={{ xs: "column", md: "row" }} alignItems={{ md: "center" }} gap={2}><Tabs value={status} onChange={(_, value) => setStatus(value)} variant="scrollable" scrollButtons="auto" sx={{ flex: 1 }}>{Object.entries(statuses).map(([k, v]) => <Tab key={k} value={k} label={v} />)}</Tabs><Select size="small" value={typeFilter} onChange={e => setTypeFilter(e.target.value)} sx={{ minWidth: 170 }}><MenuItem value="all">كل الأنواع</MenuItem>{Object.entries(types).map(([k, v]) => <MenuItem key={k} value={k}>{v}</MenuItem>)}</Select></Stack></Paper>

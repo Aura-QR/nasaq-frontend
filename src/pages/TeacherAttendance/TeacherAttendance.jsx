@@ -77,6 +77,7 @@ import { fetchLectures } from "@/APIs/school/lectures";
 import { fetchMyDay } from "@/APIs/school/notifications";
 
 import nasaqLogo from "../../images/wadq-logo.png";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 
 
@@ -1089,7 +1090,7 @@ const TeacherAttendance = () => {
               <Typography key={hw._id} sx={{ fontSize: "11px" }}>
                 • {hw.title}{hw.lessonTitle ? ` (درس: ${hw.lessonTitle})` : ""}{" "}
                 <Box component="span" onClick={() => navigate(`/teacher/homework-submissions/${hw._id}`)}
-                  sx={{ color: "#244a70", fontWeight: 900, cursor: "pointer", textDecoration: "underline" }}>
+                  sx={{ color: colorTokens.navy, fontWeight: 900, cursor: "pointer", textDecoration: "underline" }}>
                   عرض تسليمات الطلاب
                 </Box>
               </Typography>

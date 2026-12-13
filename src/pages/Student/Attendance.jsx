@@ -52,31 +52,7 @@ import { formatEarlyLeaveTime } from "@/utils/earlyLeaveTime";
 import {
   useStudentAttendance,
 } from "@/utils/hooks/apis/student/useStudent";
-
-// =====================================================
-// COLORS
-// =====================================================
-
-const COLORS = {
-  navy: "#244a70",
-  deepNavy: "#122f4d",
-
-  blue: "#4e8dcc",
-  blueLight: "#edf6ff",
-
-  green: "#43a978",
-  greenLight: "#eaf8f1",
-
-  red: "#d76760",
-  redLight: "#fff0ef",
-
-  gold: "#d3a44f",
-  amber: "#9a6a1e",
-  amberLight: "#fbf0d8",
-
-  gray: "#8c98a3",
-  grayLight: "#f7f9fb",
-};
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 // =====================================================
 // WEEK
@@ -213,9 +189,9 @@ const getDayTheme = (
   ) {
     return {
       label: "غياب بعذر مقبول",
-      color: COLORS.blue,
+      color: colorTokens.blue,
       background:
-        COLORS.blueLight,
+        colorTokens.blueLight,
       border:
         "rgba(78,141,204,.24)",
     };
@@ -226,9 +202,9 @@ const getDayTheme = (
   ) {
     return {
       label: "عذر قيد المراجعة",
-      color: COLORS.amber,
+      color: colorTokens.amberDark,
       background:
-        COLORS.amberLight,
+        colorTokens.goldSoft,
       border:
         "rgba(211,164,79,.30)",
     };
@@ -252,9 +228,9 @@ const getDayTheme = (
   ) {
     return {
       label: "غياب بدون عذر",
-      color: COLORS.red,
+      color: colorTokens.red,
       background:
-        COLORS.redLight,
+        colorTokens.redLight,
       border:
         "rgba(215,103,96,.24)",
     };
@@ -277,9 +253,9 @@ const getDayTheme = (
     label:
       "بدون غياب",
     color:
-      COLORS.green,
+      colorTokens.green,
     background:
-      COLORS.greenLight,
+      colorTokens.greenLight,
     border:
       "rgba(67,169,120,.20)",
   };
@@ -741,7 +717,7 @@ const Attendance = () => {
                   "12px",
 
                 color:
-                  COLORS.navy,
+                  colorTokens.navy,
 
                 backgroundColor:
                   "#f2f6fa",
@@ -774,10 +750,10 @@ const Attendance = () => {
                   "13px",
 
                 color:
-                  COLORS.green,
+                  colorTokens.green,
 
                 backgroundColor:
-                  COLORS.greenLight,
+                  colorTokens.greenLight,
               }}
             >
               <CalendarMonthRounded
@@ -791,7 +767,7 @@ const Attendance = () => {
               <Typography
                 sx={{
                   color:
-                    COLORS.deepNavy,
+                    colorTokens.navyDeep,
 
                   fontSize: {
                     xs: "17px",
@@ -843,10 +819,10 @@ const Attendance = () => {
               }
               label={`${stats.absent} غياب`}
               color={
-                COLORS.red
+                colorTokens.red
               }
               background={
-                COLORS.redLight
+                colorTokens.redLight
               }
             />
 
@@ -858,10 +834,10 @@ const Attendance = () => {
                 }
                 label={`${excuseSplit.excused} بعذر مقبول`}
                 color={
-                  COLORS.green
+                  colorTokens.green
                 }
                 background={
-                  COLORS.greenLight
+                  colorTokens.greenLight
                 }
               />
             ) : null}
@@ -872,8 +848,8 @@ const Attendance = () => {
                   HourglassEmptyRounded
                 }
                 label={`${excuseSplit.awaiting} عذر قيد المراجعة`}
-                color={COLORS.amber}
-                background={COLORS.amberLight}
+                color={colorTokens.amberDark}
+                background={colorTokens.goldSoft}
               />
             ) : null}
 
@@ -883,10 +859,10 @@ const Attendance = () => {
               }
               label={`${stats.withoutAbsence} بدون غياب`}
               color={
-                COLORS.green
+                colorTokens.green
               }
               background={
-                COLORS.greenLight
+                colorTokens.greenLight
               }
             />
 
@@ -896,10 +872,10 @@ const Attendance = () => {
               }
               label={`${stats.rate}%`}
               color={
-                COLORS.blue
+                colorTokens.blue
               }
               background={
-                COLORS.blueLight
+                colorTokens.blueLight
               }
             />
           </Stack>
@@ -907,13 +883,13 @@ const Attendance = () => {
 
         {earlyLeaves.length > 0 && (
           <Paper component="section" elevation={0} sx={{ p: 2, mb: 1.25, borderRadius: "16px" }}>
-            <Typography component="h2" fontWeight={900} color={COLORS.deepNavy}>
+            <Typography component="h2" fontWeight={900} color={colorTokens.navyDeep}>
               الاستئذانات
             </Typography>
             <Stack divider={<Box sx={{ borderBottom: "1px solid #e8edf2" }} />}>
               {earlyLeaves.map((leave) => (
                 <Box key={getEntityId(leave)} sx={{ py: 1 }}>
-                  <Stack direction="row" gap={1.5} flexWrap="wrap" sx={{ color: COLORS.navy }}>
+                  <Stack direction="row" gap={1.5} flexWrap="wrap" sx={{ color: colorTokens.navy }}>
                     <Typography variant="body2">{normalizeAttendanceDate(leave.date)}</Typography>
                     <Typography variant="body2">من الحصة {toArabicDigits(leave.fromSlot)}</Typography>
                     <Typography variant="body2">{formatEarlyLeaveTime(leave.leftAt)}</Typography>
@@ -965,7 +941,7 @@ const Attendance = () => {
             <Typography
               sx={{
                 color:
-                  COLORS.deepNavy,
+                  colorTokens.navyDeep,
 
                 fontSize:
                   "12px",
@@ -1015,10 +991,10 @@ const Attendance = () => {
                   "10px",
 
                 color:
-                  COLORS.navy,
+                  colorTokens.navy,
 
                 backgroundColor:
-                  COLORS.grayLight,
+                  colorTokens.attendanceGrayLight,
 
                 border:
                   "1px solid rgba(36,74,112,.06)",
@@ -1054,7 +1030,7 @@ const Attendance = () => {
               <Typography
                 sx={{
                   color:
-                    COLORS.deepNavy,
+                    colorTokens.navyDeep,
 
                   fontSize:
                     "10px",
@@ -1087,10 +1063,10 @@ const Attendance = () => {
                   "10px",
 
                 color:
-                  COLORS.navy,
+                  colorTokens.navy,
 
                 backgroundColor:
-                  COLORS.grayLight,
+                  colorTokens.attendanceGrayLight,
 
                 border:
                   "1px solid rgba(36,74,112,.06)",
@@ -1144,30 +1120,30 @@ const Attendance = () => {
             <Legend
               label="غياب بدون عذر"
               color={
-                COLORS.red
+                colorTokens.red
               }
               background={
-                COLORS.redLight
+                colorTokens.redLight
               }
             />
 
             <Legend
               label="غياب بعذر مقبول"
               color={
-                COLORS.blue
+                colorTokens.blue
               }
               background={
-                COLORS.blueLight
+                colorTokens.blueLight
               }
             />
 
             <Legend
               label="عذر قيد المراجعة"
               color={
-                COLORS.amber
+                colorTokens.amberDark
               }
               background={
-                COLORS.amberLight
+                colorTokens.goldSoft
               }
             />
 
@@ -1180,10 +1156,10 @@ const Attendance = () => {
             <Legend
               label="بدون غياب"
               color={
-                COLORS.green
+                colorTokens.green
               }
               background={
-                COLORS.greenLight
+                colorTokens.greenLight
               }
             />
 
@@ -1196,10 +1172,10 @@ const Attendance = () => {
             <Legend
               label={`أيام مضت: ${stats.elapsed}`}
               color={
-                COLORS.blue
+                colorTokens.blue
               }
               background={
-                COLORS.blueLight
+                colorTokens.blueLight
               }
             />
 
@@ -1208,7 +1184,7 @@ const Attendance = () => {
               <Legend
                 label={`إجمالي سجلات API: ${attendanceTotal}`}
                 color={
-                  COLORS.navy
+                  colorTokens.navy
                 }
                 background="#f5f7f9"
               />
@@ -1253,7 +1229,7 @@ const Attendance = () => {
                         "9px",
 
                       color:
-                        COLORS.deepNavy,
+                        colorTokens.navyDeep,
 
                       backgroundColor:
                         "#f7f9fb",
@@ -1346,7 +1322,7 @@ const Attendance = () => {
 
                         border:
                           current
-                            ? `2px solid ${COLORS.blue}`
+                            ? `2px solid ${colorTokens.blue}`
                             : `1px solid ${theme.border}`,
 
                         transition:
@@ -1370,7 +1346,7 @@ const Attendance = () => {
                         <Typography
                           sx={{
                             color:
-                              COLORS.deepNavy,
+                              colorTokens.navyDeep,
 
                             fontSize:
                               "9px",
@@ -1392,7 +1368,7 @@ const Attendance = () => {
                                 17,
 
                               color:
-                                COLORS.blue,
+                                colorTokens.blue,
 
                               backgroundColor:
                                 "#fff",

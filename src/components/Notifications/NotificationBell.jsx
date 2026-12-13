@@ -39,6 +39,7 @@ import {
 } from "@/APIs/school/notifications";
 import { fetchPreparations } from "@/APIs/school/preparation";
 import { ABSENCE_EXCUSE_EVENT } from "./AttendanceAlerts";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 /**
  * Where a notice takes you when you tap it.
@@ -486,7 +487,7 @@ const NotificationBell = ({
           <IconButton
             onClick={open}
             aria-label="الإشعارات"
-            sx={{ width: 40, height: 40, color: "#244a70", ...sx }}
+            sx={{ width: 40, height: 40, color: colorTokens.navy, ...sx }}
           >
             <Badge badgeContent={unread} color="error" max={99}>
               <NotificationsRounded />

@@ -52,6 +52,7 @@ import {
   ROLES,
   normalizeRole,
 } from "@/shared/auth/roles";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const EMAIL_PATTERN =
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -406,7 +407,7 @@ const SchoolManagerAdd = () => {
                             color:
                               "#FFFFFF",
                             bgcolor:
-                              "#244A70",
+                              colorTokens.navy,
                             boxShadow:
                               "0 4px 12px rgba(36, 74, 112, 0.16)",
                           },
@@ -489,7 +490,7 @@ const SchoolManagerAdd = () => {
                     display: "grid",
                     placeItems: "center",
                     bgcolor: "#EEF3F7",
-                    color: "#244A70",
+                    color: colorTokens.navy,
                   }}
                 >
                   <ManageAccountsRounded
@@ -854,7 +855,7 @@ const SchoolManagerAdd = () => {
                     minWidth: 164,
                     minHeight: 42,
                     borderRadius: "11px",
-                    bgcolor: "#244A70",
+                    bgcolor: colorTokens.navy,
                     fontWeight: 900,
                     boxShadow: "none",
 

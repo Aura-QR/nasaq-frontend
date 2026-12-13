@@ -8,6 +8,7 @@ import { toast } from "react-toastify";
 import Container from "@/components/Container/Container";
 import { fetchTeacherAbsenceExcuses, markTeacherAbsenceExcusePresent, reviewTeacherAbsenceExcuse } from "@/APIs/school/teacherAttendance";
 import { resolveAttachmentUrl } from "@/utils/attachmentUrl";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 
 const STATES = [
@@ -70,7 +71,7 @@ const TeacherAbsenceExcuses = () => {
       <Stack spacing={2} sx={{ py: 2 }} dir="rtl">
         <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" alignItems={{ sm: "center" }} gap={1}>
           <Stack direction="row" spacing={1} alignItems="center">
-            <EventBusyRounded sx={{ color: "#244A70" }} />
+            <EventBusyRounded sx={{ color: colorTokens.navy }} />
             <Box>
               <Typography sx={{ fontWeight: 900, fontSize: 18 }}>أعذار غياب المعلمين</Typography>
               <Typography sx={{ fontSize: 12, color: "text.secondary" }}>مراجعة أسباب الغياب والمرفقات واتخاذ القرار</Typography>

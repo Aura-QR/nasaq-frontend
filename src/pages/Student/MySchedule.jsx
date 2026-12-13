@@ -41,31 +41,7 @@ import {
 import {
   useStudentLectures,
 } from "@/utils/hooks/apis/student/useStudent";
-
-// =====================================================
-// COLORS
-// =====================================================
-
-const COLORS = {
-  navy: "#244a70",
-  deepNavy: "#122f4d",
-  gold: "#d3a44f",
-
-  blue: "#4e8dcc",
-  blueLight: "#edf6ff",
-
-  purple: "#8068c9",
-  purpleLight: "#f3efff",
-
-  green: "#43a978",
-  greenLight: "#eaf8f1",
-
-  orange: "#e69a43",
-  orangeLight: "#fff3e4",
-
-  pink: "#d77993",
-  pinkLight: "#fff0f4",
-};
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 // =====================================================
 // LESSON COLORS
@@ -73,32 +49,32 @@ const COLORS = {
 
 const LESSON_COLORS = [
   {
-    bg: COLORS.blueLight,
-    color: COLORS.blue,
+    bg: colorTokens.blueLight,
+    color: colorTokens.blue,
     border: "#d9eafb",
   },
 
   {
-    bg: COLORS.purpleLight,
-    color: COLORS.purple,
+    bg: colorTokens.purpleLight,
+    color: colorTokens.purple,
     border: "#e4ddfb",
   },
 
   {
-    bg: COLORS.greenLight,
-    color: COLORS.green,
+    bg: colorTokens.greenLight,
+    color: colorTokens.green,
     border: "#d6eee2",
   },
 
   {
-    bg: COLORS.orangeLight,
-    color: COLORS.orange,
+    bg: colorTokens.orangeLight,
+    color: colorTokens.orange,
     border: "#f5e1c7",
   },
 
   {
-    bg: COLORS.pinkLight,
-    color: COLORS.pink,
+    bg: colorTokens.pinkLight,
+    color: colorTokens.pink,
     border: "#f2dce3",
   },
 ];
@@ -674,7 +650,7 @@ const MySchedule = ({
                   "13px",
 
                 color:
-                  COLORS.navy,
+                  colorTokens.navy,
 
                 backgroundColor:
                   "#f2f6fa",
@@ -714,10 +690,10 @@ const MySchedule = ({
                   "14px",
 
                 color:
-                  COLORS.blue,
+                  colorTokens.blue,
 
                 backgroundColor:
-                  COLORS.blueLight,
+                  colorTokens.blueLight,
               }}
             >
               <CalendarMonthRounded
@@ -732,7 +708,7 @@ const MySchedule = ({
                 component="h1"
                 sx={{
                   color:
-                    COLORS.deepNavy,
+                    colorTokens.navyDeep,
 
                   fontSize: {
                     xs: "18px",
@@ -796,10 +772,10 @@ const MySchedule = ({
                 height: 33,
 
                 color:
-                  COLORS.blue,
+                  colorTokens.blue,
 
                 backgroundColor:
-                  COLORS.blueLight,
+                  colorTokens.blueLight,
 
                 border:
                   "1px solid rgba(78,141,204,.10)",
@@ -821,7 +797,7 @@ const MySchedule = ({
                     ml: -0.1,
 
                     color:
-                      COLORS.blue,
+                      colorTokens.blue,
 
                     fontSize:
                       "16px",
@@ -840,10 +816,10 @@ const MySchedule = ({
                 height: 33,
 
                 color:
-                  COLORS.purple,
+                  colorTokens.purple,
 
                 backgroundColor:
-                  COLORS.purpleLight,
+                  colorTokens.purpleLight,
 
                 border:
                   "1px solid rgba(128,104,201,.10)",
@@ -865,7 +841,7 @@ const MySchedule = ({
                     ml: -0.1,
 
                     color:
-                      COLORS.purple,
+                      colorTokens.purple,
 
                     fontSize:
                       "16px",
@@ -887,10 +863,10 @@ const MySchedule = ({
                 height: 33,
 
                 color:
-                  COLORS.green,
+                  colorTokens.green,
 
                 backgroundColor:
-                  COLORS.greenLight,
+                  colorTokens.greenLight,
 
                 border:
                   "1px solid rgba(67,169,120,.10)",
@@ -912,7 +888,7 @@ const MySchedule = ({
                     ml: -0.1,
 
                     color:
-                      COLORS.green,
+                      colorTokens.green,
 
                     fontSize:
                       "16px",
@@ -936,7 +912,7 @@ const MySchedule = ({
                   height: 33,
 
                   color:
-                    COLORS.navy,
+                    colorTokens.navy,
 
                   backgroundColor:
                     "#f5f7f9",
@@ -962,7 +938,7 @@ const MySchedule = ({
                       ml: -0.1,
 
                       color:
-                        COLORS.gold,
+                        colorTokens.gold,
 
                       fontSize:
                         "16px",
@@ -1079,10 +1055,10 @@ const EmptySchedule = () => {
               "23px",
 
             color:
-              COLORS.blue,
+              colorTokens.blue,
 
             backgroundColor:
-              COLORS.blueLight,
+              colorTokens.blueLight,
           }}
         >
           <CalendarMonthRounded
@@ -1095,7 +1071,7 @@ const EmptySchedule = () => {
         <Typography
           sx={{
             color:
-              COLORS.deepNavy,
+              colorTokens.navyDeep,
 
             fontSize: {
               xs: "15px",
@@ -1223,7 +1199,7 @@ const DesktopSchedule = ({
               <ScheduleRounded
                 sx={{
                   color:
-                    COLORS.gold,
+                    colorTokens.gold,
 
                   fontSize: 19,
                 }}
@@ -1232,7 +1208,7 @@ const DesktopSchedule = ({
               <Typography
                 sx={{
                   color:
-                    COLORS.deepNavy,
+                    colorTokens.navyDeep,
 
                   fontSize:
                     "9px",
@@ -1295,7 +1271,7 @@ const DesktopSchedule = ({
                   <Typography
                     sx={{
                       color:
-                        COLORS.deepNavy,
+                        colorTokens.navyDeep,
 
                       fontSize:
                         "10px",
@@ -1315,7 +1291,7 @@ const DesktopSchedule = ({
                         height: 20,
 
                         color:
-                          COLORS.blue,
+                          colorTokens.blue,
 
                         backgroundColor:
                           "#fff",
@@ -1418,7 +1394,7 @@ const ScheduleRow = ({
           <Typography
             sx={{
               color:
-                COLORS.deepNavy,
+                colorTokens.navyDeep,
 
               fontSize: "9px",
 
@@ -1611,7 +1587,7 @@ const LessonCell = ({
               noWrap
               sx={{
                 color:
-                  COLORS.deepNavy,
+                  colorTokens.navyDeep,
 
                 fontSize:
                   "8.5px",
@@ -1778,11 +1754,11 @@ const MobileSchedule = ({
                     color:
                       selected
                         ? "#fff"
-                        : COLORS.navy,
+                        : colorTokens.navy,
 
                     backgroundColor:
                       selected
-                        ? COLORS.navy
+                        ? colorTokens.navy
                         : "#fff",
 
                     border:
@@ -1797,7 +1773,7 @@ const MobileSchedule = ({
                     "&:hover": {
                       backgroundColor:
                         selected
-                          ? COLORS.navy
+                          ? colorTokens.navy
                           : "#f4f7fa",
                     },
                   }}
@@ -1839,7 +1815,7 @@ const MobileSchedule = ({
             <Typography
               sx={{
                 color:
-                  COLORS.deepNavy,
+                  colorTokens.navyDeep,
 
                 fontSize:
                   "12px",
@@ -1870,7 +1846,7 @@ const MobileSchedule = ({
           <CalendarMonthRounded
             sx={{
               color:
-                COLORS.gold,
+                colorTokens.gold,
 
               fontSize: 19,
             }}
@@ -1939,7 +1915,7 @@ const MobileSchedule = ({
                     <Typography
                       sx={{
                         color:
-                          COLORS.deepNavy,
+                          colorTokens.navyDeep,
 
                         fontSize:
                           "7.5px",
@@ -2018,7 +1994,7 @@ const MobileSchedule = ({
                           noWrap
                           sx={{
                             color:
-                              COLORS.deepNavy,
+                              colorTokens.navyDeep,
 
                             fontSize:
                               "9px",

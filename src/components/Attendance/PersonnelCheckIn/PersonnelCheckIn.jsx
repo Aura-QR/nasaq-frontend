@@ -47,6 +47,7 @@ import {
 } from "./checkIn.logic";
 import CheckInHistoryTable from "./CheckInHistoryTable";
 import TeacherMyStatsCard from "./TeacherMyStatsCard";
+import { colorTokens } from "../../../utils/theme/colorTokens.js";
 
 const StatusBox = ({ icon, title, passed, waiting, details }) => (
   <Paper
@@ -381,7 +382,7 @@ export default function PersonnelCheckIn({ config }) {
             borderRadius: "24px",
             color: "#fff",
             background:
-              "linear-gradient(135deg, var(--color-navy-deep, #122F4D), var(--color-navy, #244A70))",
+              `linear-gradient(135deg, var(--color-navy-deep, #122F4D), var(--color-navy, ${colorTokens.navy}))`,
             boxShadow: "0 18px 45px rgba(18,47,77,.16)",
           }}
         >
@@ -600,7 +601,7 @@ export default function PersonnelCheckIn({ config }) {
                       minHeight: 48,
                       borderRadius: "13px",
                       color: "#fff",
-                      backgroundColor: "#244A70",
+                      backgroundColor: colorTokens.navy,
                       boxShadow: "none",
                       fontWeight: 900,
                       "&:hover": {

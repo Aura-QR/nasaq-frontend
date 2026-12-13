@@ -52,6 +52,7 @@ import {
   ENTITY_ACTIONS,
   ENTITY_LABELS,
 } from "./permissionLabels";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const ROLE_CONFIG = {
   MANAGER: {
@@ -555,7 +556,7 @@ const SchoolPermissions = () => {
               px: 2,
               borderRadius: "12px",
               borderColor: "#C9D3DC",
-              color: "#244A70",
+              color: colorTokens.navy,
               bgcolor: "#FFFFFF",
               fontWeight: 900,
               "& .MuiButton-startIcon": {
@@ -608,7 +609,7 @@ const SchoolPermissions = () => {
                     fontSize: "12px",
                     fontWeight: 800,
                     "&.Mui-selected": {
-                      color: "#244A70",
+                      color: colorTokens.navy,
                     },
                   }}
                 />
@@ -631,7 +632,7 @@ const SchoolPermissions = () => {
                     fontSize: "12px",
                     fontWeight: 800,
                     "&.Mui-selected": {
-                      color: "#244A70",
+                      color: colorTokens.navy,
                     },
                   }}
                 />
@@ -758,7 +759,7 @@ const SchoolPermissions = () => {
                   minHeight: 46,
                   px: 2.2,
                   borderRadius: "12px",
-                  bgcolor: "#244A70",
+                  bgcolor: colorTokens.navy,
                   boxShadow: "none",
                   fontWeight: 900,
                   "& .MuiButton-startIcon": {

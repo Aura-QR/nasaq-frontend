@@ -29,6 +29,7 @@ import {
 import NotificationBell from "@/components/Notifications/NotificationBell";
 import nasaqLogo from "@/images/wadq-logo.png";
 import { TEACHER_UI } from "@/shared/ui/teacherUi";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 /*
  * ملاحظات الإدارة على حصص المعلم وردّه عليها.
@@ -265,7 +266,7 @@ const MyObservations = () => {
                   display: "grid",
                   placeItems: "center",
                   borderRadius: 2.2,
-                  color: "#244a70",
+                  color: colorTokens.navy,
                   bgcolor: "#eef3f7",
                 }}
               >
@@ -377,7 +378,7 @@ const MyObservations = () => {
                       disabled={sending === row.observationId}
                       sx={{
                         ...TEACHER_UI.button,
-                        bgcolor: "#244a70",
+                        bgcolor: colorTokens.navy,
                         "&:hover": { bgcolor: "#173f65" },
                       }}
                     >

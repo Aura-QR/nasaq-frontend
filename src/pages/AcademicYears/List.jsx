@@ -63,6 +63,7 @@ import {
   getEntityId,
   sortAcademicYears,
 } from "@/utils/school/academicYearData";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const SETUP_LABELS = {
   setup_terms:
@@ -699,7 +700,7 @@ const AcademicYearsList =
                       "12px",
 
                     color:
-                      "#244a70",
+                      colorTokens.navy,
 
                     borderColor:
                       "rgba(36,74,112,0.18)",
@@ -740,7 +741,7 @@ const AcademicYearsList =
                       "#ffffff",
 
                     backgroundColor:
-                      "#244a70",
+                      colorTokens.navy,
 
                     fontWeight: 800,
 
@@ -1055,7 +1056,7 @@ const AcademicYearsList =
                               "20%",
 
                             color:
-                              "#244a70",
+                              colorTokens.navy,
 
                             fontSize:
                               "9px",
@@ -1073,7 +1074,7 @@ const AcademicYearsList =
                               "26%",
 
                             color:
-                              "#244a70",
+                              colorTokens.navy,
 
                             fontSize:
                               "9px",
@@ -1091,7 +1092,7 @@ const AcademicYearsList =
                               "12%",
 
                             color:
-                              "#244a70",
+                              colorTokens.navy,
 
                             fontSize:
                               "9px",
@@ -1109,7 +1110,7 @@ const AcademicYearsList =
                               "14%",
 
                             color:
-                              "#244a70",
+                              colorTokens.navy,
 
                             fontSize:
                               "9px",
@@ -1127,7 +1128,7 @@ const AcademicYearsList =
                               "18%",
 
                             color:
-                              "#244a70",
+                              colorTokens.navy,
 
                             fontSize:
                               "9px",
@@ -1145,7 +1146,7 @@ const AcademicYearsList =
                               "10%",
 
                             color:
-                              "#244a70",
+                              colorTokens.navy,
 
                             fontSize:
                               "9px",
@@ -1218,7 +1219,7 @@ const AcademicYearsList =
                                         color:
                                           active
                                             ? "#b78430"
-                                            : "#244a70",
+                                            : colorTokens.navy,
 
                                         backgroundColor:
                                           active
@@ -1307,7 +1308,7 @@ const AcademicYearsList =
                                     }
                                     sx={{
                                       color:
-                                        "#244a70",
+                                        colorTokens.navy,
 
                                       backgroundColor:
                                         "rgba(36,74,112,0.07)",
@@ -1347,7 +1348,7 @@ const AcademicYearsList =
                                     }
                                     sx={{
                                       color:
-                                        "#244a70",
+                                        colorTokens.navy,
 
                                       backgroundColor:
                                         "rgba(36,74,112,0.07)",
@@ -1360,7 +1361,7 @@ const AcademicYearsList =
                                       "& .MuiChip-icon":
                                         {
                                           color:
-                                            "#244a70",
+                                            colorTokens.navy,
 
                                           fontSize:
                                             14,
@@ -1393,7 +1394,7 @@ const AcademicYearsList =
                                           height: 34,
 
                                           color:
-                                            "#244a70",
+                                            colorTokens.navy,
 
                                           backgroundColor:
                                             "rgba(36,74,112,0.08)",
@@ -1404,7 +1405,7 @@ const AcademicYearsList =
                                           "&:hover":
                                             {
                                               color:
-                                                "#244a70",
+                                                colorTokens.navy,
 
                                               backgroundColor:
                                                 "rgba(36,74,112,0.12)",
@@ -1663,7 +1664,7 @@ const AcademicYearsList =
                                         "10px",
 
                                       color:
-                                        "#244a70",
+                                        colorTokens.navy,
 
                                       borderColor:
                                         "rgba(36,74,112,0.18)",

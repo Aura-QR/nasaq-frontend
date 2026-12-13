@@ -47,6 +47,7 @@ import {
   ROLES,
   normalizeRole,
 } from "@/shared/auth/roles";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const ROLE_LABELS = {
   [ROLES.OWNER]: "مالك المدرسة",
@@ -650,13 +651,13 @@ const SchoolManagersList = () => {
                     px: 2,
                     borderRadius: "12px",
                     borderColor: "#C9D3DC",
-                    color: "#244A70",
+                    color: colorTokens.navy,
                     bgcolor: "#FFFFFF",
                     fontSize: "13px",
                     fontWeight: 900,
                     "& .MuiButton-startIcon": { ml: 0.65, mr: 0 },
                     "&:hover": {
-                      borderColor: "#244A70",
+                      borderColor: colorTokens.navy,
                       bgcolor: "#F7FAFC",
                     },
                   }}
@@ -672,7 +673,7 @@ const SchoolManagersList = () => {
                     minHeight: 48,
                     px: 2.3,
                     borderRadius: "12px",
-                    bgcolor: "#244A70",
+                    bgcolor: colorTokens.navy,
                     color: "#FFFFFF",
                     fontSize: "13px",
                     fontWeight: 900,
@@ -699,13 +700,13 @@ const SchoolManagersList = () => {
                 px: 2,
                 borderRadius: "12px",
                 borderColor: "#C9D3DC",
-                color: "#244A70",
+                color: colorTokens.navy,
                 bgcolor: "rgba(255,255,255,0.55)",
                 fontSize: "13px",
                 fontWeight: 900,
                 "& .MuiButton-startIcon": { ml: 0.65, mr: 0 },
                 "&:hover": {
-                  borderColor: "#244A70",
+                  borderColor: colorTokens.navy,
                   bgcolor: "#FFFFFF",
                 },
               }}
@@ -783,7 +784,7 @@ const SchoolManagersList = () => {
                   "& fieldset": { borderColor: "#D8D2C8" },
                   "&:hover fieldset": { borderColor: "#BFC9D2" },
                   "&.Mui-focused fieldset": {
-                    borderColor: "#244A70",
+                    borderColor: colorTokens.navy,
                     borderWidth: "1px",
                   },
                 },
@@ -804,7 +805,7 @@ const SchoolManagersList = () => {
                   fontSize: "13px",
                   "& fieldset": { borderColor: "#D8D2C8" },
                   "&.Mui-focused fieldset": {
-                    borderColor: "#244A70",
+                    borderColor: colorTokens.navy,
                     borderWidth: "1px",
                   },
                 },
@@ -835,7 +836,7 @@ const SchoolManagersList = () => {
                 placeItems: "center",
               }}
             >
-              <CircularProgress sx={{ color: "#244A70" }} />
+              <CircularProgress sx={{ color: colorTokens.navy }} />
             </Box>
           ) : filteredItems.length === 0 ? (
             <Box
@@ -948,7 +949,7 @@ const SchoolManagersList = () => {
                                 placeItems: "center",
                                 borderRadius: "10px",
                                 bgcolor: "#EEF3F7",
-                                color: "#244A70",
+                                color: colorTokens.navy,
                                 fontSize: "12px",
                                 fontWeight: 900,
                               }}
@@ -971,7 +972,7 @@ const SchoolManagersList = () => {
                         <td>
                           <Typography
                             sx={{
-                              color: "#244A70",
+                              color: colorTokens.navy,
                               direction: "ltr",
                               textAlign: "right",
                               fontSize: "11px",
@@ -999,7 +1000,7 @@ const SchoolManagersList = () => {
                                   bgcolor: item?.jobTitle ? "#EAF2FA" : "#FFFFFF",
                                   fontSize: "11px",
                                   fontWeight: 900,
-                                  color: "#244A70",
+                                  color: colorTokens.navy,
                                 },
                               }}
                             >
@@ -1032,7 +1033,7 @@ const SchoolManagersList = () => {
                                 bgcolor:
                                   role === ROLES.SUPERVISOR ? "#FBF0D8" : "#EEF3F7",
                                 color:
-                                  role === ROLES.SUPERVISOR ? "#8A6220" : "#244A70",
+                                  role === ROLES.SUPERVISOR ? "#8A6220" : colorTokens.navy,
                                 borderRadius: "8px",
                                 fontSize: "10px",
                                 fontWeight: 900,
@@ -1076,7 +1077,7 @@ const SchoolManagersList = () => {
                                     sx={{
                                       width: 36,
                                       height: 36,
-                                      color: "#244A70",
+                                      color: colorTokens.navy,
                                       bgcolor: "#EEF3F7",
                                       border: "1px solid #D9E2EA",
                                       "&:hover": { bgcolor: "#E2EAF1" },

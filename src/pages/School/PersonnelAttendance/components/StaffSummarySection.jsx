@@ -27,6 +27,7 @@ import {
   pageCardSx,
   roleLabel,
 } from "../attendanceAdmin.logic";
+import { colorTokens } from "../../../../utils/theme/colorTokens.js";
 
 export default function StaffSummarySection({
   staffMembers,
@@ -300,7 +301,7 @@ export default function StaffSummarySection({
                           size="small"
                           label={roleLabel(row?.role, row?.jobLabel)}
                           sx={{
-                            color: "#244A70",
+                            color: colorTokens.navy,
                             backgroundColor: "rgba(36,74,112,.08)",
                             fontWeight: 800,
                           }}

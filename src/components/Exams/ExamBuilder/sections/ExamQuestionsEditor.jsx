@@ -25,6 +25,7 @@ import QuestionMarksSummary from "@/components/ExamQuestions/QuestionMarksSummar
 import QuestionTypeFields from "@/components/ExamQuestions/QuestionTypeFields";
 import { FIELD_SX } from "../examBuilder.logic";
 import { SectionTitle } from "./ExamMetadataAndClasses";
+import { colorTokens } from "../../../../utils/theme/colorTokens.js";
 
 const ExamQuestionsEditor = ({
   questions,
@@ -59,7 +60,7 @@ const ExamQuestionsEditor = ({
           sx={{
             minHeight: 38,
             borderRadius: "10px",
-            color: "#244A70",
+            color: colorTokens.navy,
             borderColor: "rgba(36,74,112,.25)",
             fontSize: "10px",
             fontWeight: 800,
@@ -101,7 +102,7 @@ const ExamQuestionsEditor = ({
                 height: 4,
                 backgroundColor: Object.keys(questionError).length
                   ? "#D32F2F"
-                  : "#244A70",
+                  : colorTokens.navy,
               }}
             />
 
@@ -120,7 +121,7 @@ const ExamQuestionsEditor = ({
                       display: "grid",
                       placeItems: "center",
                       color: "#fff",
-                      backgroundColor: "#244A70",
+                      backgroundColor: colorTokens.navy,
                       borderRadius: "10px",
                       fontSize: "11px",
                       fontWeight: 900,
@@ -144,7 +145,7 @@ const ExamQuestionsEditor = ({
                       type="button"
                       onClick={() => onDuplicateQuestion(questionIndex)}
                       size="small"
-                      sx={{ color: "#244A70" }}
+                      sx={{ color: colorTokens.navy }}
                     >
                       <ContentCopyRounded fontSize="small" />
                     </IconButton>

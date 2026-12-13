@@ -34,6 +34,7 @@ import {
   recordObservation,
   withdrawObservation,
 } from "@/APIs/school/lessonObservations";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 /*
  * جولة الفصول.
@@ -195,7 +196,7 @@ const ClassRound = () => {
           justifyContent="space-between"
         >
           <Stack direction="row" spacing={1} alignItems="center">
-            <TourRounded sx={{ color: "var(--color-navy, #244A70)" }} />
+            <TourRounded sx={{ color: `var(--color-navy, ${colorTokens.navy})` }} />
             <Box>
               <Typography sx={{ fontWeight: 900, fontSize: 18 }}>
                 جولة الفصول

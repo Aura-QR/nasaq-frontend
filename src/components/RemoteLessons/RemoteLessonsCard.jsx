@@ -3,6 +3,7 @@ import { Alert, Box, Button, Chip, Collapse, IconButton, Paper, Stack, TextField
 import { EditRounded, LaptopChromebookRounded, VideocamRounded } from "@mui/icons-material";
 import { toast } from "react-toastify";
 import { fetchMyMeetingUrl, fetchMyRemoteLessons, setLessonLink, setMyMeetingUrl } from "@/APIs/school/remoteLearning";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 /*
  * «حصص اليوم عن بُعد» — للطالب والمعلم.
@@ -50,7 +51,7 @@ export default function RemoteLessonsCard({ role }) {
   return (
     <Paper elevation={0} sx={{ mb: 1.5, p: { xs: 1.5, md: 2 }, borderRadius: "18px", border: remote ? "2px solid #4E8DCC" : "1px solid rgba(36,74,112,.09)", bgcolor: remote ? "#F4F9FF" : "white" }} dir="rtl">
       <Stack direction="row" alignItems="center" gap={1} sx={{ mb: remote ? 1.25 : 0.75 }}>
-        <Box sx={{ width: 38, height: 38, display: "grid", placeItems: "center", borderRadius: "12px", bgcolor: "#EDF6FF", color: "#244A70" }}>
+        <Box sx={{ width: 38, height: 38, display: "grid", placeItems: "center", borderRadius: "12px", bgcolor: "#EDF6FF", color: colorTokens.navy }}>
           <LaptopChromebookRounded />
         </Box>
         <Box sx={{ flex: 1 }}>

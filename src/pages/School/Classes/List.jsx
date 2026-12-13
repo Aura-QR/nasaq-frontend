@@ -73,6 +73,7 @@ import {
   isClassActive,
 } from "@/utils/school/classData";
 import usePermissions from "@/utils/hooks/usePermissions";
+import { colorTokens } from "../../../utils/theme/colorTokens.js";
 
 const stageIdOfGrade = (grade) =>
   getEntityId(
@@ -471,7 +472,7 @@ const List = () => {
                     variant="contained"
                     startIcon={<AddRounded />}
                     sx={{
-                      backgroundColor: "#244a70",
+                      backgroundColor: colorTokens.navy,
                       boxShadow: "none",
                       "&:hover": {
                         backgroundColor: "#1b3d61",
@@ -517,7 +518,7 @@ const List = () => {
         <Paper elevation={0} sx={{ mt: 1.25, overflow: "hidden", border: "1px solid #ded8cd", borderRadius: "18px", backgroundColor: "#fff" }}>
           <TableContainer>
             <Table sx={{ minWidth: 1080, tableLayout: "fixed" }}>
-              <TableHead><TableRow sx={{ backgroundColor: "#f1f5fa" }}>{["الفصل", "الصف", "السنة", "النوع", "المعلم", "الإشغال", "الحالة", "الإجراءات"].map((label) => <TableCell key={label} align="center" sx={{ color: "#244a70", fontSize: "8.7px", fontWeight: 800 }}>{label}</TableCell>)}</TableRow></TableHead>
+              <TableHead><TableRow sx={{ backgroundColor: "#f1f5fa" }}>{["الفصل", "الصف", "السنة", "النوع", "المعلم", "الإشغال", "الحالة", "الإجراءات"].map((label) => <TableCell key={label} align="center" sx={{ color: colorTokens.navy, fontSize: "8.7px", fontWeight: 800 }}>{label}</TableCell>)}</TableRow></TableHead>
               <TableBody>
                 {loading ? [...Array(5)].map((_, rowIndex) => <TableRow key={rowIndex}>{[...Array(8)].map((__, cell) => <TableCell key={cell}><Skeleton /></TableCell>)}</TableRow>) : visible.map((item) => {
                   const active = isClassActive(item);
@@ -532,8 +533,8 @@ const List = () => {
                       <TableCell align="center"><Box sx={{ width: 120, mx: "auto" }}><Stack direction="row" justifyContent="space-between"><Typography sx={{ fontSize: "7.5px", fontWeight: 800 }}>{getClassStudentCount(item)}/{getClassCapacity(item) || "—"}</Typography><Typography sx={{ fontSize: "7px" }}>{occupancy}%</Typography></Stack><LinearProgress variant="determinate" value={occupancy} sx={{ mt: .35, height: 5, borderRadius: 99, "& .MuiLinearProgress-bar": { backgroundColor: occupancy >= 90 ? "#c94f4f" : "#d3a44f" } }} /></Box></TableCell>
                       <TableCell align="center"><Chip size="small" label={active ? "نشط" : "موقوف"} sx={{ color: active ? "#29734A" : "#A44343", backgroundColor: active ? "rgba(116,201,154,.17)" : "rgba(201,79,79,.12)", fontSize: "7.5px", fontWeight: 800 }} /></TableCell>
                       <TableCell align="center"><Stack direction="row" justifyContent="center" gap={.3}>
-                        <Tooltip title="عرض"><IconButton onClick={() => navigate(`/school/classes/${getClassId(item)}`)} sx={{ color: "#244a70", backgroundColor: "rgba(36,74,112,.08)" }}><VisibilityRounded fontSize="small" /></IconButton></Tooltip>
-                        {permissions.edit && <><Tooltip title="تعديل"><IconButton onClick={() => navigate(`/school/classes/edit/${getClassId(item)}`)} sx={{ color: "#244a70", backgroundColor: "rgba(36,74,112,.08)" }}><EditRounded fontSize="small" /></IconButton></Tooltip><Tooltip title={active ? "إيقاف" : "تفعيل"}><IconButton onClick={() => setDialog({ type: "status", item })} sx={{ color: active ? "#c94f4f" : "#29734A", backgroundColor: active ? "rgba(201,79,79,.09)" : "rgba(116,201,154,.14)" }}>{active ? <PauseCircleOutlineRounded fontSize="small" /> : <PlayCircleOutlineRounded fontSize="small" />}</IconButton></Tooltip></>}
+                        <Tooltip title="عرض"><IconButton onClick={() => navigate(`/school/classes/${getClassId(item)}`)} sx={{ color: colorTokens.navy, backgroundColor: "rgba(36,74,112,.08)" }}><VisibilityRounded fontSize="small" /></IconButton></Tooltip>
+                        {permissions.edit && <><Tooltip title="تعديل"><IconButton onClick={() => navigate(`/school/classes/edit/${getClassId(item)}`)} sx={{ color: colorTokens.navy, backgroundColor: "rgba(36,74,112,.08)" }}><EditRounded fontSize="small" /></IconButton></Tooltip><Tooltip title={active ? "إيقاف" : "تفعيل"}><IconButton onClick={() => setDialog({ type: "status", item })} sx={{ color: active ? "#c94f4f" : "#29734A", backgroundColor: active ? "rgba(201,79,79,.09)" : "rgba(116,201,154,.14)" }}>{active ? <PauseCircleOutlineRounded fontSize="small" /> : <PlayCircleOutlineRounded fontSize="small" />}</IconButton></Tooltip></>}
                         {permissions.delete && <Tooltip title="حذف"><IconButton onClick={() => setDialog({ type: "delete", item })} sx={{ color: "#c94f4f", backgroundColor: "rgba(201,79,79,.09)" }}><DeleteOutlineRounded fontSize="small" /></IconButton></Tooltip>}
                       </Stack></TableCell>
                     </TableRow>

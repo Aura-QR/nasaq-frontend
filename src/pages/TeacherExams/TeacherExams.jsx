@@ -64,6 +64,7 @@ import { academicRecordPeriod, YEAR_FILTER_OPTIONS } from "@/utils/academicRecor
 
 import nasaqLogo from "../../images/wadq-logo.png";
 import usePermissions from "@/utils/hooks/usePermissions";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const DATE_LOCALE = "ar-EG-u-nu-latn";
 
@@ -344,7 +345,7 @@ const StatCard = ({ icon, label, value, helper, accent = "navy" }) => {
       ? "var(--color-gold-dark, #B78430)"
       : accent === "green"
         ? "#237449"
-        : "var(--color-navy, #244A70)";
+        : `var(--color-navy, ${colorTokens.navy})`;
 
   const softColor =
     accent === "gold"
@@ -1349,7 +1350,7 @@ const TeacherExams = () => {
                               sx={{
                                 width: 36,
                                 height: 36,
-                                color: "var(--color-navy, #244A70)",
+                                color: `var(--color-navy, ${colorTokens.navy})`,
                                 backgroundColor: "rgba(36,74,112,.07)",
                                 borderRadius: "10px",
                               }}
@@ -1406,7 +1407,7 @@ const TeacherExams = () => {
                             minHeight: 36,
                             px: 1.35,
                             borderRadius: "10px",
-                            backgroundColor: "var(--color-navy, #244A70)",
+                            backgroundColor: `var(--color-navy, ${colorTokens.navy})`,
                             boxShadow: "none",
                             fontSize: "9px",
                             fontWeight: 800,
@@ -1597,7 +1598,7 @@ const TeacherExams = () => {
                 startIcon={<EditRounded />}
                 sx={{
                   borderRadius: "10px",
-                  backgroundColor: "var(--color-navy, #244A70)",
+                  backgroundColor: `var(--color-navy, ${colorTokens.navy})`,
                   fontWeight: 800,
                   textTransform: "none",
                   "& .MuiButton-startIcon": {

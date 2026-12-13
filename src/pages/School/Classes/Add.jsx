@@ -8,6 +8,7 @@ import Container from "@/components/Container/Container";
 import ClassForm from "@/components/SchoolClasses/ClassForm";
 import { createSchoolClass } from "@/APIs/school/classes";
 import { getEntityId, unwrapApiData } from "@/utils/school/classData";
+import { colorTokens } from "../../../utils/theme/colorTokens.js";
 
 const Add = () => {
   const navigate = useNavigate();
@@ -89,7 +90,7 @@ const Add = () => {
               </Stack>
               <Typography sx={{ mt: .35, color: "#7e8791", fontSize: "10px" }}>أنشئ الفصل داخل سنة وصف دراسي محددين.</Typography>
             </Box>
-            <Button variant="outlined" startIcon={<ArrowBackRounded />} onClick={() => navigate("/school/classes")} sx={{ minHeight: 42, borderRadius: "12px", color: "#244a70", borderColor: "rgba(36,74,112,.18)", fontWeight: 800 }}>الرجوع للفصول</Button>
+            <Button variant="outlined" startIcon={<ArrowBackRounded />} onClick={() => navigate("/school/classes")} sx={{ minHeight: 42, borderRadius: "12px", color: colorTokens.navy, borderColor: "rgba(36,74,112,.18)", fontWeight: 800 }}>الرجوع للفصول</Button>
           </Stack>
         </Paper>
 

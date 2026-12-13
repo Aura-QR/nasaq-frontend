@@ -47,22 +47,7 @@ import AppContainer from "@/components/Container/Container";
 
 import nasaqLogo from "@/images/wadq-logo.png";
 import { TEACHER_UI } from "@/shared/ui/teacherUi";
-
-const COLORS = {
-  navy: "#173f65",
-  navyDark: "#122f4d",
-  navySoft: "#eef3f7",
-  gold: "#c89224",
-  goldSoft: "#fff3d8",
-  green: "#18865d",
-  greenSoft: "#eaf7f1",
-  red: "#d14343",
-  redSoft: "#fff0f0",
-  blue: "#2d6f9f",
-  blueSoft: "#eef6fb",
-  muted: "#8996a5",
-  border: "#e1e7ec",
-};
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const STATUS_COLORS = {
   pending: "warning",
@@ -79,20 +64,20 @@ const StatCard = ({
 }) => {
   const tones = {
     blue: {
-      color: COLORS.navy,
-      bg: COLORS.navySoft,
+      color: colorTokens.teacherNavy,
+      bg: colorTokens.navySoft,
     },
     gold: {
-      color: COLORS.gold,
-      bg: COLORS.goldSoft,
+      color: colorTokens.teacherGold,
+      bg: colorTokens.amberSoft,
     },
     green: {
-      color: COLORS.green,
-      bg: COLORS.greenSoft,
+      color: colorTokens.teacherGreen,
+      bg: colorTokens.teacherGreenSoft,
     },
     red: {
-      color: COLORS.red,
-      bg: COLORS.redSoft,
+      color: colorTokens.teacherRed,
+      bg: colorTokens.teacherRedSoft,
     },
   };
 
@@ -104,7 +89,7 @@ const StatCard = ({
       elevation={0}
       sx={{
         ...TEACHER_UI.statCard,
-        border: `1px solid ${COLORS.border}`,
+        border: `1px solid ${colorTokens.teacherBorder}`,
         bgcolor: "#fff",
         display: "flex",
         alignItems: "center",
@@ -116,7 +101,7 @@ const StatCard = ({
       <Box sx={{ minWidth: 0 }}>
         <Typography
           sx={{
-            color: COLORS.muted,
+            color: colorTokens.teacherMuted,
             fontSize: 13,
             fontWeight: 800,
           }}
@@ -126,7 +111,7 @@ const StatCard = ({
 
         <Typography
           sx={{
-            color: COLORS.navyDark,
+            color: colorTokens.navyDeep,
             fontSize: {
               xs: 24,
               sm: 28,
@@ -529,7 +514,7 @@ const TeacherDuty = () => {
               sx={{
                 ...TEACHER_UI.button,
                 color:
-                  COLORS.navyDark,
+                  colorTokens.navyDeep,
                 bgcolor: "#ffdc83",
                 "&:hover": {
                   bgcolor:
@@ -623,7 +608,7 @@ const TeacherDuty = () => {
             ...TEACHER_UI.section,
             mt: 1.1,
             border:
-              `1px solid ${COLORS.border}`,
+              `1px solid ${colorTokens.teacherBorder}`,
             bgcolor: "#fff",
           }}
         >
@@ -638,7 +623,7 @@ const TeacherDuty = () => {
               <Typography
                 sx={{
                   color:
-                    COLORS.navyDark,
+                    colorTokens.navyDeep,
                   fontSize: 16,
                   fontWeight: 900,
                 }}
@@ -649,7 +634,7 @@ const TeacherDuty = () => {
               <Typography
                 sx={{
                   color:
-                    COLORS.muted,
+                    colorTokens.teacherMuted,
                   fontSize: 9,
                 }}
               >
@@ -665,8 +650,8 @@ const TeacherDuty = () => {
                 fontSize: 8.5,
                 fontWeight: 900,
                 bgcolor:
-                  COLORS.navySoft,
-                color: COLORS.navy,
+                  colorTokens.navySoft,
+                color: colorTokens.teacherNavy,
               }}
             />
           </Stack>
@@ -696,7 +681,7 @@ const TeacherDuty = () => {
                 <Typography
                   sx={{
                     color:
-                      COLORS.navyDark,
+                      colorTokens.navyDeep,
                     fontSize: 14,
                     fontWeight: 900,
                   }}
@@ -708,7 +693,7 @@ const TeacherDuty = () => {
                 <Typography
                   sx={{
                     color:
-                      COLORS.muted,
+                      colorTokens.teacherMuted,
                     fontSize: 9,
                   }}
                 >
@@ -791,16 +776,16 @@ const TeacherDuty = () => {
                                 "center",
                               color:
                                 isApproved
-                                  ? COLORS.green
+                                  ? colorTokens.teacherGreen
                                   : isPending
-                                    ? COLORS.gold
-                                    : COLORS.red,
+                                    ? colorTokens.teacherGold
+                                    : colorTokens.teacherRed,
                               bgcolor:
                                 isApproved
-                                  ? COLORS.greenSoft
+                                  ? colorTokens.teacherGreenSoft
                                   : isPending
-                                    ? COLORS.goldSoft
-                                    : COLORS.redSoft,
+                                    ? colorTokens.amberSoft
+                                    : colorTokens.teacherRedSoft,
                               flexShrink: 0,
                             }}
                           >
@@ -826,7 +811,7 @@ const TeacherDuty = () => {
                                 noWrap
                                 sx={{
                                   color:
-                                    COLORS.navyDark,
+                                    colorTokens.navyDeep,
                                   fontSize: 15,
                                   fontWeight: 900,
                                 }}
@@ -859,7 +844,7 @@ const TeacherDuty = () => {
                               noWrap
                               sx={{
                                 color:
-                                  COLORS.muted,
+                                  colorTokens.teacherMuted,
                                 fontSize: 12.5,
                                 mt: 0.3,
                               }}
@@ -909,9 +894,9 @@ const TeacherDuty = () => {
                                   width: 32,
                                   height: 32,
                                   color:
-                                    COLORS.red,
+                                    colorTokens.teacherRed,
                                   bgcolor:
-                                    COLORS.redSoft,
+                                    colorTokens.teacherRedSoft,
                                 }}
                               >
                                 {busy ? (
@@ -1155,7 +1140,7 @@ const TeacherDuty = () => {
               disabled={busy}
               sx={{
                 color:
-                  COLORS.navy,
+                  colorTokens.teacherNavy,
                 fontWeight: 800,
               }}
             >
@@ -1184,10 +1169,10 @@ const TeacherDuty = () => {
                 borderRadius: 2,
                 fontWeight: 900,
                 bgcolor:
-                  COLORS.navy,
+                  colorTokens.teacherNavy,
                 "&:hover": {
                   bgcolor:
-                    COLORS.navyDark,
+                    colorTokens.navyDeep,
                 },
               }}
             >
@@ -1231,7 +1216,7 @@ const MyDay = ({ day }) => {
         ...TEACHER_UI.section,
         mt: 1.1,
         border:
-          `1px solid ${COLORS.border}`,
+          `1px solid ${colorTokens.teacherBorder}`,
         bgcolor: "#fff",
       }}
     >
@@ -1246,7 +1231,7 @@ const MyDay = ({ day }) => {
           <Typography
             sx={{
               color:
-                COLORS.navyDark,
+                colorTokens.navyDeep,
               fontSize: 16,
               fontWeight: 900,
             }}
@@ -1257,7 +1242,7 @@ const MyDay = ({ day }) => {
           <Typography
             sx={{
               color:
-                COLORS.muted,
+                colorTokens.teacherMuted,
               fontSize: 9,
             }}
           >
@@ -1280,8 +1265,8 @@ const MyDay = ({ day }) => {
               fontSize: 8.5,
               fontWeight: 900,
               bgcolor:
-                COLORS.navySoft,
-              color: COLORS.navy,
+                colorTokens.navySoft,
+              color: colorTokens.teacherNavy,
             }}
           />
 
@@ -1294,9 +1279,9 @@ const MyDay = ({ day }) => {
                 fontSize: 8.5,
                 fontWeight: 900,
                 bgcolor:
-                  COLORS.greenSoft,
+                  colorTokens.teacherGreenSoft,
                 color:
-                  COLORS.green,
+                  colorTokens.teacherGreen,
               }}
             />
           )}
@@ -1310,9 +1295,9 @@ const MyDay = ({ day }) => {
                 fontSize: 8.5,
                 fontWeight: 900,
                 bgcolor:
-                  COLORS.goldSoft,
+                  colorTokens.amberSoft,
                 color:
-                  COLORS.gold,
+                  colorTokens.teacherGold,
               }}
             />
           )}
@@ -1342,7 +1327,7 @@ const MyDay = ({ day }) => {
             <Typography
               sx={{
                 color:
-                  COLORS.navyDark,
+                  colorTokens.navyDeep,
                 fontSize: 14,
                 fontWeight: 900,
               }}
@@ -1384,7 +1369,7 @@ const MyDay = ({ day }) => {
                           ? "#cfe2ef"
                           : isExcused
                             ? "#eeddb4"
-                            : COLORS.border
+                            : colorTokens.teacherBorder
                       }`,
                     bgcolor: isCover
                       ? "#f8fcff"
@@ -1421,16 +1406,16 @@ const MyDay = ({ day }) => {
                         placeItems:
                           "center",
                         color: isCover
-                          ? COLORS.blue
+                          ? colorTokens.dutyBlue
                           : isExcused
-                            ? COLORS.gold
-                            : COLORS.navy,
+                            ? colorTokens.teacherGold
+                            : colorTokens.teacherNavy,
                         bgcolor:
                           isCover
-                            ? COLORS.blueSoft
+                            ? colorTokens.dutyBlueSoft
                             : isExcused
-                              ? COLORS.goldSoft
-                              : COLORS.navySoft,
+                              ? colorTokens.amberSoft
+                              : colorTokens.navySoft,
                         flexShrink: 0,
                       }}
                     >
@@ -1458,7 +1443,7 @@ const MyDay = ({ day }) => {
                           noWrap
                           sx={{
                             color:
-                              COLORS.navyDark,
+                              colorTokens.navyDeep,
                             fontSize: 15,
                             fontWeight: 900,
                           }}
@@ -1479,9 +1464,9 @@ const MyDay = ({ day }) => {
                               fontSize: 11,
                               fontWeight: 900,
                               color:
-                                COLORS.blue,
+                                colorTokens.dutyBlue,
                               bgcolor:
-                                COLORS.blueSoft,
+                                colorTokens.dutyBlueSoft,
                             }}
                           />
                         )}
@@ -1495,9 +1480,9 @@ const MyDay = ({ day }) => {
                               fontSize: 11,
                               fontWeight: 900,
                               color:
-                                COLORS.gold,
+                                colorTokens.teacherGold,
                               bgcolor:
-                                COLORS.goldSoft,
+                                colorTokens.amberSoft,
                             }}
                           />
                         )}
@@ -1507,7 +1492,7 @@ const MyDay = ({ day }) => {
                         noWrap
                         sx={{
                           color:
-                            COLORS.muted,
+                            colorTokens.teacherMuted,
                           fontSize: 12.5,
                           mt: 0.3,
                         }}

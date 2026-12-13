@@ -41,33 +41,7 @@ import {
 import AssignmentCard from "./components/AssignmentCard";
 import LessonHomeworkSection from "./components/LessonHomeworkSection";
 import ExamResultDialog from "@/components/ExamResultDialog/ExamResultDialog";
-
-// =====================================================
-// COLORS
-// =====================================================
-
-const COLORS = {
-  navy: "#244a70",
-  deepNavy: "#122f4d",
-  gold: "#d3a44f",
-
-  blue: "#4e8dcc",
-  blueLight: "#edf6ff",
-
-  purple: "#8068c9",
-  purpleLight: "#f3efff",
-
-  orange: "#e69a43",
-  orangeLight: "#fff3e4",
-
-  green: "#43a978",
-  greenLight: "#eaf8f1",
-
-  red: "#d76760",
-  redLight: "#fff0ef",
-
-  gray: "#87939e",
-};
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 // =====================================================
 // STATUS
@@ -76,29 +50,29 @@ const COLORS = {
 const STATUS_UI = {
   pending: {
     label: "متاح الآن",
-    color: COLORS.orange,
-    background: COLORS.orangeLight,
+    color: colorTokens.orange,
+    background: colorTokens.orangeLight,
     icon: EventAvailableRounded,
   },
 
   upcoming: {
     label: "لم يبدأ بعد",
-    color: COLORS.purple,
-    background: COLORS.purpleLight,
+    color: colorTokens.purple,
+    background: colorTokens.purpleLight,
     icon: HourglassBottomRounded,
   },
 
   completed: {
     label: "مكتمل",
-    color: COLORS.green,
-    background: COLORS.greenLight,
+    color: colorTokens.green,
+    background: colorTokens.greenLight,
     icon: CheckCircleRounded,
   },
 
   overdue: {
     label: "منتهي",
-    color: COLORS.red,
-    background: COLORS.redLight,
+    color: colorTokens.red,
+    background: colorTokens.redLight,
     icon: ErrorOutlineRounded,
   },
 };
@@ -973,7 +947,7 @@ const MyAssignments = () => {
                   "13px",
 
                 color:
-                  COLORS.navy,
+                  colorTokens.navy,
 
                 backgroundColor:
                   "#f2f6fa",
@@ -1007,10 +981,10 @@ const MyAssignments = () => {
                   "14px",
 
                 color:
-                  COLORS.orange,
+                  colorTokens.orange,
 
                 backgroundColor:
-                  COLORS.orangeLight,
+                  colorTokens.orangeLight,
               }}
             >
               <AssignmentRounded
@@ -1025,7 +999,7 @@ const MyAssignments = () => {
                 component="h1"
                 sx={{
                   color:
-                    COLORS.deepNavy,
+                    colorTokens.navyDeep,
 
                   fontSize: {
                     xs: "18px",
@@ -1080,10 +1054,10 @@ const MyAssignments = () => {
               }
               label={`${stats.total} واجبات`}
               color={
-                COLORS.blue
+                colorTokens.blue
               }
               background={
-                COLORS.blueLight
+                colorTokens.blueLight
               }
             />
 
@@ -1093,10 +1067,10 @@ const MyAssignments = () => {
               }
               label={`${stats.pending} متاح الآن`}
               color={
-                COLORS.orange
+                colorTokens.orange
               }
               background={
-                COLORS.orangeLight
+                colorTokens.orangeLight
               }
             />
 
@@ -1106,10 +1080,10 @@ const MyAssignments = () => {
               }
               label={`${stats.upcoming} قادم`}
               color={
-                COLORS.purple
+                colorTokens.purple
               }
               background={
-                COLORS.purpleLight
+                colorTokens.purpleLight
               }
             />
 
@@ -1119,10 +1093,10 @@ const MyAssignments = () => {
               }
               label={`${stats.completed} مكتمل`}
               color={
-                COLORS.green
+                colorTokens.green
               }
               background={
-                COLORS.greenLight
+                colorTokens.greenLight
               }
             />
 
@@ -1132,10 +1106,10 @@ const MyAssignments = () => {
               }
               label={`${stats.overdue} منتهي`}
               color={
-                COLORS.red
+                colorTokens.red
               }
               background={
-                COLORS.redLight
+                colorTokens.redLight
               }
             />
 
@@ -1148,11 +1122,11 @@ const MyAssignments = () => {
                   className
                 }
                 color={
-                  COLORS.navy
+                  colorTokens.navy
                 }
                 background="#f5f7f9"
                 iconColor={
-                  COLORS.gold
+                  colorTokens.gold
                 }
               />
             )}
@@ -1213,7 +1187,7 @@ const MyAssignments = () => {
             <TuneRounded
               sx={{
                 color:
-                  COLORS.blue,
+                  colorTokens.blue,
 
                 fontSize: 18,
               }}
@@ -1222,7 +1196,7 @@ const MyAssignments = () => {
             <Typography
               sx={{
                 color:
-                  COLORS.deepNavy,
+                  colorTokens.navyDeep,
 
                 fontSize:
                   "9px",
@@ -1265,7 +1239,7 @@ const MyAssignments = () => {
                 "#f8fafb",
 
               color:
-                COLORS.navy,
+                colorTokens.navy,
 
               fontSize: "8px",
 
@@ -1420,7 +1394,7 @@ const MyAssignments = () => {
                 <Typography
                   sx={{
                     color:
-                      COLORS.deepNavy,
+                      colorTokens.navyDeep,
 
                     fontSize: {
                       xs: "13px",
@@ -1617,16 +1591,16 @@ const FilterChip = ({
 
       color: active
         ? "#fff"
-        : COLORS.navy,
+        : colorTokens.navy,
 
       backgroundColor:
         active
-          ? COLORS.navy
+          ? colorTokens.navy
           : "#f7f9fb",
 
       border:
         active
-          ? "1px solid #244a70"
+          ? `1px solid ${colorTokens.navy}`
           : "1px solid rgba(36,74,112,.07)",
 
       fontSize: "7.5px",
@@ -1700,10 +1674,10 @@ const EmptyAssignments = ({
             "22px",
 
           color:
-            COLORS.orange,
+            colorTokens.orange,
 
           backgroundColor:
-            COLORS.orangeLight,
+            colorTokens.orangeLight,
         }}
       >
         <AssignmentRounded
@@ -1716,7 +1690,7 @@ const EmptyAssignments = ({
       <Typography
         sx={{
           color:
-            COLORS.deepNavy,
+            colorTokens.navyDeep,
 
           fontSize: {
             xs: "14px",

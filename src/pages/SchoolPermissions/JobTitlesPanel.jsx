@@ -37,6 +37,7 @@ import {
 } from "@/APIs/school/jobTitles";
 
 import { ACTION_LABELS, ENTITY_LABELS, titleActionKeys } from "./permissionLabels";
+import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const BLANK_TEMPLATE = "blank";
 
@@ -218,7 +219,7 @@ const JobTitlesPanel = () => {
           <Button
             variant="outlined"
             onClick={() => navigate("/school/managers")}
-            sx={{ minHeight: 42, borderRadius: "12px", fontWeight: 900, color: "#244A70", borderColor: "#C9D3DC" }}
+            sx={{ minHeight: 42, borderRadius: "12px", fontWeight: 900, color: colorTokens.navy, borderColor: "#C9D3DC" }}
           >
             إسناد للمساعدين
           </Button>
@@ -231,7 +232,7 @@ const JobTitlesPanel = () => {
               minHeight: 42,
               borderRadius: "12px",
               fontWeight: 900,
-              bgcolor: "#244A70",
+              bgcolor: colorTokens.navy,
               "&:hover": { bgcolor: "#1B3A59" },
               "& .MuiButton-startIcon": { ml: 0.65, mr: 0 },
             }}
@@ -279,8 +280,8 @@ const JobTitlesPanel = () => {
                   borderRadius: "10px",
                   fontWeight: 900,
                   fontSize: "11px",
-                  bgcolor: title.id === selectedId ? "#244A70" : "#FFFFFF",
-                  color: title.id === selectedId ? "#FFFFFF" : "#244A70",
+                  bgcolor: title.id === selectedId ? colorTokens.navy : "#FFFFFF",
+                  color: title.id === selectedId ? "#FFFFFF" : colorTokens.navy,
                   border: "1px solid #C9D3DC",
                   "&:hover": { bgcolor: title.id === selectedId ? "#1B3A59" : "#EEF3F7" },
                 }}
