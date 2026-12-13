@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { Alert, Button, Paper, Stack, Switch, FormControlLabel, TextField, Typography } from "@mui/material";
-import { api } from "@/APIs/Axios";
+import {
+  getSchoolSettingsRaw,
+  patchSchoolSettingsRaw,
+} from "@/APIs/school/schoolSettings";
 
 /**
  * حد الغياب: the number of unexcused days in the term at which the school's
@@ -15,7 +18,7 @@ export default function AbsenceLimitSetting({ canEdit = false, field = "absenceA
 
   useEffect(() => {
     let active = true;
-    api.get("/schools/me/settings")
+    getSchoolSettingsRaw()
       .then(({ data }) => {
         const settings = data?.data?.settings || data?.data || data?.settings || data;
         const v = typeof settings?.[field] === "number" ? String(settings[field]) : "";
@@ -31,7 +34,7 @@ export default function AbsenceLimitSetting({ canEdit = false, field = "absenceA
   const save = async () => {
     setBusy(true); setMessage("");
     try {
-      await api.patch("/schools/me/settings", { [field]: value === "" ? null : Number(value) });
+      await patchSchoolSettingsRaw({ [field]: value === "" ? null : Number(value) });
       setOriginal(value);
       setMessage(value === "" ? "تم إيقاف تنبيه حد الغياب." : `تم حفظ حد الغياب: ${value} أيام بغير عذر في الفصل الدراسي.`);
     } catch (e) {

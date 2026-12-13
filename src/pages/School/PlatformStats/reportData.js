@@ -1,4 +1,4 @@
-import { api } from "@/APIs/Axios";
+import { getPlatformStatsRaw } from "@/APIs/school/remoteLearning";
 import { toArabicDigits } from "@/utils/arabicDigits";
 
 export const statuses = {
@@ -115,8 +115,7 @@ export function displayCell(key, value) {
 }
 
 export async function fetchPlatformReport(tab, params, signal) {
-  const endpoint = tab === "remote" ? "/remote-learning/stats" : "/preparation/stats";
-  const { data: payload } = await api.get(endpoint, { params, signal });
+  const { data: payload } = await getPlatformStatsRaw(tab, params, signal);
   if (payload?.status === false) throw new Error(payload.message);
   const data = payload?.data;
   if (!formatDate(data?.from) || !formatDate(data?.to)) {

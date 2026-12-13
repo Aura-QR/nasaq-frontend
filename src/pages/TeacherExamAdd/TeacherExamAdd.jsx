@@ -49,7 +49,16 @@ import {
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
-import { api } from "@/APIs/Axios";
+import {
+  getClassesRaw,
+  getMyTeacherClassesRaw,
+} from "@/APIs/school/classes";
+import { getEnrollmentsRaw } from "@/APIs/school/enrollments";
+import { getGradesCriteriaRaw } from "@/APIs/school/gradesCriteria";
+import { getMyTeacherLecturesRaw } from "@/APIs/school/lectures";
+import { getSubjectOfferingByIdRaw } from "@/APIs/school/subjectOfferings";
+import { getMyTeacherSubjectsRaw } from "@/APIs/school/subjects";
+import { getMyTeacherProfileRaw } from "@/APIs/school/teachers";
 import {
   addExam,
   editExam,
@@ -156,8 +165,10 @@ const enrichTeacherClasses = async (items) =>
     const classId = normalizeId(classEntity);
     if (!classId) return classEntity;
     try {
-      const response = await api.get("/enrollments", {
-        params: { classId, page: 1, limit: 1000 },
+      const response = await getEnrollmentsRaw({
+        classId,
+        page: 1,
+        limit: 1000,
       });
       return { ...classEntity, studentsCount: getEnrollmentCount(response) };
     } catch {
@@ -480,11 +491,11 @@ const TeacherExamAdd = () => {
     try {
       const [profileResult, classesResult, subjectsResult, schoolClassesResult, lecturesResult] =
         await Promise.allSettled([
-          api.get("/teachers/me"),
-          api.get("/classes/teacher/me"),
-          api.get("/subjects/teacher/me"),
-          api.get("/classes", { params: { page: 1, limit: 1000 } }),
-          api.get("/lectures/teacher/me"),
+          getMyTeacherProfileRaw(),
+          getMyTeacherClassesRaw(),
+          getMyTeacherSubjectsRaw(),
+          getClassesRaw({ page: 1, limit: 1000 }),
+          getMyTeacherLecturesRaw(),
         ]);
 
       if (lecturesResult.status === "fulfilled") {
@@ -580,7 +591,7 @@ const TeacherExamAdd = () => {
 
       if (uniquePendingIds.length) {
         const responses = await Promise.allSettled(
-          uniquePendingIds.map((id) => api.get(`/subject-offerings/${id}`))
+          uniquePendingIds.map((id) => getSubjectOfferingByIdRaw(id))
         );
 
         responses.forEach((result) => {
@@ -684,8 +695,8 @@ const TeacherExamAdd = () => {
 
         if (!offering && offeringId) {
           try {
-            const offeringResponse = await api.get(
-              `/subject-offerings/${offeringId}`
+            const offeringResponse = await getSubjectOfferingByIdRaw(
+              offeringId
             );
             offering = extractEntity(offeringResponse);
           } catch {
@@ -826,16 +837,11 @@ const TeacherExamAdd = () => {
 
       try {
         const response =
-          await api.get(
-            "/gradesCriteria",
-            {
-              params: {
-                subjectOfferingId,
-                page: 1,
-                limit: 100,
-              },
-            }
-          );
+          await getGradesCriteriaRaw({
+            subjectOfferingId,
+            page: 1,
+            limit: 100,
+          });
 
         if (!active) return;
 

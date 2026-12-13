@@ -82,3 +82,7 @@ export const fetchActiveAcademicYear =
       );
     }
   };
+
+export const getEnrollmentsRaw = (params) => api.get(ENDPOINT, { params });
+export const getStudentEnrollmentsRaw = (studentId) =>
+  api.get(`${ENDPOINT}/student/${studentId}`);

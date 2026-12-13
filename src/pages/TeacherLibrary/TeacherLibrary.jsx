@@ -46,7 +46,8 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import usePermissions from "@/utils/hooks/usePermissions";
 
-import { api } from "@/APIs/Axios";
+import { getSubjectOfferingByIdRaw } from "@/APIs/school/subjectOfferings";
+import { getMyTeacherProfileRaw } from "@/APIs/school/teachers";
 import nasaqLogo from "@/images/wadq-logo.png";
 import {
   addLibrary,
@@ -475,7 +476,7 @@ const TeacherLibrary = () => {
          * /subjects/teacher/me قد يرجع [] حتى مع وجود Assignment،
          * لذلك لا نعتمد عليه في صلاحية عرض المكتبة.
          */
-        const profileResponse = await api.get("/teachers/me");
+        const profileResponse = await getMyTeacherProfileRaw();
         const teacherProfile = unwrap(profileResponse);
         const teacherId = normalizeId(teacherProfile);
 
@@ -598,7 +599,7 @@ const TeacherLibrary = () => {
         if (uniqueOfferingIdsToHydrate.length > 0) {
           const offeringResponses = await Promise.allSettled(
             uniqueOfferingIdsToHydrate.map((id) =>
-              api.get(`/subject-offerings/${id}`)
+              getSubjectOfferingByIdRaw(id)
             )
           );
 

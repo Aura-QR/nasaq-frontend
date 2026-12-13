@@ -477,3 +477,6 @@ export const deleteGradeLevel =
 export {
   normalizeId as normalizeGradeLevelId,
 };
+
+export const getGradeLevelsRaw = (params) =>
+  api.get("/grade-levels", { params });

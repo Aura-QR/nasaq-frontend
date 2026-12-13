@@ -51,7 +51,18 @@ import Container from "@/components/Container/Container";
 import usePermissions from "@/utils/hooks/usePermissions";
 import useGradingSystem from "@/utils/hooks/useGradingSystem";
 
-import { api } from "@/APIs/Axios";
+import {
+  getAcademicYearsRaw,
+  getActiveAcademicYearRaw,
+} from "@/APIs/school/academicYears";
+import { getGradeLevelsRaw } from "@/APIs/school/gradeLevels";
+import { getLecturesFeasibilityRaw } from "@/APIs/school/lectures";
+import { importSubjectOfferingPlanRaw } from "@/APIs/school/subjectOfferings";
+import { getSubjectsListRaw, getSubjectsRaw } from "@/APIs/school/subjects";
+import {
+  copyTermsFromYearRaw,
+  getTermsByYearRaw,
+} from "@/APIs/school/terms";
 import {
   SLOT_PREFERENCES,
   normalizePreference,
@@ -574,8 +585,7 @@ const TeachingPlanImportDialog = ({
     setter(true);
 
     try {
-      const response = await api.post(
-        "/subject-offerings/import-plan",
+      const response = await importSubjectOfferingPlanRaw(
         {
           termId,
           gradeLevelId,
@@ -1271,9 +1281,7 @@ const SubjectOfferings = () => {
     if (!yearId) return [];
 
     const response =
-      await api.get(
-        `/terms/by-year/${yearId}`
-      );
+      await getTermsByYearRaw(yearId);
 
     return normalizeCollection(
       extractList(response?.data),
@@ -1319,16 +1327,16 @@ const SubjectOfferings = () => {
     try {
       const [yearsResponse, activeResponse, subjectsResponse, gradesResponse] =
         await Promise.all([
-          api.get("/academic-years"),
-          api.get("/academic-years/active").catch(() => null),
+          getAcademicYearsRaw(),
+          getActiveAcademicYearRaw().catch(() => null),
           fetchWithFallback(
             [
-              () => api.get("/subjects/list"),
-              () => api.get("/subjects", { params: { page: 1, limit: 500 } }),
+              () => getSubjectsListRaw(),
+              () => getSubjectsRaw({ page: 1, limit: 500 }),
             ],
             "تعذر تحميل المواد"
           ),
-          api.get("/grade-levels", { params: { page: 1, limit: 500 } }),
+          getGradeLevelsRaw({ page: 1, limit: 500 }),
         ]);
 
       const years = normalizeCollection(
@@ -1499,8 +1507,8 @@ const SubjectOfferings = () => {
         return;
       }
 
-      const response = await api.get("/lectures/feasibility", {
-        params: { termId: selectedTermId },
+      const response = await getLecturesFeasibilityRaw({
+        termId: selectedTermId,
       });
       const payload = unwrap(response?.data);
       const fallbackCapacity = Number(payload?.slotsPerWeek);
@@ -1978,10 +1986,7 @@ const SubjectOfferings = () => {
       if (!targetHasTerms) {
         toast.info("جاري نسخ ترمات السنة السابقة...");
 
-        await api.post(
-          `/terms/copy-from/${selectedYearId}/${source._id}`,
-          {}
-        );
+        await copyTermsFromYearRaw(selectedYearId, source._id);
 
         targetTerms = await fetchTermsForYear(selectedYearId);
 

@@ -9,3 +9,5 @@ export const approveRegisterSheet = async (data) => { try { return (await api.po
 export const reopenRegisterSheet = async (data) => { try { return (await api.post(`${path}/sheet/reopen`, data)).data; } catch (error) { return result(error); } };
 export const fetchClassRegisterReport = async (params) => { try { return (await api.get(`${path}/class-report`, { params })).data; } catch (error) { return result(error); } };
 export const fetchMyRegister = async (params) => { try { return (await api.get(`${path}/me`, { params })).data; } catch (error) { return result(error); } };
+
+export const getMyGradeRegisterRaw = () => api.get(`${path}/me`);

@@ -670,3 +670,11 @@ export const copyLectureSchedule = async (
     );
   }
 };
+
+export const getLecturesRaw = (params) => api.get(ENDPOINT, { params });
+export const getLectureByIdRaw = (lectureId) => api.get(`${ENDPOINT}/${lectureId}`);
+export const getMyTeacherLecturesRaw = () => api.get(`${ENDPOINT}/teacher/me`);
+export const getLecturesFeasibilityRaw = (params) =>
+  api.get(`${ENDPOINT}/feasibility`, { params });
+export const importTeacherAssignmentsRaw = (payload) =>
+  api.post("/teacher-assignments/import", payload);

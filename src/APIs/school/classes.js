@@ -1361,3 +1361,6 @@ export default {
   deleteStudentFromClass,
   fetchMyClasses,
 };
+
+export const getClassesRaw = (params) => api.get(ENDPOINT, { params });
+export const getMyTeacherClassesRaw = () => api.get(`${ENDPOINT}/teacher/me`);

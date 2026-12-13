@@ -42,7 +42,8 @@ import {
   fetchGradesCriteria,
 } from "@/APIs/school/gradesCriteria";
 import { fetchAcademicYears } from "@/APIs/school/academicYears";
-import { api } from "@/APIs/Axios";
+import { getSubjectOfferingsRaw } from "@/APIs/school/subjectOfferings";
+import { getTermsByYearRaw } from "@/APIs/school/terms";
 
 import SchoolIcon from "@mui/icons-material/School";
 import SubjectIcon from "@mui/icons-material/Subject";
@@ -685,9 +686,7 @@ const List = () => {
               academicYears.map(
                 async (year) => {
                   const response =
-                    await api.get(
-                      `/terms/by-year/${year.id}`
-                    );
+                    await getTermsByYearRaw(year.id);
 
                   return {
                     year,
@@ -828,8 +827,9 @@ const List = () => {
     let active = true;
 
     Promise.all([
-      api.get("/subject-offerings", {
-        params: { page: 1, limit: 1000 },
+      getSubjectOfferingsRaw({
+        page: 1,
+        limit: 1000,
       }),
       fetchGradesCriteria({
         page: 1,

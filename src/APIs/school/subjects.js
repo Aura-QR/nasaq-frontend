@@ -418,3 +418,7 @@ export const deleteSubject =
 export {
   normalizeFilters as normalizeSubjectFilters,
 };
+
+export const getSubjectsListRaw = () => api.get("/subjects/list");
+export const getSubjectsRaw = (params) => api.get("/subjects", { params });
+export const getMyTeacherSubjectsRaw = () => api.get("/subjects/teacher/me");

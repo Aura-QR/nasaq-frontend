@@ -20,3 +20,8 @@ export const setLessonLink = (lectureId, date, joinUrl) => ok(() => api.put(`${E
 export const fetchMyRemoteLessons = (date) => ok(() => api.get(`${E}/me/lessons`, { params: date ? { date } : {} }), "تعذر تحميل حصص اليوم");
 export const fetchMyMeetingUrl = () => ok(() => api.get(`${E}/me/meeting-url`), "تعذر تحميل الرابط");
 export const fetchRemoteDayPlan = (date) => ok(() => api.get(`${E}/day-plan`, { params: { date } }), "تعذر تحميل حصص اليوم");
+
+export const getPlatformStatsRaw = (tab, params, signal) => {
+  const endpoint = tab === "remote" ? `${E}/stats` : "/preparation/stats";
+  return api.get(endpoint, { params, signal });
+};

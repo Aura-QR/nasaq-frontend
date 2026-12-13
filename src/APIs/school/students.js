@@ -62,7 +62,7 @@ const normalizeBoolean = (value) =>
  */
 export const normalizeStudentPayload = (
   data = {},
-  { partial = false } = {}
+  { partial = false, includeNationalityCode = false } = {}
 ) => {
   const source = {
     ...data,
@@ -77,8 +77,11 @@ export const normalizeStudentPayload = (
   }
 
   const payload = {};
+  const fields = includeNationalityCode
+    ? [...STUDENT_FIELDS, "nationalityCode"]
+    : STUDENT_FIELDS;
 
-  STUDENT_FIELDS.forEach((field) => {
+  fields.forEach((field) => {
     if (partial && !hasOwn(source, field)) {
       return;
     }
@@ -300,6 +303,7 @@ export const editStudent = async (
         data,
         {
           partial: true,
+          includeNationalityCode: true,
         }
       )
     );

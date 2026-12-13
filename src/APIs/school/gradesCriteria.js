@@ -61,3 +61,5 @@ export const deleteGradesCriteria = async (id) => {
     return fail(err, "تعذر حذف توزيع الدرجات");
   }
 };
+
+export const getGradesCriteriaRaw = (params) => api.get(ENDPOINT, { params });

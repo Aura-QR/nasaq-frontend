@@ -294,3 +294,8 @@ export const deleteAcademicYear = async (id) => {
     );
   }
 };
+
+export const getAcademicYearsRaw = () => api.get(ENDPOINT);
+export const getActiveAcademicYearRaw = () => api.get(`${ENDPOINT}/active`);
+export const cleanupAcademicYearLeftovers = (payload = {}) =>
+  api.post(`${ENDPOINT}/leftovers/cleanup`, payload);

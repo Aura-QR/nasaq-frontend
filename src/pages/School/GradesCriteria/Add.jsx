@@ -28,7 +28,9 @@ import { toast } from "react-toastify";
 import Container from "@/components/Container/Container";
 import Back from "@/components/Back/Back";
 import Input from "@/components/Input/Input";
-import { api } from "@/APIs/Axios";
+import { getAcademicYearsRaw } from "@/APIs/school/academicYears";
+import { getGradeLevelsRaw } from "@/APIs/school/gradeLevels";
+import { getSubjectsListRaw, getSubjectsRaw } from "@/APIs/school/subjects";
 import { fetchSubjectOfferings } from "@/APIs/school/subjectOfferings";
 import { fetchTermsByAcademicYear } from "@/APIs/school/terms";
 import {
@@ -97,11 +99,10 @@ const loadOfferingCatalog = async () => {
    * grading criteria screen only uses endpoints that actually exist.
    */
   const [subjectsRes, gradesRes, yearsRes] = await Promise.all([
-    api
-      .get("/subjects/list")
-      .catch(() => api.get("/subjects", { params: { page: 1, limit: 1000 } })),
-    api.get("/grade-levels", { params: { page: 1, limit: 1000 } }),
-    api.get("/academic-years"),
+    getSubjectsListRaw()
+      .catch(() => getSubjectsRaw({ page: 1, limit: 1000 })),
+    getGradeLevelsRaw({ page: 1, limit: 1000 }),
+    getAcademicYearsRaw(),
   ]);
 
   const subjects = extractList(subjectsRes);

@@ -26,7 +26,7 @@ import {
 
 import {
   clearAuthSession,
-} from "@/APIs/Axios";
+} from "@/shared/auth/session";
 
 import {
   authColors,

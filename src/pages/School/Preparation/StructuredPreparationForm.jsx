@@ -58,13 +58,16 @@ import { toast } from "react-toastify";
 
 import Container from "@/components/Container/Container";
 import PreparationDocumentView from "./PreparationDocumentView";
-import { api } from "@/APIs/Axios";
+import { getCurriculumUnitsRaw } from "@/APIs/school/curriculum";
+import { getLectureByIdRaw } from "@/APIs/school/lectures";
+import { getSubjectOfferingByIdRaw } from "@/APIs/school/subjectOfferings";
 import Loading from "@/components/Loading";
 import usePermissions from "@/utils/hooks/usePermissions";
 import {
   addPreparation,
   addPreparationFiles,
   addPreparationResource,
+  getPreparationByIdRaw,
   deletePreparation,
   deletePreparationResource,
   editPreparation,
@@ -1533,7 +1536,7 @@ const StructuredPreparationForm = ({ mode = "create" }) => {
           // اقرأ detail الخام مباشرة من Axios. صفحة العرض تعتمد على read model
           // الكامل (lesson/resources/digitalContent/review fields)، وبعض helpers
           // القديمة كانت تطبع envelope بشكل مختلف حسب النسخة.
-          const prepHttpResponse = await api.get(`/preparation/${explicitId}`);
+          const prepHttpResponse = await getPreparationByIdRaw(explicitId);
           const prepEnvelope = prepHttpResponse?.data || {};
           if (prepEnvelope?.status === false) {
             toast.error(prepEnvelope?.message || "تعذر تحميل التحضير");
@@ -1574,7 +1577,7 @@ const StructuredPreparationForm = ({ mode = "create" }) => {
 
             const existingId = normalizeId(matching[0]);
             if (existingId) {
-              const prepHttpResponse = await api.get(`/preparation/${existingId}`);
+              const prepHttpResponse = await getPreparationByIdRaw(existingId);
               const prepEnvelope = prepHttpResponse?.data || {};
               if (prepEnvelope?.status !== false) {
                 initialPreparation =
@@ -1722,7 +1725,7 @@ const StructuredPreparationForm = ({ mode = "create" }) => {
         // Use the shared Axios instance directly here so we consume the exact
         // backend envelope visible in DevTools, independent of any lecture API
         // helper normalization/caching version.
-        const lectureHttpResponse = await api.get(`/lectures/${targetLectureId}`);
+        const lectureHttpResponse = await getLectureByIdRaw(targetLectureId);
         if (cancelled) return;
 
         const lectureEnvelope = lectureHttpResponse?.data || {};
@@ -1757,8 +1760,8 @@ const StructuredPreparationForm = ({ mode = "create" }) => {
           );
 
         if (offeringId && !hasSubjectAndGrade(offering)) {
-          const offeringHttpResponse = await api.get(
-            `/subject-offerings/${offeringId}`
+          const offeringHttpResponse = await getSubjectOfferingByIdRaw(
+            offeringId
           );
           if (cancelled) return;
 
@@ -1839,8 +1842,9 @@ const StructuredPreparationForm = ({ mode = "create" }) => {
 
         // Also call curriculum directly with the exact IDs read above so this
         // path cannot be blocked by a stale helper/cache response.
-        const unitsHttpResponse = await api.get("/curriculum/units", {
-          params: { subjectId, gradeLevelId },
+        const unitsHttpResponse = await getCurriculumUnitsRaw({
+          subjectId,
+          gradeLevelId,
         });
         if (cancelled) return;
 

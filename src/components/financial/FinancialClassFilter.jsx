@@ -9,7 +9,7 @@ import {
 } from "react";
 
 import SelectFilter from "@/components/Filters/SelectFilter";
-import { api } from "@/APIs/Axios";
+import { getClassesRaw } from "@/APIs/school/classes";
 import { translateGender } from "@/utils/helpers/translateGender";
 
 const normalizeId = (
@@ -132,20 +132,15 @@ const FinancialClassFilter = ({
 
         try {
           const response =
-            await api.get(
-              "/classes",
-              {
-                params: {
-                  page: 1,
-                  limit: 1000,
-                  ...(academicYearId
-                    ? {
-                        academicYearId,
-                      }
-                    : {}),
-                },
-              }
-            );
+            await getClassesRaw({
+              page: 1,
+              limit: 1000,
+              ...(academicYearId
+                ? {
+                    academicYearId,
+                  }
+                : {}),
+            });
 
           if (!active) {
             return;

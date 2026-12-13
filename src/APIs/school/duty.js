@@ -399,3 +399,6 @@ export const cancelAffectedCovers = async (data, onError) => {
     if (!response.status) onError(response.message);
   }
 };
+
+export const getDutySupervisorsRaw = (params) =>
+  api.get(`${ENDPOINT}/supervisors`, { params });

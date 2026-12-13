@@ -43,7 +43,7 @@ import Popup from "@/components/Popup/Popup";
 import FeasibilityPanel from "./FeasibilityPanel";
 import GenerateTimetablePanel from "./GenerateTimetablePanel";
 
-import { api } from "@/APIs/Axios";
+import { getActiveAcademicYearRaw } from "@/APIs/school/academicYears";
 
 import {
   copyLectureSchedule,
@@ -642,10 +642,7 @@ const List = () => {
           settingsResponse,
         ] = await Promise.all([
           fetchClassesList(),
-          api
-            .get(
-              "/academic-years/active"
-            )
+          getActiveAcademicYearRaw()
             .catch(() => null),
           fetchStages(),
           fetchSchoolSettings().catch(() => null),

@@ -329,3 +329,6 @@ export default {
   fetchSchoolSettings,
   updateSchoolSettings,
 };
+
+export const getSchoolSettingsRaw = () => api.get(ENDPOINT);
+export const patchSchoolSettingsRaw = (payload) => api.patch(ENDPOINT, payload);

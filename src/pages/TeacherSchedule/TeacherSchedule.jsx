@@ -54,7 +54,7 @@ import {
   useSearchParams,
 } from "react-router-dom";
 
-import { api } from "@/APIs/Axios";
+import { getDutySupervisorsRaw } from "@/APIs/school/duty";
 import { fetchLectures } from "@/APIs/school/lectures";
 import { fetchActiveAcademicYear } from "@/APIs/school/academicYears";
 import { isActiveYearRecord } from "@/utils/academicRecordYear";
@@ -781,10 +781,7 @@ const TeacherSchedule = () => {
               force: true,
             }
           ),
-          api
-            .get("/duty/supervisors", {
-              params: { date: todayDate },
-            })
+          getDutySupervisorsRaw({ date: todayDate })
             .catch(() => null),
           fetchActiveAcademicYear({ force: true }),
         ]);

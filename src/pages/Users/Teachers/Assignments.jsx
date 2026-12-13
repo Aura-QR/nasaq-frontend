@@ -47,7 +47,8 @@ import { toast } from "react-toastify";
 
 import Container from "@/components/Container/Container";
 
-import { api } from "@/APIs/Axios";
+import { importTeacherAssignmentsRaw } from "@/APIs/school/lectures";
+import { getTermsByYearRaw } from "@/APIs/school/terms";
 
 import { fetchClassesList } from "@/APIs/school/classes";
 
@@ -1244,8 +1245,7 @@ const AssignmentImportDialog = ({
 
     try {
       const response =
-        await api.post(
-          "/teacher-assignments/import",
+        await importTeacherAssignmentsRaw(
           {
             termId,
             text: text.trim(),
@@ -2110,9 +2110,7 @@ const Assignments = () => {
 
           if (activeYearId) {
             const termsResponse =
-              await api.get(
-                `/terms/by-year/${activeYearId}`
-              );
+              await getTermsByYearRaw(activeYearId);
 
             termOptions =
               normalizeTerms(

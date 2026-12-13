@@ -43,7 +43,8 @@ import Loading from "@/components/Loading";
 import { useGradesCriteria } from "@/utils/hooks/apis/useGradesCriteria";
 import { deleteGradesCriteria } from "@/APIs/school/gradesCriteria";
 import { fetchAcademicYears } from "@/APIs/school/academicYears";
-import { api } from "@/APIs/Axios";
+import { getSubjectsListRaw, getSubjectsRaw } from "@/APIs/school/subjects";
+import { getTermByIdRaw } from "@/APIs/school/terms";
 import usePermissions from "@/utils/hooks/usePermissions";
 
 const normalizeId = (value) => {
@@ -523,18 +524,11 @@ const Profile = () => {
             try {
               const responses =
                 await Promise.allSettled([
-                  api.get(
-                    "/subjects/list"
-                  ),
-                  api.get(
-                    "/subjects",
-                    {
-                      params: {
-                        page: 1,
-                        limit: 1000,
-                      },
-                    }
-                  ),
+                  getSubjectsListRaw(),
+                  getSubjectsRaw({
+                    page: 1,
+                    limit: 1000,
+                  }),
                 ]);
 
               if (!active) {
@@ -587,9 +581,7 @@ const Profile = () => {
           if (termId) {
             try {
               const termResponse =
-                await api.get(
-                  `/terms/${termId}`
-                );
+                await getTermByIdRaw(termId);
 
               if (!active) {
                 return;

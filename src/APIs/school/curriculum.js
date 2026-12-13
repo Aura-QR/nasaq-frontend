@@ -312,3 +312,6 @@ export default {
   updateCurriculumLesson,
   deleteCurriculumLesson,
 };
+
+export const getCurriculumUnitsRaw = (params) =>
+  api.get("/curriculum/units", { params });

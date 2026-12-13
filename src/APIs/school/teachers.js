@@ -1005,3 +1005,6 @@ export {
   normalizeFilters as normalizeTeacherFilters,
   normalizeTeacherPayload,
 };
+
+export const getTeachersRaw = (params) => api.get("/teachers", { params });
+export const getMyTeacherProfileRaw = () => api.get("/teachers/me");

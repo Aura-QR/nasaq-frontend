@@ -41,7 +41,12 @@ import usePermissions from "@/utils/hooks/usePermissions";
 import { usePreparations } from "@/utils/hooks/apis/usePreparations";
 import useDebounce from "@/utils/hooks/useDebounce";
 
-import { api } from "@/APIs/Axios";
+import { getActiveAcademicYearRaw } from "@/APIs/school/academicYears";
+import { getClassesRaw } from "@/APIs/school/classes";
+import { getLecturesRaw } from "@/APIs/school/lectures";
+import { getSubjectOfferingsRaw } from "@/APIs/school/subjectOfferings";
+import { getTeachersRaw } from "@/APIs/school/teachers";
+import { getTermsByYearRaw } from "@/APIs/school/terms";
 import {
   deletePreparation,
 } from "@/APIs/school/preparation";
@@ -904,17 +909,12 @@ const getSubjectOptionLabel = (
 };
 
 const fetchFilterList = async (
-  endpoint
+  fetcher
 ) => {
   try {
-    const response = await api.get(
-      endpoint,
-      {
-        params: {
-          limit: 500,
-        },
-      }
-    );
+    const response = await fetcher({
+      limit: 500,
+    });
 
     return getResponseList(response);
   } catch {
@@ -1313,22 +1313,19 @@ const List = () => {
           ] = await Promise.all([
             canSearchTeachers
               ? fetchFilterList(
-                  "/teachers"
+                  getTeachersRaw
                 )
               : Promise.resolve([]),
             fetchFilterList(
-              "/classes"
+              getClassesRaw
             ),
-            api
-              .get(
-                "/academic-years/active"
-              )
+            getActiveAcademicYearRaw()
               .catch(() => null),
             fetchFilterList(
-              "/subject-offerings"
+              getSubjectOfferingsRaw
             ),
             fetchFilterList(
-              "/lectures"
+              getLecturesRaw
             ),
           ]);
 
@@ -1349,9 +1346,7 @@ const List = () => {
           ) {
             try {
               const termsResponse =
-                await api.get(
-                  `/terms/by-year/${activeAcademicYearId}`
-                );
+                await getTermsByYearRaw(activeAcademicYearId);
 
               terms =
                 getResponseList(

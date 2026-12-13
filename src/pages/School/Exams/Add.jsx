@@ -48,7 +48,11 @@ import {
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
-import { api } from "@/APIs/Axios";
+import { getMyTeacherClassesRaw } from "@/APIs/school/classes";
+import { getGradesCriteriaRaw } from "@/APIs/school/gradesCriteria";
+import { getSubjectOfferingByIdRaw } from "@/APIs/school/subjectOfferings";
+import { getMyTeacherSubjectsRaw } from "@/APIs/school/subjects";
+import { getMyTeacherProfileRaw } from "@/APIs/school/teachers";
 import {
   addExam,
   editExam,
@@ -435,9 +439,9 @@ const TeacherExamAdd = () => {
     try {
       const [profileResult, classesResult, subjectsResult] =
         await Promise.allSettled([
-          api.get("/teachers/me"),
-          api.get("/classes/teacher/me"),
-          api.get("/subjects/teacher/me"),
+          getMyTeacherProfileRaw(),
+          getMyTeacherClassesRaw(),
+          getMyTeacherSubjectsRaw(),
         ]);
 
       const profile =
@@ -521,7 +525,7 @@ const TeacherExamAdd = () => {
 
       if (uniquePendingIds.length) {
         const responses = await Promise.allSettled(
-          uniquePendingIds.map((id) => api.get(`/subject-offerings/${id}`))
+          uniquePendingIds.map((id) => getSubjectOfferingByIdRaw(id))
         );
 
         responses.forEach((result) => {
@@ -601,8 +605,8 @@ const TeacherExamAdd = () => {
 
         if (!offering && offeringId) {
           try {
-            const offeringResponse = await api.get(
-              `/subject-offerings/${offeringId}`
+            const offeringResponse = await getSubjectOfferingByIdRaw(
+              offeringId
             );
             offering = extractEntity(offeringResponse);
           } catch {
@@ -742,16 +746,11 @@ const TeacherExamAdd = () => {
 
       try {
         const response =
-          await api.get(
-            "/gradesCriteria",
-            {
-              params: {
-                subjectOfferingId,
-                page: 1,
-                limit: 100,
-              },
-            }
-          );
+          await getGradesCriteriaRaw({
+            subjectOfferingId,
+            page: 1,
+            limit: 100,
+          });
 
         if (!active) return;
 

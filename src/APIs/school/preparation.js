@@ -739,3 +739,7 @@ export default {
   deletePreparationResource,
   fetchPreparationStudentView,
 };
+
+export { API_BASE_URL } from "../Axios";
+export const getPreparationByIdRaw = (preparationId) =>
+  api.get(`${ENDPOINT}/${preparationId}`);

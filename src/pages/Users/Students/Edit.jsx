@@ -33,7 +33,7 @@ import { isSaudiStudent } from "@/APIs/school/residencyDocuments";
 
 import { editStudent } from "@/APIs/users/students";
 
-import { api } from "@/APIs/Axios";
+import { getStudentEnrollmentsRaw } from "@/APIs/school/enrollments";
 
 import { getChangedValues } from "@/utils/helpers/getChangedValues";
 import {
@@ -55,9 +55,7 @@ const fetchStudentEnrollmentHistory =
     }
 
     try {
-      const response = await api.get(
-        `/enrollments/student/${studentId}`
-      );
+      const response = await getStudentEnrollmentsRaw(studentId);
 
       return response.data;
     } catch (error) {

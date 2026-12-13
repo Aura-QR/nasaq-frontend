@@ -47,11 +47,11 @@ import {
 } from "react-router-dom";
 
 import { toast } from "react-toastify";
-import { api } from "@/APIs/Axios";
 
 import Container from "@/components/Container/Container";
 
 import {
+  cleanupAcademicYearLeftovers,
   deleteAcademicYear,
   fetchAcademicYears,
 } from "@/APIs/school/academicYears";
@@ -428,7 +428,7 @@ const AcademicYearsList =
     const handleCleanupLeftovers = async () => {
       setCleanupLoading(true);
       try {
-        const preview = (await api.post("/academic-years/leftovers/cleanup", {}))?.data;
+        const preview = (await cleanupAcademicYearLeftovers({}))?.data;
         if (preview?.status === false) { toast.error(preview.message || "تعذر معاينة البقايا"); return; }
         const details = preview?.data ?? preview;
         const counts = details?.wouldRemove ?? {};
@@ -436,7 +436,7 @@ const AcademicYearsList =
         const kept = Array.isArray(details?.kept) ? details.kept.join("\n") : "";
         const confirmed = window.confirm(`معاينة تنظيف بقايا السنوات المحذوفة (لم تُحذف أي بيانات بعد):\n${summary || "لا توجد عناصر معروضة للإزالة"}\n${kept ? `عناصر سيتم الاحتفاظ بها:\n${kept}\n` : ""}\nهل تريد تأكيد التنظيف نهائيًا؟`);
         if (!confirmed) return;
-        const done = (await api.post("/academic-years/leftovers/cleanup", { commit: true }))?.data;
+        const done = (await cleanupAcademicYearLeftovers({ commit: true }))?.data;
         if (done?.status === false) { toast.error(done.message || "تعذر تنفيذ التنظيف"); return; }
         toast.success(done?.message || "تم تنظيف بقايا السنوات المحذوفة");
         await loadYears({ force: true });

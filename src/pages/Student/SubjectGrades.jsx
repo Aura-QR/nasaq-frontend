@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api } from "@/APIs/Axios";
+import { getMyGradeRegisterRaw } from "@/APIs/school/gradeRegister";
 import useGradingSystem from "@/utils/hooks/useGradingSystem";
 import { useMemo } from "react";
 
@@ -186,7 +186,7 @@ const SubjectGrades = () => {
   const [register, setRegister] = useState(null);
   const [registerError, setRegisterError] = useState("");
   useEffect(() => { if (gradingSystem !== "ministry") return; let active = true;
-    api.get("/grade-register/me").then(({data})=>{if(active) setRegister(data?.data ?? data);}).catch(error=>{if(active) setRegisterError(error?.response?.data?.message || "تعذر تحميل السجل السنوي");});
+    getMyGradeRegisterRaw().then(({data})=>{if(active) setRegister(data?.data ?? data);}).catch(error=>{if(active) setRegisterError(error?.response?.data?.message || "تعذر تحميل السجل السنوي");});
     return ()=>{active=false;};
   }, [gradingSystem]);
 

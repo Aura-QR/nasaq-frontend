@@ -29,7 +29,7 @@ import {
 } from "@/APIs/school/library";
 import {
   API_BASE_URL,
-} from "@/APIs/Axios";
+} from "@/APIs/school/preparation";
 
 const normalizeId = (value) => {
   if (value && typeof value === "object") {

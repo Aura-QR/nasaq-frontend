@@ -46,7 +46,7 @@ import {
 
 import {
   resetSessionGuard,
-} from "@/APIs/Axios";
+} from "@/APIs/auth/login";
 
 import AuthLayout, {
   AuthField,

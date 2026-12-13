@@ -66,7 +66,10 @@ import {
   fetchTeacherProjects,
 } from "@/APIs/school/projects";
 
-import { api } from "@/APIs/Axios";
+import { getMyTeacherClassesRaw } from "@/APIs/school/classes";
+import { getSubjectOfferingByIdRaw } from "@/APIs/school/subjectOfferings";
+import { getMyTeacherSubjectsRaw } from "@/APIs/school/subjects";
+import { getMyTeacherProfileRaw } from "@/APIs/school/teachers";
 import {
   fetchTeacherAssignments,
 } from "@/APIs/school/lectures";
@@ -482,9 +485,7 @@ const hydrateOfferingCandidates = async (candidates = []) => {
     const responses = await Promise.allSettled(
       Array.from(pendingIds).map(
         (id) =>
-          api.get(
-            `/subject-offerings/${id}`
-          )
+          getSubjectOfferingByIdRaw(id)
       )
     );
 
@@ -762,9 +763,7 @@ const TeacherProjects = () => {
          * الـ SubjectOffering الحقيقي.
          */
         const profileResponse =
-          await api.get(
-            "/teachers/me"
-          );
+          await getMyTeacherProfileRaw();
 
         const teacherProfile =
           extractEntity(
@@ -795,13 +794,9 @@ const TeacherProjects = () => {
               limit: 500,
             }),
 
-            api.get(
-              "/classes/teacher/me"
-            ),
+            getMyTeacherClassesRaw(),
 
-            api.get(
-              "/subjects/teacher/me"
-            ),
+            getMyTeacherSubjectsRaw(),
 
             fetchTeacherAssignments(
               {

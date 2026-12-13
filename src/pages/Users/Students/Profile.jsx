@@ -67,7 +67,7 @@ import {
 import { fetchAcademicYears } from "@/APIs/school/academicYears";
 import { getSchoolClasses } from "@/APIs/school/classes";
 
-import { api } from "@/APIs/Axios";
+import { getStudentEnrollmentsRaw } from "@/APIs/school/enrollments";
 
 import { formatDate } from "@/utils/helpers/dateUtils";
 import { useStudent } from "@/utils/hooks/apis/useStudent";
@@ -99,9 +99,7 @@ const fetchStudentEnrollmentHistory =
     }
 
     try {
-      const response = await api.get(
-        `/enrollments/student/${studentId}`
-      );
+      const response = await getStudentEnrollmentsRaw(studentId);
 
       return response.data;
     } catch (error) {

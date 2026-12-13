@@ -276,3 +276,8 @@ export default {
   copyTerms,
   copyTermsFromPreviousYear,
 };
+
+export const getTermsByYearRaw = (yearId) => api.get(`${ENDPOINT}/by-year/${yearId}`);
+export const getTermByIdRaw = (termId) => api.get(`${ENDPOINT}/${termId}`);
+export const copyTermsFromYearRaw = (targetYearId, sourceYearId) =>
+  api.post(`${ENDPOINT}/copy-from/${targetYearId}/${sourceYearId}`, {});

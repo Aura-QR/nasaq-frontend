@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { Alert, Button, MenuItem, Paper, Stack, TextField, Typography } from "@mui/material";
-import { api } from "@/APIs/Axios";
+import {
+  getSchoolSettingsRaw,
+  patchSchoolSettingsRaw,
+} from "@/APIs/school/schoolSettings";
 
 export default function GradingSystemSetting({ canEdit = false }) {
   const [value, setValue] = useState("flexible");
@@ -8,14 +11,14 @@ export default function GradingSystemSetting({ canEdit = false }) {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
-  useEffect(() => { let active = true; api.get("/schools/me/settings").then(({ data }) => {
+  useEffect(() => { let active = true; getSchoolSettingsRaw().then(({ data }) => {
     const settings = data?.data?.settings || data?.data || data?.settings || data;
     if (active) { const system = settings?.gradingSystem === "ministry" ? "ministry" : "flexible"; setValue(system); setOriginal(system); }
   }).catch((e) => { if (active) setMessage(e?.response?.data?.message || "تعذر قراءة إعدادات نظام الدرجات"); }).finally(() => { if (active) setLoading(false); }); return () => { active = false; }; }, []);
   const save = async () => {
     if (!window.confirm("تغيير نظام الدرجات مسموح فقط قبل رصد درجات في العام الدراسي الحالي. هل تريد المتابعة؟")) return;
     setBusy(true); setMessage("");
-    try { await api.patch("/schools/me/settings", { gradingSystem: value }); setOriginal(value); setMessage("تم تحديث نظام الدرجات بنجاح. حدّث الصفحة لتطبيق إعدادات القوائم."); }
+    try { await patchSchoolSettingsRaw({ gradingSystem: value }); setOriginal(value); setMessage("تم تحديث نظام الدرجات بنجاح. حدّث الصفحة لتطبيق إعدادات القوائم."); }
     catch(e) { setMessage(e?.response?.data?.message || "تعذر تحديث نظام الدرجات"); }
     finally { setBusy(false); }
   };

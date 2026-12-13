@@ -437,3 +437,9 @@ export default {
   copySubjectOfferingsFromYear,
   buildSubjectOfferingPayload,
 };
+
+export const getSubjectOfferingsRaw = (params) => api.get(ENDPOINT, { params });
+export const getSubjectOfferingByIdRaw = (offeringId) =>
+  api.get(`${ENDPOINT}/${offeringId}`);
+export const importSubjectOfferingPlanRaw = (payload) =>
+  api.post(`${ENDPOINT}/import-plan`, payload);

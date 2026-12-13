@@ -32,7 +32,12 @@ import { toast } from "react-toastify";
 
 import Container from "@/components/Container/Container";
 
-import { api } from "@/APIs/Axios";
+import {
+  getAcademicYearsRaw,
+  getActiveAcademicYearRaw,
+} from "@/APIs/school/academicYears";
+import { getTeachersRaw } from "@/APIs/school/teachers";
+import { getTermsByYearRaw } from "@/APIs/school/terms";
 import {
   clearTeacherConstraint,
   fetchTeacherConstraints,
@@ -159,9 +164,9 @@ const TeacherConstraints = () => {
     try {
       const [yearsResponse, activeResponse, teachersResponse] =
         await Promise.all([
-          api.get("/academic-years"),
-          api.get("/academic-years/active").catch(() => null),
-          api.get("/teachers", { params: { page: 1, limit: 500 } }),
+          getAcademicYearsRaw(),
+          getActiveAcademicYearRaw().catch(() => null),
+          getTeachersRaw({ page: 1, limit: 500 }),
         ]);
 
       const loadedYears = extractList(yearsResponse?.data).map((item) => ({
@@ -210,7 +215,7 @@ const TeacherConstraints = () => {
 
     (async () => {
       try {
-        const response = await api.get(`/terms/by-year/${selectedYearId}`);
+        const response = await getTermsByYearRaw(selectedYearId);
         if (cancelled) return;
 
         const loaded = extractList(response?.data)
