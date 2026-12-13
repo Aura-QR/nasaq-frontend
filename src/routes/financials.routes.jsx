@@ -1,43 +1,44 @@
+import { lazy } from "react";
 import { Route } from "react-router-dom";
 import { RequireAuth } from "react-auth-kit";
 import RequirePermission from "@/components/RequirePermission";
 
-import FeeConfigs_List from "@/pages/Financials/FeeConfigs/List";
-import FeeConfigs_Add from "@/pages/Financials/FeeConfigs/Add";
-import FeeConfigs_Edit from "@/pages/Financials/FeeConfigs/Edit";
+const FeeConfigs_List = lazy(() => import("@/pages/Financials/FeeConfigs/List"));
+const FeeConfigs_Add = lazy(() => import("@/pages/Financials/FeeConfigs/Add"));
+const FeeConfigs_Edit = lazy(() => import("@/pages/Financials/FeeConfigs/Edit"));
 
-import InstallmentPlans_List from "@/pages/Financials/InstallmentPlans/List";
-import InstallmentPlans_Add from "@/pages/Financials/InstallmentPlans/Add";
-import InstallmentPlans_Edit from "@/pages/Financials/InstallmentPlans/Edit";
+const InstallmentPlans_List = lazy(() => import("@/pages/Financials/InstallmentPlans/List"));
+const InstallmentPlans_Add = lazy(() => import("@/pages/Financials/InstallmentPlans/Add"));
+const InstallmentPlans_Edit = lazy(() => import("@/pages/Financials/InstallmentPlans/Edit"));
 
-import FinancialRecords_List from "@/pages/Financials/StudentsFees/List";
-import FinancialRecords_Profile from "@/pages/Financials/StudentsFees/Profile";
-import AllFinancialRecords_List from "@/pages/Financials/AllRecords/List";
-import StudentFinancialMyRecord from "@/pages/Student/Financials/MyRecord";
-import StudentFinancialMySummary from "@/pages/Student/Financials/MySummary";
+const FinancialRecords_List = lazy(() => import("@/pages/Financials/StudentsFees/List"));
+const FinancialRecords_Profile = lazy(() => import("@/pages/Financials/StudentsFees/Profile"));
+const AllFinancialRecords_List = lazy(() => import("@/pages/Financials/AllRecords/List"));
+const StudentFinancialMyRecord = lazy(() => import("@/pages/Student/Financials/MyRecord"));
+const StudentFinancialMySummary = lazy(() => import("@/pages/Student/Financials/MySummary"));
 
-import Discounts_List from "@/pages/Financials/Discounts/List";
-import Discounts_Add from "@/pages/Financials/Discounts/Add";
-import Discounts_Edit from "@/pages/Financials/Discounts/Edit";
-import Discounts_BulkApply from "@/pages/Financials/Discounts/BulkApply";
-import FeeItems_List from "@/pages/Financials/FeeItems/List";
+const Discounts_List = lazy(() => import("@/pages/Financials/Discounts/List"));
+const Discounts_Add = lazy(() => import("@/pages/Financials/Discounts/Add"));
+const Discounts_Edit = lazy(() => import("@/pages/Financials/Discounts/Edit"));
+const Discounts_BulkApply = lazy(() => import("@/pages/Financials/Discounts/BulkApply"));
+const FeeItems_List = lazy(() => import("@/pages/Financials/FeeItems/List"));
 
-import AdditionalFees_List from "@/pages/Financials/AdditionalFees/List";
-import AdditionalFees_Add from "@/pages/Financials/AdditionalFees/Add";
+const AdditionalFees_List = lazy(() => import("@/pages/Financials/AdditionalFees/List"));
+const AdditionalFees_Add = lazy(() => import("@/pages/Financials/AdditionalFees/Add"));
 
-import Bus_List from "@/pages/Financials/Bus/List";
-import Bus_Profile from "@/pages/Financials/Bus/Profile";
-import BusPlans_List from "@/pages/Financials/BusPlans/List";
-import BusPlans_Add from "@/pages/Financials/BusPlans/Add";
-import BusPlans_Edit from "@/pages/Financials/BusPlans/Edit";
+const Bus_List = lazy(() => import("@/pages/Financials/Bus/List"));
+const Bus_Profile = lazy(() => import("@/pages/Financials/Bus/Profile"));
+const BusPlans_List = lazy(() => import("@/pages/Financials/BusPlans/List"));
+const BusPlans_Add = lazy(() => import("@/pages/Financials/BusPlans/Add"));
+const BusPlans_Edit = lazy(() => import("@/pages/Financials/BusPlans/Edit"));
 
-import ModuleTrips_List from "@/pages/Financials/Trips/ModuleList";
-import ModuleTrips_Add from "@/pages/Financials/Trips/ModuleAdd";
-import ModuleTrips_Edit from "@/pages/Financials/Trips/ModuleEdit";
-import ModuleTrips_Profile from "@/pages/Financials/Trips/ModuleProfile";
-import Trips_List from "@/pages/Financials/Trips/List";
-import Trips_Add from "@/pages/Financials/Trips/Add";
-import Trips_Profile from "@/pages/Financials/Trips/Profile";
+const ModuleTrips_List = lazy(() => import("@/pages/Financials/Trips/ModuleList"));
+const ModuleTrips_Add = lazy(() => import("@/pages/Financials/Trips/ModuleAdd"));
+const ModuleTrips_Edit = lazy(() => import("@/pages/Financials/Trips/ModuleEdit"));
+const ModuleTrips_Profile = lazy(() => import("@/pages/Financials/Trips/ModuleProfile"));
+const Trips_List = lazy(() => import("@/pages/Financials/Trips/List"));
+const Trips_Add = lazy(() => import("@/pages/Financials/Trips/Add"));
+const Trips_Profile = lazy(() => import("@/pages/Financials/Trips/Profile"));
 
 export const financialsRoutes = (
   <>

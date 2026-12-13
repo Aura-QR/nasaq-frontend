@@ -1,11 +1,12 @@
+import { lazy } from "react";
 import {
   Route,
 } from "react-router-dom";
 
-import AcademicYearsList from "@/pages/AcademicYears/List";
-import AcademicYearAdd from "@/pages/AcademicYears/Add";
-import AcademicYearDetails from "@/pages/AcademicYears/Details";
-import AcademicYearPromotion from "@/pages/AcademicYears/Promotion";
+const AcademicYearsList = lazy(() => import("@/pages/AcademicYears/List"));
+const AcademicYearAdd = lazy(() => import("@/pages/AcademicYears/Add"));
+const AcademicYearDetails = lazy(() => import("@/pages/AcademicYears/Details"));
+const AcademicYearPromotion = lazy(() => import("@/pages/AcademicYears/Promotion"));
 
 import RoleRoute from "@/shared/guards/RoleRoute";
 

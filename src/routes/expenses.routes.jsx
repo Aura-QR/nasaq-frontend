@@ -1,14 +1,15 @@
+import { lazy } from "react";
 import { Route } from "react-router-dom";
 import { RequireAuth } from "react-auth-kit";
 import RequirePermission from "@/components/RequirePermission";
 
-import ExpenseCategories_List from "@/pages/Expenses/Categories/List";
-import ExpenseCategories_Add from "@/pages/Expenses/Categories/Add";
-import ExpenseCategories_Edit from "@/pages/Expenses/Categories/Edit";
+const ExpenseCategories_List = lazy(() => import("@/pages/Expenses/Categories/List"));
+const ExpenseCategories_Add = lazy(() => import("@/pages/Expenses/Categories/Add"));
+const ExpenseCategories_Edit = lazy(() => import("@/pages/Expenses/Categories/Edit"));
 
-import Expenses_List from "@/pages/Expenses/List";
-import Expenses_Add from "@/pages/Expenses/Add";
-import Expenses_Edit from "@/pages/Expenses/Edit";
+const Expenses_List = lazy(() => import("@/pages/Expenses/List"));
+const Expenses_Add = lazy(() => import("@/pages/Expenses/Add"));
+const Expenses_Edit = lazy(() => import("@/pages/Expenses/Edit"));
 
 export const expensesRoutes = (
   <>

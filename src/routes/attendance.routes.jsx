@@ -1,10 +1,11 @@
+import { lazy } from "react";
 import { Route } from "react-router-dom";
 import { RequireAuth } from "react-auth-kit";
 
 // Attendance Components
-import Attendance_List from "../pages/School/Attendance/List";
-import Attendance_Add from "../pages/School/Attendance/Add";
-import Attendance_Edit from "../pages/School/Attendance/Edit";
+const Attendance_List = lazy(() => import("../pages/School/Attendance/List"));
+const Attendance_Add = lazy(() => import("../pages/School/Attendance/Add"));
+const Attendance_Edit = lazy(() => import("../pages/School/Attendance/Edit"));
 import RequirePermission from "@/components/RequirePermission";
 
 export const attendanceRoutes = (

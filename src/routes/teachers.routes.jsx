@@ -1,13 +1,14 @@
+import { lazy } from "react";
 import { Route } from "react-router-dom";
 import { RequireAuth } from "react-auth-kit";
 
 // Teachers Components
-import Teachers_List from "../pages/Users/Teachers/List";
-import Teachers_Profile from "../pages/Users/Teachers/Profile";
-import Teachers_Add from "../pages/Users/Teachers/Add";
-import Teachers_Edit from "../pages/Users/Teachers/Edit";
-import Teachers_Schedule from "../pages/Users/Teachers/Schedule";
-import Teachers_Assignments from "../pages/Users/Teachers/Assignments";
+const Teachers_List = lazy(() => import("../pages/Users/Teachers/List"));
+const Teachers_Profile = lazy(() => import("../pages/Users/Teachers/Profile"));
+const Teachers_Add = lazy(() => import("../pages/Users/Teachers/Add"));
+const Teachers_Edit = lazy(() => import("../pages/Users/Teachers/Edit"));
+const Teachers_Schedule = lazy(() => import("../pages/Users/Teachers/Schedule"));
+const Teachers_Assignments = lazy(() => import("../pages/Users/Teachers/Assignments"));
 
 import RequirePermission from "@/components/RequirePermission";
 

@@ -1,8 +1,9 @@
+import { lazy } from "react";
 import {
   Route,
 } from "react-router-dom";
 
-import GradeLevelsList from "@/pages/GradeLevels/List";
+const GradeLevelsList = lazy(() => import("@/pages/GradeLevels/List"));
 
 export const gradeLevelsRoutes = (
   <Route

@@ -1,6 +1,7 @@
+import { lazy } from "react";
 import { RequireAuth } from "react-auth-kit";
-import GradeRegister from "@/pages/GradeRegister/GradeRegister";
-import ClassRecord from "@/pages/ClassRecord/ClassRecord";
+const GradeRegister = lazy(() => import("@/pages/GradeRegister/GradeRegister"));
+const ClassRecord = lazy(() => import("@/pages/ClassRecord/ClassRecord"));
 import {
   Route,
 } from "react-router-dom";

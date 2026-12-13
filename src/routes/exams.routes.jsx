@@ -1,11 +1,12 @@
+import { lazy } from "react";
 import { Route } from "react-router-dom";
 import { RequireAuth } from "react-auth-kit";
 
 // Grades Criteria Components
-import Exams_List from "@/pages/School/Exams/List";
-import Exams_Profile from "@/pages/School/Exams/Profile";
-import Exams_Add from "@/pages/School/Exams/Add";
-import Exams_Edit from "@/pages/School/Exams/Edit";
+const Exams_List = lazy(() => import("@/pages/School/Exams/List"));
+const Exams_Profile = lazy(() => import("@/pages/School/Exams/Profile"));
+const Exams_Add = lazy(() => import("@/pages/School/Exams/Add"));
+const Exams_Edit = lazy(() => import("@/pages/School/Exams/Edit"));
 import RequirePermission from "@/components/RequirePermission";
 
 export const examsRoutes = (
