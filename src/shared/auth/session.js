@@ -49,6 +49,32 @@ export const getStoredSchoolId =
     getStoredUser()?.schoolId ||
     "";
 
+export const getStoredPermissionsRaw = () => {
+  try {
+    const raw = localStorage.getItem("permissions");
+    if (!raw) return null;
+    try {
+      return JSON.parse(raw);
+    } catch {
+      const trimmed = raw.trim();
+      return trimmed ? [trimmed] : null;
+    }
+  } catch {
+    return null;
+  }
+};
+
+export const getStoredPermissions = () => {
+  const raw = getStoredPermissionsRaw();
+  if (Array.isArray(raw)) {
+    return raw.map((permission) => String(permission || "").trim()).filter(Boolean);
+  }
+  if (typeof raw === "string" && raw.trim()) {
+    return [raw.trim()];
+  }
+  return [];
+};
+
 export const persistSessionMeta = ({
   user,
   role,

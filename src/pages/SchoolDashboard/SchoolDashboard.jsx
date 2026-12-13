@@ -50,6 +50,10 @@ import {
 import Container from "@/components/Container/Container";
 import { fetchSchoolDashboard } from "@/APIs/dashboard";
 import { formatMoney } from "@/utils/financial/financialUtils";
+import {
+  matchModulePermission,
+  normalizePermissions as normalizeSharedPermissions,
+} from "@/shared/auth/permissions";
 
 const COLORS = {
   navyDark: "var(--color-navy-dark, #1b3d61)",
@@ -127,49 +131,16 @@ const roleTitle = (role) => {
   return "لوحة مالك المدرسة";
 };
 
-const OPERATION_ALIASES = {
-  read: ["read", "view"],
-  add: ["add", "create"],
-  edit: ["edit", "update"],
-  delete: ["delete", "remove"],
-};
-
 const normalizePermissions = (permissions = []) =>
-  Array.isArray(permissions)
-    ? permissions
-        .map((permission) =>
-          String(permission || "")
-            .trim()
-            .replace(/^school\./, "")
-        )
-        .filter(Boolean)
-    : [];
-
-const hasPermission = (
-  permissions,
-  module,
-  operation = "read"
-) => {
-  if (
-    permissions.includes("*") ||
-    permissions.includes("school.*")
-  ) {
-    return true;
-  }
-
-  if (
-    permissions.includes(`${module}.manage`)
-  ) {
-    return true;
-  }
-
-  const aliases =
-    OPERATION_ALIASES[operation] || [operation];
-
-  return aliases.some((alias) =>
-    permissions.includes(`${module}.${alias}`)
+  normalizeSharedPermissions(permissions).map((permission) =>
+    permission.replace(/^school\./, "")
   );
-};
+
+const hasPermission = (permissions, module, operation = "read") =>
+  matchModulePermission(permissions, module, operation, {
+    allowManage: true,
+    allowExtendedAliases: true,
+  });
 
 const StatCard = ({
   label,

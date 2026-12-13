@@ -7,6 +7,8 @@ import { createRequire } from 'node:module';
 import { transformSync } from 'esbuild';
 import { matchRoutes } from 'react-router-dom';
 import { teacherPreparationRedirect } from '../src/shared/navigation/preparationRoutes.js';
+import * as sharedPermissions from '../src/shared/auth/permissions.js';
+import * as sharedRoles from '../src/shared/auth/roles.js';
 
 const require = createRequire(import.meta.url);
 const guardSource = readFileSync(new URL('../src/shared/guards/ModuleAccessRoute.jsx', import.meta.url), 'utf8');
@@ -19,7 +21,9 @@ function guard(role, module, pathname, permissions = [], extraLocation = {}) {
       if (name === 'react-router-dom') return { Navigate: 'Navigate', Outlet: 'Outlet',
         useLocation: () => ({ pathname, search: '', hash: '', ...extraLocation }) };
       if (name === 'react-auth-kit') return { useAuthUser: () => () => ({ role, permissions }) };
-      if (name === '@/shared/auth/permissions') return { getStoredPermissions: () => [] };
+      if (name === '@/shared/auth/permissions') return sharedPermissions;
+      if (name === '@/shared/auth/roles') return sharedRoles;
+      if (name === '@/shared/auth/session') return { getStoredRole: () => '', getStoredPermissions: () => [] };
       if (name === '@/shared/navigation/preparationRoutes') return { teacherPreparationRedirect };
       return require(name);
     } });
