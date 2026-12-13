@@ -1,10 +1,11 @@
+import { lazy } from "react";
 import { Route } from "react-router-dom";
 import { RequireAuth } from "react-auth-kit";
 
 // Lectures Components
-import Lectures_List from "../pages/School/Lectures/List";
-import Lectures_Add from "../pages/School/Lectures/Add";
-import Lectures_Edit from "../pages/School/Lectures/Edit";
+const Lectures_List = lazy(() => import("../pages/School/Lectures/List"));
+const Lectures_Add = lazy(() => import("../pages/School/Lectures/Add"));
+const Lectures_Edit = lazy(() => import("../pages/School/Lectures/Edit"));
 import RequirePermission from "@/components/RequirePermission";
 
 export const lecturesRoutes = (

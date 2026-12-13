@@ -1,11 +1,12 @@
+import { lazy } from "react";
 import { Route } from "react-router-dom";
 import { RequireAuth } from "react-auth-kit";
 
-import Classes_List from "../pages/School/Classes/List";
-import Classes_Add from "../pages/School/Classes/Add";
-import Classes_Edit from "../pages/School/Classes/Edit";
-import Classes_Profile from "../pages/School/Classes/Profile";
-import Classes_Schedule from "../pages/School/Classes/Schedule";
+const Classes_List = lazy(() => import("../pages/School/Classes/List"));
+const Classes_Add = lazy(() => import("../pages/School/Classes/Add"));
+const Classes_Edit = lazy(() => import("../pages/School/Classes/Edit"));
+const Classes_Profile = lazy(() => import("../pages/School/Classes/Profile"));
+const Classes_Schedule = lazy(() => import("../pages/School/Classes/Schedule"));
 import RequirePermission from "@/components/RequirePermission";
 
 export const classesRoutes = (

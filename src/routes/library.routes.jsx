@@ -1,8 +1,9 @@
+import { lazy } from "react";
 import { Route } from "react-router-dom";
 import { RequireAuth } from "react-auth-kit";
 
 // Library Components
-import Library_List from "../pages/School/Library/List";
+const Library_List = lazy(() => import("../pages/School/Library/List"));
 import RequirePermission from "@/components/RequirePermission";
 
 export const libraryRoutes = (

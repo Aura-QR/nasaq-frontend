@@ -1,3 +1,4 @@
+import { Suspense, lazy } from "react";
 import usePermissions from "@/utils/hooks/usePermissions";
 import {
   Navigate,
@@ -6,89 +7,91 @@ import {
   useLocation,
 } from "react-router-dom";
 
+import Loading from "@/components/Loading";
+
 // =========================
 // Public Pages
 // =========================
-import Home from "@/pages/Home/Home";
-import Login from "@/pages/Login/Login";
-import ForgotPassword from "@/pages/ForgotPassword/ForgotPassword";
-import Register from "@/pages/Register/Register";
-import Onboarding from "@/pages/Onboarding/Onboarding";
-import NoAccess from "@/pages/Others/NoAccess";
-import QuickPrepPrivacy from "@/pages/Privacy/QuickPrepPrivacy";
-import AppPrivacy from "@/pages/Privacy/AppPrivacy";
-import AccountDeletion from "@/pages/Privacy/AccountDeletion";
+const Home = lazy(() => import("@/pages/Home/Home"));
+const Login = lazy(() => import("@/pages/Login/Login"));
+const ForgotPassword = lazy(() => import("@/pages/ForgotPassword/ForgotPassword"));
+const Register = lazy(() => import("@/pages/Register/Register"));
+const Onboarding = lazy(() => import("@/pages/Onboarding/Onboarding"));
+const NoAccess = lazy(() => import("@/pages/Others/NoAccess"));
+const QuickPrepPrivacy = lazy(() => import("@/pages/Privacy/QuickPrepPrivacy"));
+const AppPrivacy = lazy(() => import("@/pages/Privacy/AppPrivacy"));
+const AccountDeletion = lazy(() => import("@/pages/Privacy/AccountDeletion"));
 
 // =========================
 // Teacher Pages
 // =========================
-import TeacherDashboard from "@/pages/TeacherDashboard/TeacherDashboard";
-import RemoteLearningAdmin from "@/pages/School/RemoteLearning/RemoteLearningAdmin";
-import PlatformStats from "@/pages/School/PlatformStats/PlatformStats";
-import TeacherProjectGrading from "@/pages/TeacherProjectGrading/TeacherProjectGrading";
-import TeacherHomeworkSubmissions from "@/pages/TeacherHomework/TeacherHomeworkSubmissions";
-import TeacherExamGrading from "@/pages/TeacherExamGrading/TeacherExamGrading";
-import TeacherExams from "@/pages/TeacherExams/TeacherExams";
-import TeacherExamAdd from "@/pages/TeacherExamAdd/TeacherExamAdd";
-import TeacherAttendance from "@/pages/TeacherAttendance/TeacherAttendance";
-import TeacherSchedule from "@/pages/TeacherSchedule/TeacherSchedule";
-import TeacherClasses from "@/pages/TeacherClasses/TeacherClasses";
-import TeacherPreparations from "@/pages/TeacherPreparations/TeacherPreparations";
-import PreparationAdd from "@/pages/School/Preparation/Add";
-import PreparationEdit from "@/pages/School/Preparation/Edit";
-import PreparationProfile from "@/pages/School/Preparation/Profile";
-import TeacherLibrary from "@/pages/TeacherLibrary/TeacherLibrary";
-import TeacherProfile from "@/pages/TeacherProfile/TeacherProfile";
-import TeacherProjects from "@/pages/TeacherProjects/TeacherProjects";
-import TeacherCheckIn from "@/pages/TeacherCheckIn/TeacherCheckIn";
-import MyTeacherAbsenceExcuses from "@/pages/TeacherAbsenceExcuses/MyTeacherAbsenceExcuses";
+const TeacherDashboard = lazy(() => import("@/pages/TeacherDashboard/TeacherDashboard"));
+const RemoteLearningAdmin = lazy(() => import("@/pages/School/RemoteLearning/RemoteLearningAdmin"));
+const PlatformStats = lazy(() => import("@/pages/School/PlatformStats/PlatformStats"));
+const TeacherProjectGrading = lazy(() => import("@/pages/TeacherProjectGrading/TeacherProjectGrading"));
+const TeacherHomeworkSubmissions = lazy(() => import("@/pages/TeacherHomework/TeacherHomeworkSubmissions"));
+const TeacherExamGrading = lazy(() => import("@/pages/TeacherExamGrading/TeacherExamGrading"));
+const TeacherExams = lazy(() => import("@/pages/TeacherExams/TeacherExams"));
+const TeacherExamAdd = lazy(() => import("@/pages/TeacherExamAdd/TeacherExamAdd"));
+const TeacherAttendance = lazy(() => import("@/pages/TeacherAttendance/TeacherAttendance"));
+const TeacherSchedule = lazy(() => import("@/pages/TeacherSchedule/TeacherSchedule"));
+const TeacherClasses = lazy(() => import("@/pages/TeacherClasses/TeacherClasses"));
+const TeacherPreparations = lazy(() => import("@/pages/TeacherPreparations/TeacherPreparations"));
+const PreparationAdd = lazy(() => import("@/pages/School/Preparation/Add"));
+const PreparationEdit = lazy(() => import("@/pages/School/Preparation/Edit"));
+const PreparationProfile = lazy(() => import("@/pages/School/Preparation/Profile"));
+const TeacherLibrary = lazy(() => import("@/pages/TeacherLibrary/TeacherLibrary"));
+const TeacherProfile = lazy(() => import("@/pages/TeacherProfile/TeacherProfile"));
+const TeacherProjects = lazy(() => import("@/pages/TeacherProjects/TeacherProjects"));
+const TeacherCheckIn = lazy(() => import("@/pages/TeacherCheckIn/TeacherCheckIn"));
+const MyTeacherAbsenceExcuses = lazy(() => import("@/pages/TeacherAbsenceExcuses/MyTeacherAbsenceExcuses"));
 
 // =========================
 // School Pages
 // =========================
-import TeacherAttendanceAdmin from "@/pages/School/TeacherAttendance/TeacherAttendanceAdmin";
-import StaffAttendanceAdmin from "@/pages/School/StaffAttendance/StaffAttendanceAdmin";
-import StaffAttendance from "@/pages/StaffAttendance/StaffAttendance";
-import StaffLateReasons from "@/pages/StaffLateReasons/StaffLateReasons";
-import StaffLeaveRequests from "@/pages/StaffLeaveRequests/StaffLeaveRequests";
-import MyStaffAbsenceExcuses from "@/pages/StaffAbsenceExcuses/MyStaffAbsenceExcuses";
-import StaffAbsenceExcuses from "@/pages/StaffAbsenceExcuses/StaffAbsenceExcuses";
-import CoverageBoard from "@/pages/School/Duty/CoverageBoard";
-import LeaveRequests from "@/pages/School/Duty/LeaveRequests";
-import CoverReport from "@/pages/School/Duty/CoverReport";
-import MyCover from "@/pages/School/Duty/MyCover";
-import TeacherDuty from "@/pages/TeacherDuty/TeacherDuty";
+const TeacherAttendanceAdmin = lazy(() => import("@/pages/School/TeacherAttendance/TeacherAttendanceAdmin"));
+const StaffAttendanceAdmin = lazy(() => import("@/pages/School/StaffAttendance/StaffAttendanceAdmin"));
+const StaffAttendance = lazy(() => import("@/pages/StaffAttendance/StaffAttendance"));
+const StaffLateReasons = lazy(() => import("@/pages/StaffLateReasons/StaffLateReasons"));
+const StaffLeaveRequests = lazy(() => import("@/pages/StaffLeaveRequests/StaffLeaveRequests"));
+const MyStaffAbsenceExcuses = lazy(() => import("@/pages/StaffAbsenceExcuses/MyStaffAbsenceExcuses"));
+const StaffAbsenceExcuses = lazy(() => import("@/pages/StaffAbsenceExcuses/StaffAbsenceExcuses"));
+const CoverageBoard = lazy(() => import("@/pages/School/Duty/CoverageBoard"));
+const LeaveRequests = lazy(() => import("@/pages/School/Duty/LeaveRequests"));
+const CoverReport = lazy(() => import("@/pages/School/Duty/CoverReport"));
+const MyCover = lazy(() => import("@/pages/School/Duty/MyCover"));
+const TeacherDuty = lazy(() => import("@/pages/TeacherDuty/TeacherDuty"));
 
-import SchoolManagersList from "@/pages/SchoolManagers/List";
-import StaffMembers from "@/pages/StaffMembers/StaffMembers";
-import SchoolManagerAdd from "@/pages/SchoolManagers/Add";
-import AnnouncementsManagement from "@/pages/Announcements/AnnouncementsManagement";
-import SchoolPermissions from "@/pages/SchoolPermissions/SchoolPermissions";
+const SchoolManagersList = lazy(() => import("@/pages/SchoolManagers/List"));
+const StaffMembers = lazy(() => import("@/pages/StaffMembers/StaffMembers"));
+const SchoolManagerAdd = lazy(() => import("@/pages/SchoolManagers/Add"));
+const AnnouncementsManagement = lazy(() => import("@/pages/Announcements/AnnouncementsManagement"));
+const SchoolPermissions = lazy(() => import("@/pages/SchoolPermissions/SchoolPermissions"));
 
-import SubjectOfferings from "@/pages/SubjectOfferings/SubjectOfferings";
-import TeacherConstraints from "@/pages/TeacherConstraints/TeacherConstraints";
-import AbsenceExcuses from "@/pages/AbsenceExcuses/AbsenceExcuses";
-import EarlyLeaves from "@/pages/School/Attendance/EarlyLeaves";
-import LateReasons from "@/pages/LateReasons/LateReasons";
-import TeacherAbsenceExcuses from "@/pages/TeacherAbsenceExcuses/TeacherAbsenceExcuses";
-import ClassRound from "@/pages/ClassRound/ClassRound";
-import LessonObservations from "@/pages/LessonObservations/LessonObservations";
-import MyObservations from "@/pages/MyObservations/MyObservations";
-import SchoolSettings from "@/pages/SchoolSettings/SchoolSettings";
-import SchoolDeleteRequest from "@/pages/SchoolSettings/SchoolDeleteRequest";
-import SchoolDashboard from "@/pages/SchoolDashboard/SchoolDashboard";
-import Terms from "@/pages/School/Terms/Terms";
-import CurriculumManagement from "@/pages/School/Curriculum/CurriculumManagement";
-import DailyTrackingReport from "@/pages/DailyTrackingReport/DailyTrackingReport";
+const SubjectOfferings = lazy(() => import("@/pages/SubjectOfferings/SubjectOfferings"));
+const TeacherConstraints = lazy(() => import("@/pages/TeacherConstraints/TeacherConstraints"));
+const AbsenceExcuses = lazy(() => import("@/pages/AbsenceExcuses/AbsenceExcuses"));
+const EarlyLeaves = lazy(() => import("@/pages/School/Attendance/EarlyLeaves"));
+const LateReasons = lazy(() => import("@/pages/LateReasons/LateReasons"));
+const TeacherAbsenceExcuses = lazy(() => import("@/pages/TeacherAbsenceExcuses/TeacherAbsenceExcuses"));
+const ClassRound = lazy(() => import("@/pages/ClassRound/ClassRound"));
+const LessonObservations = lazy(() => import("@/pages/LessonObservations/LessonObservations"));
+const MyObservations = lazy(() => import("@/pages/MyObservations/MyObservations"));
+const SchoolSettings = lazy(() => import("@/pages/SchoolSettings/SchoolSettings"));
+const SchoolDeleteRequest = lazy(() => import("@/pages/SchoolSettings/SchoolDeleteRequest"));
+const SchoolDashboard = lazy(() => import("@/pages/SchoolDashboard/SchoolDashboard"));
+const Terms = lazy(() => import("@/pages/School/Terms/Terms"));
+const CurriculumManagement = lazy(() => import("@/pages/School/Curriculum/CurriculumManagement"));
+const DailyTrackingReport = lazy(() => import("@/pages/DailyTrackingReport/DailyTrackingReport"));
 
 // =========================
 // Platform Pages
 // =========================
-import PlatformDashboard from "@/pages/PlatformDashboard/PlatformDashboard";
-import PlatformSchools from "@/pages/PlatformSchools/PlatformSchools";
-import PlatformSchoolDetails from "@/pages/PlatformSchoolDetails/PlatformSchoolDetails";
+const PlatformDashboard = lazy(() => import("@/pages/PlatformDashboard/PlatformDashboard"));
+const PlatformSchools = lazy(() => import("@/pages/PlatformSchools/PlatformSchools"));
+const PlatformSchoolDetails = lazy(() => import("@/pages/PlatformSchoolDetails/PlatformSchoolDetails"));
 
-import PlatformLayout from "@/layouts/PlatformLayout/PlatformLayout";
+const PlatformLayout = lazy(() => import("@/layouts/PlatformLayout/PlatformLayout"));
 
 // =========================
 // Guards
@@ -129,7 +132,8 @@ function RemoteLearningRoutes({ allowPreparation = false }) {
 
 const AppRouter = () => {
   return (
-    <Routes>
+    <Suspense fallback={<Loading />}>
+      <Routes>
       {/* =========================================================
           PUBLIC ROUTES
       ========================================================= */}
@@ -707,7 +711,8 @@ const AppRouter = () => {
           />
         }
       />
-    </Routes>
+      </Routes>
+    </Suspense>
   );
 };
 

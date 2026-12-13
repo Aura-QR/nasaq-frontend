@@ -11,7 +11,7 @@ import {
 } from "@mui/icons-material";
 import { Link } from "react-router-dom";
 
-import afaqLogo from "../../images/afaq-logo.png";
+import afaqLogo from "../../images/afaq-logo.webp";
 import "./Navbar.scss";
 
 const NAV_LINKS = [
