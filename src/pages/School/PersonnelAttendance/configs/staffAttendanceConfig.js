@@ -1,0 +1,72 @@
+import {
+  createManualStaffAttendance,
+  deleteStaffAttendance,
+  fetchAbsentStaff,
+  fetchStaffAttendanceAdmin,
+  fetchStaffAttendanceSettings,
+  fetchStaffAttendanceSummary,
+  fetchStaffDirectory,
+  updateStaffAttendance,
+  updateStaffAttendanceSettings,
+} from "@/APIs/school/staffAttendance";
+import { getStaffId, getStaffName } from "../attendanceAdmin.logic";
+
+export const staffAttendanceConfig = {
+  mode: "staff",
+  permissionModule: "staffAttendance",
+  settingsFlagKey: "staffCheckInEnabled",
+  personFieldKey: "staffId",
+  directoryExtractKey: "staffMembers",
+  absentExtractKey: "absentStaff",
+  absentFallbackToArray: false,
+  summaryTotalKey: "totalStaff",
+  allowManualCheckOut: true,
+  preventSelfActions: true,
+  useDailyDatePicker: false,
+  useTermDefaultRange: false,
+  supportsQueryParams: false,
+  hidePaginationOnTodayFilter: false,
+  syncSummaryRangeOnTimezone: true,
+  getPersonId: getStaffId,
+  getPersonName: getStaffName,
+  getDeleteTargetName: (record) => getStaffName(record || {}),
+  api: {
+    fetchSettings: fetchStaffAttendanceSettings,
+    updateSettings: updateStaffAttendanceSettings,
+    fetchDirectory: fetchStaffDirectory,
+    fetchAbsent: fetchAbsentStaff,
+    fetchRecords: fetchStaffAttendanceAdmin,
+    fetchSummary: fetchStaffAttendanceSummary,
+    fetchTodayStats: null,
+    createManual: createManualStaffAttendance,
+    updateRecord: updateStaffAttendance,
+    deleteRecord: deleteStaffAttendance,
+  },
+  labels: {
+    pageTitle: "حضور الموظفين",
+    pageSubtitle:
+      "إعداد التسجيل الذاتي ومراجعة سجل حضور الموظفين والإدخالات اليدوية والتقارير.",
+    todayChipLabel: "اليوم",
+    personLabel: "الإداري / المشرف",
+    personPlaceholder: "اختر الإداري / المشرف",
+    selectPersonError: "اختر الإداري / المشرف",
+    loadRecordsError: "تعذر تحميل سجل حضور الإداريين والمشرفين",
+    loadSummaryError: "تعذر تحميل تقرير حضور الموظفين",
+    loadDirectoryError: "تعذر تحميل قائمة الإداريين والمشرفين",
+    settings: {
+      toggleTitle: "تفعيل الحضور والانصراف الذاتي للإداريين والمشرفين",
+      toggleDescription:
+        "هنا يتم تفعيل حضور الإداريين والمشرفين فقط. موقع المدرسة ونطاق التحقق والشبكة وجدول الدوام يتم ضبطهم مرة واحدة من إعدادات المدرسة.",
+      saveButton: "حفظ تفعيل الإداريين والمشرفين",
+      missingLocationError:
+        "حدد موقع المدرسة من إعدادات المدرسة أولًا قبل تفعيل حضور الإداريين والمشرفين.",
+      saveError: "تعذر حفظ إعداد حضور الإداريين والمشرفين",
+      saveSuccess: "تم حفظ إعداد حضور الإداريين والمشرفين",
+    },
+    absent: {
+      absentCountTitle: (count) => `${count} إداري / مشرف بدون سجل حضور اليوم`,
+      offDaySubtitle: "لا يتم احتساب غياب الإداريين والمشرفين في يوم الإجازة",
+      allPresentEmpty: "كل الإداريين والمشرفين لديهم سجل حضور اليوم.",
+    },
+  },
+};
