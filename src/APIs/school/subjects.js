@@ -421,4 +421,5 @@ export {
 
 export const getSubjectsListRaw = () => api.get("/subjects/list");
 export const getSubjectsRaw = (params) => api.get("/subjects", { params });
+export const getSubjectByIdRaw = (subjectId) => api.get(`/subjects/${subjectId}`);
 export const getMyTeacherSubjectsRaw = () => api.get("/subjects/teacher/me");

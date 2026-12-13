@@ -36,6 +36,7 @@ import {
   getAcademicYearsRaw,
   getActiveAcademicYearRaw,
 } from "@/APIs/school/academicYears";
+import { getLecturesFeasibilityRaw } from "@/APIs/school/lectures";
 import { getTeachersRaw } from "@/APIs/school/teachers";
 import { getTermsByYearRaw } from "@/APIs/school/terms";
 import {
@@ -261,8 +262,7 @@ const TeacherConstraints = () => {
 
     const [constraintsResult, capacityResponse] = await Promise.all([
       fetchTeacherConstraints(selectedTermId),
-      api
-        .get("/lectures/feasibility", { params: { termId: selectedTermId } })
+      getLecturesFeasibilityRaw({ termId: selectedTermId })
         .catch(() => null),
     ]);
 

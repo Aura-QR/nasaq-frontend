@@ -43,8 +43,12 @@ import useDebounce from "@/utils/hooks/useDebounce";
 
 import { getActiveAcademicYearRaw } from "@/APIs/school/academicYears";
 import { getClassesRaw } from "@/APIs/school/classes";
-import { getLecturesRaw } from "@/APIs/school/lectures";
-import { getSubjectOfferingsRaw } from "@/APIs/school/subjectOfferings";
+import { getLecturesRaw, getLectureByIdRaw } from "@/APIs/school/lectures";
+import {
+  getSubjectOfferingByIdRaw,
+  getSubjectOfferingsRaw,
+} from "@/APIs/school/subjectOfferings";
+import { getSubjectByIdRaw } from "@/APIs/school/subjects";
 import { getTeachersRaw } from "@/APIs/school/teachers";
 import { getTermsByYearRaw } from "@/APIs/school/terms";
 import {
@@ -299,16 +303,16 @@ const createRelationCaches = () => ({
 });
 
 const fetchEntityCached = async (
-  endpoint,
+  cacheKey,
+  fetcher,
   preferredKeys,
   cache
 ) => {
-  if (cache.has(endpoint)) {
-    return cache.get(endpoint);
+  if (cache.has(cacheKey)) {
+    return cache.get(cacheKey);
   }
 
-  const request = api
-    .get(endpoint)
+  const request = fetcher()
     .then((response) =>
       unwrapApiEntity(
         response,
@@ -317,7 +321,7 @@ const fetchEntityCached = async (
     )
     .catch(() => null);
 
-  cache.set(endpoint, request);
+  cache.set(cacheKey, request);
   return request;
 };
 
@@ -347,6 +351,7 @@ const resolvePreparationRelations = async (
     const fetchedLecture =
       await fetchEntityCached(
         `/lectures/${lectureId}`,
+        () => getLectureByIdRaw(lectureId),
         ["lecture"],
         caches.lectures
       );
@@ -373,6 +378,7 @@ const resolvePreparationRelations = async (
     const fetchedOffering =
       await fetchEntityCached(
         `/subject-offerings/${offeringId}`,
+        () => getSubjectOfferingByIdRaw(offeringId),
         [
           "subjectOffering",
           "offering",
@@ -404,6 +410,7 @@ const resolvePreparationRelations = async (
     const fetchedSubject =
       await fetchEntityCached(
         `/subjects/${subjectId}`,
+        () => getSubjectByIdRaw(subjectId),
         ["subject"],
         caches.subjects
       );
