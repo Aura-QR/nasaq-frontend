@@ -1,3 +1,4 @@
+import { ROLE_LABELS } from "@/shared/auth/roleLabels";
 import useGradingSystem from "@/utils/hooks/useGradingSystem";
 import "./Sidebar.scss";
 
@@ -191,16 +192,6 @@ const getDisplayName = (user) => {
       emailName ||
       "المستخدم"
   ).trim();
-};
-
-const ROLE_LABELS = {
-  OWNER: "مالك المدرسة",
-  SUPERVISOR: "مدير المدرسة",
-  MANAGER: "مساعد إداري",
-  TEACHER: "معلم",
-  STUDENT: "طالب",
-  SUPER_ADMIN: "مدير المنصة",
-  STAFF: "موظف خدمات",
 };
 
 const useSidebarPermissions = () => {

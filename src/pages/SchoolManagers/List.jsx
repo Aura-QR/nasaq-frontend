@@ -1,3 +1,4 @@
+import { ROLE_LABELS } from "@/shared/auth/roleLabels";
 import {
   AddCircleOutlineRounded,
   AdminPanelSettingsRounded,
@@ -49,10 +50,8 @@ import {
 } from "@/shared/auth/roles";
 import { colorTokens } from "../../utils/theme/colorTokens.js";
 
-const ROLE_LABELS = {
-  [ROLES.OWNER]: "مالك المدرسة",
-  [ROLES.SUPERVISOR]: "مدير المدرسة",
-  [ROLES.MANAGER]: "مساعد إداري",
+const MANAGER_ROLE_LABELS = {
+  ...ROLE_LABELS,
   [ROLES.TEACHER]: "معلم مساعد إداري",
 };
 
@@ -352,7 +351,7 @@ const SchoolManagersList = () => {
               item
             ),
             getManagerEmail(item),
-            ROLE_LABELS[role],
+            MANAGER_ROLE_LABELS[role],
           ]
             .join(" ")
             .toLowerCase();
@@ -1005,7 +1004,7 @@ const SchoolManagersList = () => {
                               }}
                             >
                               <MenuItem value="">
-                                {ROLE_LABELS[role]} (بدون مسمى)
+                                {MANAGER_ROLE_LABELS[role]} (بدون مسمى)
                               </MenuItem>
                               {jobTitles.map((title) => (
                                 <MenuItem key={title.id} value={title.id}>
@@ -1027,7 +1026,7 @@ const SchoolManagersList = () => {
                           ) : (
                             <Chip
                               size="small"
-                              label={item?.jobTitle?.name || ROLE_LABELS[role] || role || "—"}
+                              label={item?.jobTitle?.name || MANAGER_ROLE_LABELS[role] || role || "—"}
                               sx={{
                                 height: 27,
                                 bgcolor:

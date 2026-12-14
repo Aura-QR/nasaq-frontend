@@ -1,3 +1,4 @@
+import { getRoleLabel } from "@/shared/auth/roleLabels";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Alert,
@@ -264,7 +265,7 @@ const StaffAbsenceExcuses = () => {
                     <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
                       <Typography sx={{ fontWeight: 900, fontSize: 14 }}>{row.staffName || "موظف"}</Typography>
                       <Chip size="small" label={row.date} />
-                      <Chip size="small" variant="outlined" label={row.role === "STAFF" ? "موظف خدمات" : row.role === "SUPERVISOR" ? "مشرف/ة" : "إداري/ة"} />
+                      <Chip size="small" variant="outlined" label={getRoleLabel(row.role)} />
                       {row.enteredBySchool ? <Chip size="small" variant="outlined" label="سجّلته الإدارة" /> : null}
                       <Box sx={{ flexGrow: 1 }} />
                       <Chip size="small" color={state.color} label={state.label} sx={{ fontWeight: 800 }} />

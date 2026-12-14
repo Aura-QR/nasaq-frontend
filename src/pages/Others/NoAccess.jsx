@@ -1,3 +1,4 @@
+import { ROLE_LABELS } from "@/shared/auth/roleLabels";
 import {
   ArrowBackRounded,
   GppBadRounded,
@@ -47,26 +48,6 @@ const ROLE_HOME_PATHS = {
 
   STUDENT:
     "/student-dashboard",
-};
-
-const ROLE_LABELS = {
-  SUPER_ADMIN:
-    "مدير المنصة",
-
-  OWNER:
-    "مالك المدرسة",
-
-  SUPERVISOR:
-    "مدير المدرسة",
-
-  MANAGER:
-    "مساعد إداري",
-
-  TEACHER:
-    "المعلم",
-
-  STUDENT:
-    "الطالب",
 };
 
 const normalizeRole = (

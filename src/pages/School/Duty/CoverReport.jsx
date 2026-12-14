@@ -1,3 +1,4 @@
+import { getRoleLabel } from "@/shared/auth/roleLabels";
 import { useCallback, useEffect, useState } from "react";
 import {
   Box,
@@ -307,7 +308,7 @@ const CoverReport = () => {
                                       <Chip
                                         size="small"
                                         variant="outlined"
-                                        label={row.role === "SUPERVISOR" ? "مدير المدرسة" : "إداري/ة"}
+                                        label={getRoleLabel(row.role)}
                                         sx={{ height: 21, fontSize: "8.5px", fontWeight: 800 }}
                                       />
                                     )}

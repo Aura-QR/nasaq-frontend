@@ -1,3 +1,4 @@
+import { getRoleLabel } from "@/shared/auth/roleLabels";
 import { useMemo } from "react";
 import {
   Alert,
@@ -158,8 +159,8 @@ export default function StaffSummarySection({
             fullWidth
           >
             <MenuItem value="">كل الأدوار</MenuItem>
-            <MenuItem value="MANAGER">مدير / إداري</MenuItem>
-            <MenuItem value="SUPERVISOR">مشرف</MenuItem>
+            <MenuItem value="MANAGER">{getRoleLabel("MANAGER")}</MenuItem>
+            <MenuItem value="SUPERVISOR">{getRoleLabel("SUPERVISOR")}</MenuItem>
             <MenuItem value="STAFF">موظف خدمات</MenuItem>
           </TextField>
 

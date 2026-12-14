@@ -1,3 +1,5 @@
+import { getRoleLabel } from "../../../shared/auth/roleLabels.js";
+
 export const PAGE_LIMIT = 10;
 
 export const pageCardSx = {
@@ -276,10 +278,9 @@ export const getStaffId = (item) =>
 
 export const roleLabel = (role, jobLabel) => {
   const value = String(role || "").toUpperCase();
-  if (value === "SUPERVISOR") return "مشرف";
   // Service staff — a guard — read as their job when the school entered one.
-  if (value === "STAFF") return jobLabel || "موظف خدمات";
-  return "مدير / إداري";
+  if (value === "STAFF") return jobLabel || getRoleLabel(value);
+  return getRoleLabel(role) || "—";
 };
 
 export const getRecordedByName = (record) => {

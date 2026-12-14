@@ -1,3 +1,5 @@
+import { getRoleLabel } from "../../../shared/auth/roleLabels.js";
+
 export const COVER_LOAD_FIELDS = [
   ["periodsToday", "حصصه اليوم"],
   ["coversToday", "احتياط اليوم"],
@@ -70,7 +72,7 @@ export const computeCoveredRatio = (stats) => {
 export const adminRoleLabel = (role) =>
   // Only assistants (MANAGER) are offered now; SUPERVISOR is مدير المدرسة and
   // can appear only on cover assigned before that change.
-  role === "SUPERVISOR" ? "مدير المدرسة" : "إداري/ة";
+  getRoleLabel(role);
 
 export const splitSuggestions = (suggestions = []) => ({
   // Preserve the server's ranking within each group.

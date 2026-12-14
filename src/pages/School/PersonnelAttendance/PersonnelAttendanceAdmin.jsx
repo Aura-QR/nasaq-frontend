@@ -1,3 +1,4 @@
+import { getRoleLabel } from "@/shared/auth/roleLabels";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Alert,
@@ -763,8 +764,8 @@ export default function PersonnelAttendanceAdmin({ config }) {
               }}
             >
               <MenuItem value="">الكل</MenuItem>
-              <MenuItem value="MANAGER">مدير / إداري</MenuItem>
-              <MenuItem value="SUPERVISOR">مشرف</MenuItem>
+              <MenuItem value="MANAGER">{getRoleLabel("MANAGER")}</MenuItem>
+              <MenuItem value="SUPERVISOR">{getRoleLabel("SUPERVISOR")}</MenuItem>
               <MenuItem value="STAFF">موظف خدمات</MenuItem>
             </TextField>
           </Box>
