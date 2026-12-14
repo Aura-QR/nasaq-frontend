@@ -283,8 +283,8 @@ export const ADMIN_MENU_CATEGORIES = [
         to: "/school/curriculum",
         iconType: "mui",
         iconKey: "AutoStoriesRounded",
-        roles: [ROLES.OWNER, ROLES.MANAGER],
-        allowRoles: [ROLES.OWNER],
+        roles: [ROLES.OWNER, ROLES.SUPERVISOR, ROLES.MANAGER],
+        allowRoles: ACADEMIC_ADMIN_ROLES,
         permission: "curriculum.read",
       },
       {

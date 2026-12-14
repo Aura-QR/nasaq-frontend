@@ -179,7 +179,7 @@ export const createSchoolAdminRoutes = ({ RemoteLearningRoutes }) => (
       {OWNER_SUPERVISOR_ROUTES.map(renderRouteConfig)}
     </Route>
 
-    <Route element={<RoleRoute allowedRoles={[ROLES.OWNER, ROLES.MANAGER]} />}>
+    <Route element={<RoleRoute allowedRoles={[ROLES.OWNER, ROLES.SUPERVISOR, ROLES.MANAGER]} />}>
       {CURRICULUM_ADMIN_ROUTES.map(renderRouteConfig)}
     </Route>
 
