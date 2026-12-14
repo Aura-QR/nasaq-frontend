@@ -419,12 +419,6 @@ const normalizeTeacherPayload = (
   return result;
 };
 
-const makeListKey = (
-  filters
-) =>
-  JSON.stringify(
-    normalizeFilters(filters)
-  );
 
 export const getSchoolTeachers =
   async (

@@ -38,7 +38,6 @@ import {
   FactCheckRounded,
   FolderRounded,
   GroupsRounded,
-  MenuBookRounded,
   RefreshRounded,
   SearchRounded,
   UploadFileRounded,
@@ -279,19 +278,6 @@ const getSubjectLabel = (source) => {
   return code ? `${name} - ${code}` : name;
 };
 
-const getClassEntity = (source) => {
-  const candidates = [
-    source?.class,
-    source?.classId,
-    source?.schoolClass,
-  ];
-
-  return (
-    candidates.find(
-      (item) => item && typeof item === "object"
-    ) || null
-  );
-};
 
 const getClassName = (classItem) => {
   if (!classItem) {
@@ -534,13 +520,6 @@ const getFiles = (project) => {
   return Array.isArray(source) ? source : [];
 };
 
-const getSubmissionStudentId = (submission) =>
-  normalizeId(
-    submission?.studentId ||
-      submission?.student ||
-      submission?.userId ||
-      submission?.user
-  );
 
 const isGradedSubmission = (submission) => {
   const value =
@@ -586,14 +565,6 @@ const formatDate = (value) => {
   }).format(date);
 };
 
-const getInitials = (value) =>
-  String(value || "م")
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase();
 
 const StatCard = ({ icon, title, value, subtitle, tone = "navy" }) => {
   const tones = {
@@ -681,7 +652,8 @@ const TeacherProjects = () => {
   const permissions = usePermissions("projects");
   const [searchParams] = useSearchParams();
   const getAuthUser = useAuthUser();
-  const authRoot = getAuthUser?.() || {};
+  const authValue = getAuthUser?.();
+  const authRoot = useMemo(() => authValue || {}, [authValue]);
   const currentUser = authRoot?.user || authRoot;
 
   const highlightedProjectId = String(
@@ -1036,7 +1008,7 @@ const TeacherProjects = () => {
       const relatedClassIds =
         classOptions
           .filter(
-            ({ id: classId, raw }) => {
+            ({ raw }) => {
               const linkedOfferingIds =
                 getClassOfferingIds(
                   raw

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAuthUser } from "react-auth-kit";
 import { useNavigate } from "react-router-dom";
 import { Alert, Box, Button, CircularProgress, MenuItem, Paper, Stack, TextField, Typography } from "@mui/material";
@@ -63,7 +63,7 @@ export default function ClassRecord() {
     return () => { active = false; };
   }, [teacher]);
 
-  const load = async (range = {}) => {
+  const load = useCallback(async (range = {}) => {
     if (!classId) return;
     setLoading(true); setError("");
     const [s, g] = await Promise.all([
@@ -73,8 +73,8 @@ export default function ClassRecord() {
     if (s.status === false) setError(s.message); else setSummary(s.data);
     if (g.status === false) setError(g.message); else { setGrid(g.data); setFrom(g.data.from); setTo(g.data.to); }
     setLoading(false);
-  };
-  useEffect(() => { setSummary(null); setGrid(null); if (classId) load(); /* eslint-disable-next-line */ }, [classId]);
+  }, [classId]);
+  useEffect(() => { setSummary(null); setGrid(null); if (classId) load(); }, [classId, load]);
 
   const className = classes.find((c) => c.id === classId)?.name || summary?.className || "";
   const limitSet = typeof summary?.absenceAlertDays === "number";

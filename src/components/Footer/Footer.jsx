@@ -1,7 +1,5 @@
-import { Stack } from "@mui/material";
 
 const Footer = () => {
-    const date = new Date();
 
     return (
         <div></div>

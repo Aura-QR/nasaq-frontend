@@ -7,8 +7,10 @@ import { toast } from "react-toastify";
 import { addDiscount } from "@/APIs/financials/discounts";
 import Back from "@/components/Back/Back";
 import Container from "@/components/Container/Container";
-import { FormActions, formFieldsSx, pageCardSx } from "@/components/financial/FinancialShell";
-import DiscountFields, { discountPayload } from "./DiscountFields";
+import { FormActions } from "@/components/financial/FinancialShell";
+import { formFieldsSx, pageCardSx } from "@/components/financial/financialStyles";
+import DiscountFields from "./DiscountFields";
+import { discountPayload } from "./discountUtils";
 
 const DiscountsAddPage = () => {
   const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm({ defaultValues: { type: "percentage" } });

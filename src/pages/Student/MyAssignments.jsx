@@ -480,12 +480,7 @@ const MyAssignments = () => {
       loadingAssignments,
   } = useStudentExams();
 
-  const subjectsList =
-    Array.isArray(
-      mySubjects
-    )
-      ? mySubjects
-      : [];
+  const subjectsList = useMemo(() => Array.isArray(mySubjects) ? mySubjects : [], [mySubjects]);
 
   const examsList =
     useMemo(() => {

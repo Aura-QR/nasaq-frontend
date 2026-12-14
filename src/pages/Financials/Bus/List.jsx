@@ -42,17 +42,8 @@ import PaginationControls from "@/components/Pagination";
 import Select from "@/components/Select/Select";
 import Table from "@/components/Table/Table";
 
-import {
-  DialogHeader,
-  EmptyState,
-  FilterCard,
-  FinancialHeader,
-  FormActions,
-  SectionCard,
-  StatCard,
-  StatsGrid,
-  formFieldsSx,
-} from "@/components/financial/FinancialShell";
+import { DialogHeader, EmptyState, FilterCard, FinancialHeader, FormActions, SectionCard, StatCard, StatsGrid } from "@/components/financial/FinancialShell";
+import { formFieldsSx } from "@/components/financial/financialStyles";
 
 import { translateGender } from "@/utils/helpers/translateGender";
 

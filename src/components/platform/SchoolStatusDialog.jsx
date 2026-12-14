@@ -14,9 +14,7 @@ import {
   Typography,
 } from "@mui/material";
 
-import {
-  authColors,
-} from "@/pages/Auth/AuthLayout";
+import { authColors } from "@/pages/Auth/authColors";
 
 const SchoolStatusDialog = ({
   open,

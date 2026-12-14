@@ -7,10 +7,10 @@ import { useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import Back from "@/components/Back/Back";
 import Container from "@/components/Container/Container";
-import { pageCardSx } from "@/components/financial/FinancialShell";
+import { pageCardSx } from "@/components/financial/financialStyles";
 import { applyDiscountBulk, fetchDiscounts } from "@/APIs/financials/discounts";
 import { fetchFinancialRecords } from "@/APIs/financials/financialRecords";
-import { discountLabel } from "./DiscountFields";
+import { discountLabel } from "./discountUtils";
 
 /*
  * تطبيق خصم على عدة طلاب دفعة واحدة، مثل خصم «الطلاب السابقون» لكل طالب

@@ -254,10 +254,10 @@ const List = () => {
   const hasFilters = activeFiltersCount > 0;
 
   const statCards = [
-    ["إجمالي المشاريع", stats.total, <AssignmentRounded />],
-    ["الظاهر في الصفحة", stats.visible, <VisibilityRounded />],
-    ["المواد في الصفحة", stats.subjects, <MenuBookRounded />],
-    ["الفصول المرتبطة", stats.classes, <GroupsRounded />],
+    ["إجمالي المشاريع", stats.total, <AssignmentRounded key="AssignmentRounded" />],
+    ["الظاهر في الصفحة", stats.visible, <VisibilityRounded key="VisibilityRounded" />],
+    ["المواد في الصفحة", stats.subjects, <MenuBookRounded key="MenuBookRounded" />],
+    ["الفصول المرتبطة", stats.classes, <GroupsRounded key="GroupsRounded" />],
   ];
 
   return (

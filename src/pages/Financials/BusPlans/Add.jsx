@@ -25,10 +25,7 @@ import Container from "@/components/Container/Container";
 import Input from "@/components/Input/Input";
 import Select from "@/components/Select/Select";
 
-import {
-  formFieldsSx,
-  pageCardSx,
-} from "@/components/financial/FinancialShell";
+import { formFieldsSx, pageCardSx } from "@/components/financial/financialStyles";
 
 import {
   getErrorMessage,

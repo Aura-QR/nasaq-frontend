@@ -21,7 +21,6 @@ import {
   AssignmentRounded,
   CheckCircleRounded,
   HourglassBottomRounded,
-  MenuBookRounded,
   PendingActionsRounded,
   SchoolRounded,
   TuneRounded,
@@ -281,17 +280,9 @@ const MyProjects = () => {
       loadingProjects,
   } = useStudentProjects();
 
-  const subjectsList =
-    Array.isArray(
-      mySubjects
-    )
-      ? mySubjects
-      : [];
+  const subjectsList = useMemo(() => Array.isArray(mySubjects) ? mySubjects : [], [mySubjects]);
 
-  const projectsList =
-    Array.isArray(projects)
-      ? projects
-      : [];
+  const projectsList = useMemo(() => Array.isArray(projects) ? projects : [], [projects]);
 
   // ===================================================
   // SUBMISSIONS
@@ -401,7 +392,7 @@ const MyProjects = () => {
     return () => {
       mounted = false;
     };
-  }, [projects]);
+  }, [projectsList]);
 
   // ===================================================
   // SUBJECT MAP

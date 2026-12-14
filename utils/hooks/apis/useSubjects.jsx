@@ -66,27 +66,11 @@ const extractPagination = (
 const useSubjects = (
   filters = {}
 ) => {
-  const normalizedFilters =
-    useMemo(
-      () =>
-        normalizeSubjectFilters(
-          filters
-        ),
-      [
-        JSON.stringify(
-          filters
-        ),
-      ]
-    );
-
-  const filtersKey =
-    useMemo(
-      () =>
-        JSON.stringify(
-          normalizedFilters
-        ),
-      [normalizedFilters]
-    );
+  const rawFiltersKey = JSON.stringify(filters);
+  const normalizedFilters = useMemo(
+    () => normalizeSubjectFilters(JSON.parse(rawFiltersKey)),
+    [rawFiltersKey]
+  );
 
   const [
     subjects,
@@ -162,7 +146,7 @@ const useSubjects = (
 
         return nextSubjects;
       },
-      [filtersKey]
+      [normalizedFilters]
     );
 
   useEffect(() => {
@@ -214,7 +198,7 @@ const useSubjects = (
     return () => {
       active = false;
     };
-  }, [filtersKey]);
+  }, [normalizedFilters]);
 
   return {
     subjects,

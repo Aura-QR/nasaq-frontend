@@ -14,7 +14,6 @@ import {
   GroupsRounded,
   MenuBookRounded,
   RestartAltRounded,
-  SchoolRounded,
   SearchOffRounded,
   TaskAltRounded,
   TuneRounded,
@@ -638,7 +637,7 @@ const List = () => {
   ] = useState(true);
 
   const [
-    loadingSubjectOfferings,
+    ,
     setLoadingSubjectOfferings,
   ] = useState(true);
 

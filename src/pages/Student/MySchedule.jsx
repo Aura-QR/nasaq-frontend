@@ -289,10 +289,7 @@ const MySchedule = ({
   // SAFE LECTURES
   // ===================================================
 
-  const lectureList =
-    Array.isArray(lectures)
-      ? lectures
-      : [];
+  const lectureList = useMemo(() => Array.isArray(lectures) ? lectures : [], [lectures]);
 
   // ===================================================
   // STUDENT CLASS

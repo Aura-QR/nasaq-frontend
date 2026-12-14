@@ -271,11 +271,11 @@ const Profile = () => {
     : "—";
 
   const details = [
-    ["المادة", subjectLabel, <MenuBookRounded />],
-    ["السنة الدراسية", item?.academicYear || "—", <SchoolRounded />],
-    ["تاريخ التسليم", formatDate(item?.dueDate), <CalendarMonthRounded />],
-    ["درجة المشروع", `${Number(item?.grade || 0)} درجة`, <GradeRounded />],
-    ["الفصول", classesLabel, <GroupsRounded />, true],
+    ["المادة", subjectLabel, <MenuBookRounded key="MenuBookRounded" />],
+    ["السنة الدراسية", item?.academicYear || "—", <SchoolRounded key="SchoolRounded" />],
+    ["تاريخ التسليم", formatDate(item?.dueDate), <CalendarMonthRounded key="CalendarMonthRounded" />],
+    ["درجة المشروع", `${Number(item?.grade || 0)} درجة`, <GradeRounded key="GradeRounded" />],
+    ["الفصول", classesLabel, <GroupsRounded key="GroupsRounded" />, true],
   ];
 
   return (

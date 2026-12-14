@@ -33,11 +33,8 @@ import Back from "@/components/Back/Back";
 import Container from "@/components/Container/Container";
 import Input from "@/components/Input/Input";
 
-import {
-  FormActions,
-  formFieldsSx,
-  pageCardSx,
-} from "@/components/financial/FinancialShell";
+import { FormActions } from "@/components/financial/FinancialShell";
+import { formFieldsSx, pageCardSx } from "@/components/financial/financialStyles";
 
 import { useStudents } from "@/utils/hooks/apis/useStudents";
 import { useClasses } from "@/utils/hooks/apis/useClasses";

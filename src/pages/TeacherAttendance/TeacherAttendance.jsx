@@ -390,15 +390,6 @@ const TrackingRow = memo(function TrackingRow({ row, index, disabled, onChange, 
   const onLeave = row.onLeave;
   const rowDisabled = disabled || onLeave;
 
-  const quizTitle = row.quiz === null
-
-    ? "لا يوجد اختبار اليوم"
-
-    : row.quiz === true
-
-      ? "اجتازت الاختبار"
-
-      : "لم تجتز الاختبار";
 
 
 
@@ -531,7 +522,8 @@ const TeacherAttendance = () => {
 
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const authRoot = getAuthUser?.() || {};
+  const authValue = getAuthUser?.();
+  const authRoot = useMemo(() => authValue || {}, [authValue]);
 
   const currentUser = authRoot?.user || authRoot;
 
@@ -702,7 +694,7 @@ const TeacherAttendance = () => {
 
     }
 
-  }, [teacherId, isCoverAdmin, selectedDate]);
+  }, [teacherId, isCoverAdmin, selectedDate, searchParams]);
 
 
 

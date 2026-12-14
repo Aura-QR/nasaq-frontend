@@ -55,7 +55,6 @@ import { toast } from "react-toastify";
 
 import {
   deleteExam,
-  fetchExams,
   fetchTeacherExams,
 } from "@/APIs/school/exams";
 

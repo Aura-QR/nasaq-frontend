@@ -19,9 +19,7 @@ import {
   useLocation,
 } from "react-router-dom";
 
-import {
-  authColors,
-} from "@/pages/Auth/AuthLayout";
+import { authColors } from "@/pages/Auth/authColors";
 
 const PAGE_META = [
   {

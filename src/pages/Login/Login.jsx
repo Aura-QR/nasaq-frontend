@@ -48,10 +48,8 @@ import {
   resetSessionGuard,
 } from "@/APIs/auth/login";
 
-import AuthLayout, {
-  AuthField,
-  authColors,
-} from "../Auth/AuthLayout";
+import AuthLayout, { AuthField } from "../Auth/AuthLayout";
+import { authColors } from "../Auth/authColors";
 
 const ROLE_HOME_PATHS = {
   SUPER_ADMIN:

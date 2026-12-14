@@ -38,10 +38,8 @@ import {
   resetPassword,
 } from "@/APIs/auth/password";
 
-import AuthLayout, {
-  AuthField,
-  authColors,
-} from "../Auth/AuthLayout";
+import AuthLayout, { AuthField } from "../Auth/AuthLayout";
+import { authColors } from "../Auth/authColors";
 
 const ROLES = [
   { value: "TEACHER", label: "معلم" },

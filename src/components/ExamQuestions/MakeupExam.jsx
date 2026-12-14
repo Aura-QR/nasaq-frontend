@@ -1,3 +1,4 @@
+import { makeupId, isMakeup } from "./makeupUtils";
 import { useState } from 'react';
 import { Alert, Button, Checkbox, Chip, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, Radio, RadioGroup, Stack, TextField, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
@@ -6,8 +7,6 @@ import { fetchMakeupCandidates, createMakeupExam } from '@/APIs/school/exams';
 import QuestionTypeFields from './QuestionTypeFields';
 import QuestionMarksSummary from './QuestionMarksSummary';
 import { marksError, serializeQuestion } from '@/utils/examQuestions';
-export const makeupId = x => typeof x === 'object' && x ? x._id || x.id : x;
-export const isMakeup = x => Boolean(x?.isMakeup || x?.originalExamId || x?.originalExam);
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
 const blank = () => ({ question: '', type: 'mcq', options: ['', '', '', ''], correctAnswer: '', marks: '' });
 const dateLabel = x => String(x || '').slice(0,10);

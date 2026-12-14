@@ -10,15 +10,7 @@ import Input from "@/components/Input/Input";
  */
 const SAMPLE_FEES = [9000, 11000, 13000];
 
-export const discountLabel = (d) =>
-  d?.type === "fixed"
-    ? `${Number(d?.amount || 0).toLocaleString("ar-SA")} ريال`
-    : `${Number(d?.percentage || 0)}%`;
 
-export const discountPayload = (d) =>
-  d.type === "fixed"
-    ? { type: "fixed", amount: Number(d.amount) }
-    : { type: "percentage", percentage: Number(d.percentage) };
 
 export default function DiscountFields({ register, errors, watch, setValue }) {
   const type = watch("type") || "percentage";

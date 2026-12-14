@@ -28,9 +28,7 @@ import {
   clearAuthSession,
 } from "@/shared/auth/session";
 
-import {
-  authColors,
-} from "@/pages/Auth/AuthLayout";
+import { authColors } from "@/pages/Auth/authColors";
 
 import nasaqLogo from "@/images/wadq-logo.png";
 

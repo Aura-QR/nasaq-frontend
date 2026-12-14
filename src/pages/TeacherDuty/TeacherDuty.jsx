@@ -43,7 +43,6 @@ import {
   toDateInput,
 } from "@/APIs/school/duty";
 import { fetchMyDay } from "@/APIs/school/notifications";
-import AppContainer from "@/components/Container/Container";
 
 import nasaqLogo from "@/images/wadq-logo.png";
 import { TEACHER_UI } from "@/shared/ui/teacherUi";

@@ -1,4 +1,4 @@
-import { isMakeup, makeupId } from "@/components/ExamQuestions/MakeupExam";
+import { isMakeup, makeupId } from "@/components/ExamQuestions/makeupUtils";
 import {
   useMemo,
   useState,
@@ -27,7 +27,6 @@ import {
   ErrorOutlineRounded,
   EventAvailableRounded,
   HourglassBottomRounded,
-  MenuBookRounded,
   SchoolRounded,
   TimerRounded,
   TuneRounded,

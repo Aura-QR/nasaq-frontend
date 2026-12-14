@@ -12,7 +12,6 @@ import {
 
 import {
   AccountBalanceWalletRounded,
-  AddCardRounded,
   AutoStoriesRounded,
   CheckCircleRounded,
   ClassRounded,
@@ -546,50 +545,6 @@ const SchoolDashboard = () => {
       financialSummary?.netIncome || 0
     );
 
-  const ownerQuickActions = [
-    {
-      to: "/users/students/add",
-      title: "إضافة طالب",
-      description: "إنشاء حساب طالب جديد",
-      icon: <PersonAddAlt1Rounded />,
-    },
-    {
-      to: "/users/teachers/add",
-      title: "إضافة معلم",
-      description: "إضافة معلم للمدرسة",
-      icon: <PersonRounded />,
-    },
-    {
-      to: "/financial/records",
-      title: "مصاريف الطلاب",
-      description: "فتح السجلات الدراسية والمدفوعات",
-      icon: <PaymentsRounded />,
-    },
-    {
-      to: "/financial/additional-fees/add",
-      title: "إضافة رسوم",
-      description: "إنشاء رسوم إضافية جديدة",
-      icon: <AddCardRounded />,
-    },
-    {
-      to: "/school/exams/add",
-      title: "إنشاء اختبار",
-      description: "إضافة اختبار جديد",
-      icon: <QuizRounded />,
-    },
-    {
-      to: "/school/attendance",
-      title: "إدارة الحضور",
-      description: "فتح سجل الحضور والمتابعة",
-      icon: <HowToRegRounded />,
-    },
-    {
-      to: "/school/managers",
-      title: "المديرون والمساعدون",
-      description: "إدارة الحسابات الإدارية",
-      icon: <GroupsRounded />,
-    },
-  ];
 
   const managerQuickActions = [
     {

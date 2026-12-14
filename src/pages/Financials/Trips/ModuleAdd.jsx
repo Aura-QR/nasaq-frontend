@@ -20,7 +20,7 @@ import { createTripTemplate } from "@/APIs/financials/trips";
 import Back from "@/components/Back/Back";
 import Container from "@/components/Container/Container";
 import Input from "@/components/Input/Input";
-import { formFieldsSx, pageCardSx } from "@/components/financial/FinancialShell";
+import { formFieldsSx, pageCardSx } from "@/components/financial/financialStyles";
 
 const ModuleTripsAddPage = () => {
   const navigate = useNavigate();

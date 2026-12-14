@@ -62,16 +62,8 @@ import Container from "@/components/Container/Container";
 import Input from "@/components/Input/Input";
 import Loading from "@/components/Loading";
 
-import {
-  DialogHeader,
-  EmptyState,
-  FormActions,
-  SectionCard,
-  StatCard,
-  StatsGrid,
-  formFieldsSx,
-  pageCardSx,
-} from "@/components/financial/FinancialShell";
+import { DialogHeader, EmptyState, FormActions, SectionCard, StatCard, StatsGrid } from "@/components/financial/FinancialShell";
+import { formFieldsSx, pageCardSx } from "@/components/financial/financialStyles";
 
 import { useBus } from "@/utils/hooks/apis/financials/useBus";
 import { useDiscounts } from "@/utils/hooks/apis/financials/useDiscounts";

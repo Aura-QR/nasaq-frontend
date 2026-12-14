@@ -1,3 +1,4 @@
+import { SUBMISSION_STATE } from "./submissionState";
 import { useRef, useState } from "react";
 import {
   Alert,
@@ -16,11 +17,8 @@ import {
 } from "@mui/material";
 import {
   AddPhotoAlternateRounded,
-  CheckCircleRounded,
   CloseRounded,
-  HourglassTopRounded,
   PictureAsPdfRounded,
-  ReplayRounded,
   UploadFileRounded,
 } from "@mui/icons-material";
 import { toast } from "react-toastify";
@@ -37,11 +35,6 @@ const MAX_FILES = 6;
 const MAX_BYTES = 10 * 1024 * 1024;
 const ACCEPT = "image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf";
 
-export const SUBMISSION_STATE = {
-  submitted: { label: "تم التسليم، بانتظار المراجعة", color: "#4e8dcc", background: "#edf6ff", Icon: HourglassTopRounded },
-  accepted: { label: "قُبل الواجب", color: "#2f9e6a", background: "#e9f7ef", Icon: CheckCircleRounded },
-  returned: { label: "أُعيد للتعديل", color: "#d76760", background: "#fff0ef", Icon: ReplayRounded },
-};
 
 /** صورة الهاتف الكبيرة تُصغَّر قبل الرفع، فيكون أسرع على الإنترنت الضعيف. */
 async function shrink(file) {

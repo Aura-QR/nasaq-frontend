@@ -27,7 +27,6 @@ import {
   CheckCircleRounded,
   FactCheckRounded,
   GradingRounded,
-  HelpOutlineRounded,
   PendingActionsRounded,
   PersonRounded,
   QuizRounded,
@@ -1107,7 +1106,7 @@ const TeacherExamGrading = () => {
             color: "white",
             background: `linear-gradient(110deg, ${colorTokens.gradingNavy} 0%, ${colorTokens.gradingNavyLight} 100%)`,
             "&::before": {
-              content: '\"\"',
+              content: '""',
               position: "absolute",
               width: 210,
               height: 210,

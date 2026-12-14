@@ -24,7 +24,7 @@ import Container from "@/components/Container/Container";
 import Input from "@/components/Input/Input";
 import Loading from "@/components/Loading";
 import Select from "@/components/Select/Select";
-import { formFieldsSx, pageCardSx } from "@/components/financial/FinancialShell";
+import { formFieldsSx, pageCardSx } from "@/components/financial/financialStyles";
 import { getChangedValues } from "@/utils/helpers/getChangedValues";
 import { useFeeConfig } from "@/utils/hooks/apis/financials/useFeeConfig";
 import { useFeeConfigOptions } from "@/utils/hooks/apis/financials/useFeeConfigOptions";

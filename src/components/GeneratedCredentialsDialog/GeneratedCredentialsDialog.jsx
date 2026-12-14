@@ -184,7 +184,6 @@ const CredentialRow = ({
 
 const GeneratedCredentialsDialog = ({
   open,
-  accountLabel = "الحساب",
   username = "",
   usernameLabel = "اسم المستخدم",
   password = "",

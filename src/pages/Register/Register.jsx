@@ -31,10 +31,8 @@ import { toast } from "react-toastify";
 import registerRequest from "@/APIs/auth/register";
 import { persistSessionMeta } from "@/shared/auth/session";
 
-import AuthLayout, {
-  AuthField,
-  authColors,
-} from "../Auth/AuthLayout";
+import AuthLayout, { AuthField } from "../Auth/AuthLayout";
+import { authColors } from "../Auth/authColors";
 
 const EMAIL_PATTERN =
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

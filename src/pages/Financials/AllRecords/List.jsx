@@ -6,7 +6,6 @@ import {
 
 import {
   AccountBalanceWalletRounded,
-  DirectionsBusRounded,
   GroupsRounded,
   PaymentsRounded,
   SchoolRounded,

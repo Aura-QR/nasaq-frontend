@@ -10,7 +10,6 @@ import {
 import {
   Box,
   Button,
-  CircularProgress,
   InputAdornment,
   MenuItem,
   Select,
@@ -55,9 +54,7 @@ import {
   getSchoolStatus,
 } from "@/utils/platform/platformData";
 
-import {
-  authColors,
-} from "@/pages/Auth/AuthLayout";
+import { authColors } from "@/pages/Auth/authColors";
 
 const PlatformSchools = () => {
   const navigate =

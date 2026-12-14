@@ -5,7 +5,7 @@
   TourRounded,
   VisibilityRounded,
 } from "@mui/icons-material";
-import { Box, Button, Paper, Stack } from "@mui/material";
+import { Box, Button, Paper } from "@mui/material";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
@@ -13,14 +13,8 @@ import { deleteTrip } from "@/APIs/financials/trips";
 import Back from "@/components/Back/Back";
 import Container from "@/components/Container/Container";
 import Table from "@/components/Table/Table";
-import {
-  EmptyState,
-  FinancialHeader,
-  SectionCard,
-  StatCard,
-  StatsGrid,
-  pageCardSx,
-} from "@/components/financial/FinancialShell";
+import { EmptyState, FinancialHeader, SectionCard, StatCard, StatsGrid } from "@/components/financial/FinancialShell";
+import { pageCardSx } from "@/components/financial/financialStyles";
 import { formatMoney, mapFeeStatus } from "@/utils/financial/financialUtils";
 import { useTrips } from "@/utils/hooks/apis/financials/useTrips";
 import usePermissions from "@/utils/hooks/usePermissions";

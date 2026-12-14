@@ -9,7 +9,6 @@ import {
   DialogContent,
   DialogTitle,
   Divider,
-  IconButton,
   InputAdornment,
   MenuItem,
   Paper,
@@ -1111,7 +1110,7 @@ const TeacherProjectGrading = () => {
             boxShadow:
               "0 18px 44px rgba(18,47,77,.16)",
             "&::after": {
-              content: '\"\"',
+              content: '""',
               position: "absolute",
               inset: "auto -60px -100px auto",
               width: 260,

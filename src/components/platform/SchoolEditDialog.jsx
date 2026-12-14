@@ -21,9 +21,7 @@ import {
   useState,
 } from "react";
 
-import {
-  authColors,
-} from "@/pages/Auth/AuthLayout";
+import { authColors } from "@/pages/Auth/authColors";
 
 const PHONE_PATTERN =
   /^\+?[0-9\s-]{8,20}$/;

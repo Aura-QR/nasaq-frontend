@@ -33,10 +33,7 @@ import Back from "@/components/Back/Back";
 import Container from "@/components/Container/Container";
 import Input from "@/components/Input/Input";
 import Loading from "@/components/Loading";
-import {
-  formFieldsSx,
-  pageCardSx,
-} from "@/components/financial/FinancialShell";
+import { formFieldsSx, pageCardSx } from "@/components/financial/financialStyles";
 import { useDiscounts } from "@/utils/hooks/apis/financials/useDiscounts";
 import {
   buildInstallmentPlanPayload,

@@ -44,9 +44,7 @@ import {
   normalizeDashboard,
 } from "@/utils/platform/platformData";
 
-import {
-  authColors,
-} from "@/pages/Auth/AuthLayout";
+import { authColors } from "@/pages/Auth/authColors";
 
 const PlatformDashboard = () => {
   const navigate = useNavigate();

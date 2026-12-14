@@ -619,7 +619,6 @@ const TeacherConstraints = () => {
                       {workingDays.map((day) => {
                         const meta = DAYS.find((item) => item.key === day);
                         const state = dayStateOf(blocks, day);
-                        const slots = blocks[day] ?? [];
 
                         return (
                           <Box

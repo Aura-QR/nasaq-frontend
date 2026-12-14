@@ -8,7 +8,6 @@ import {
   LocalPhoneOutlined,
   LockResetRounded,
   MenuBookRounded,
-  PersonRounded,
   RefreshRounded,
   SaveRounded,
   ScheduleRounded,
@@ -543,7 +542,8 @@ const ProfileSkeleton = () => (
 const TeacherProfile = () => {
   const navigate = useNavigate();
   const getAuthUser = useAuthUser();
-  const authState = getAuthUser?.() || {};
+  const authValue = getAuthUser?.();
+  const authState = useMemo(() => authValue || {}, [authValue]);
 
   const [profile, setProfile] = useState(null);
   const [localDraft, setLocalDraft] = useState(() => readLocalDraft());
@@ -1389,10 +1389,10 @@ const TeacherProfile = () => {
               }}
             >
               {[
-                ["جدولي الدراسي", "/teacher/schedule", <ScheduleRounded />],
-                ["فصولي وطلابي", "/teacher/classes", <GroupsRounded />],
-                ["تحضيراتي", "/teacher/preparations", <MenuBookRounded />],
-                ["المكتبة", "/teacher/library", <LibraryBooksRounded />],
+                ["جدولي الدراسي", "/teacher/schedule", <ScheduleRounded key="ScheduleRounded" />],
+                ["فصولي وطلابي", "/teacher/classes", <GroupsRounded key="GroupsRounded" />],
+                ["تحضيراتي", "/teacher/preparations", <MenuBookRounded key="MenuBookRounded" />],
+                ["المكتبة", "/teacher/library", <LibraryBooksRounded key="LibraryBooksRounded" />],
               ].map(([label, path, icon]) => (
                 <Button
                   key={path}

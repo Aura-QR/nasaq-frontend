@@ -13,9 +13,7 @@ import {
 import PlatformHeader from "@/components/platform/PlatformHeader";
 import PlatformSidebar from "@/components/platform/PlatformSidebar";
 
-import {
-  authColors,
-} from "@/pages/Auth/AuthLayout";
+import { authColors } from "@/pages/Auth/authColors";
 
 const PLATFORM_SIDEBAR_WIDTH = 280;
 const PLATFORM_CONTENT_MAX_WIDTH = 1280;

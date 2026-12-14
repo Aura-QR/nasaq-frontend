@@ -542,7 +542,8 @@ const TeacherClasses = () => {
   const navigate = useNavigate();
   const getAuthUser = useAuthUser();
 
-  const authRoot = getAuthUser?.() || {};
+  const authValue = getAuthUser?.();
+  const authRoot = useMemo(() => authValue || {}, [authValue]);
   const currentUser = authRoot?.user || authRoot;
   const teacherId = useMemo(
     () => resolveTeacherId(authRoot, currentUser),
@@ -853,7 +854,7 @@ const TeacherClasses = () => {
               "linear-gradient(115deg, #173E64 0%, #214E78 48%, #2E628E 100%)",
             color: "#fff",
             "&::before": {
-              content: '\"\"',
+              content: '""',
               position: "absolute",
               insetInlineStart: -95,
               top: -115,

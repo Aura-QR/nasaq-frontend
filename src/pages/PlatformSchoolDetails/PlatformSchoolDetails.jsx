@@ -16,7 +16,6 @@ import {
 import {
   Box,
   Button,
-  CircularProgress,
   IconButton,
   Skeleton,
   Stack,
@@ -59,9 +58,7 @@ import {
   unwrapPayload,
 } from "@/utils/platform/platformData";
 
-import {
-  authColors,
-} from "@/pages/Auth/AuthLayout";
+import { authColors } from "@/pages/Auth/authColors";
 
 const extractSchool = (
   payload

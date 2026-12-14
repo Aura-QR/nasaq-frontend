@@ -541,7 +541,7 @@ const ClassSelector = ({
     return () => {
       active = false;
     };
-  }, [filtersKey]);
+  }, [filters, filtersKey]);
 
   /*
    * في شاشة التعديل القديمة قد يكون عندنا classId فقط

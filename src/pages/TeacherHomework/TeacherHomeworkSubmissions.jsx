@@ -34,7 +34,8 @@ import {
   fetchTeacherLessonHomework,
   reviewHomeworkSubmission,
 } from "@/APIs/school/homeworkSubmissions";
-import { SUBMISSION_STATE, SubmissionFiles } from "@/pages/Student/components/HomeworkHandIn";
+import { SubmissionFiles } from "@/pages/Student/components/HomeworkHandIn";
+import { SUBMISSION_STATE } from "@/pages/Student/components/submissionState";
 
 /*
  * تسليمات الواجبات — للمعلم.

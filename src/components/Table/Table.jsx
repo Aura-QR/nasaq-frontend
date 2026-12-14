@@ -629,7 +629,7 @@ const TableItem = ({
                   aria-label="إجراءات أخرى"
                   aria-haspopup="menu"
                   aria-expanded={
-                    Boolean(actionsAnchor)
+                    actionsAnchor
                       ? "true"
                       : undefined
                   }

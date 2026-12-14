@@ -154,16 +154,6 @@ const normalizeUrl = (value) => {
   return `https://${url}`;
 };
 
-const mapSubjectOption = (subject, index) => ({
-  id: normalizeId(subject),
-  name:
-    subject?.subjectName ||
-    subject?.name ||
-    subject?.title ||
-    `مادة ${index + 1}`,
-  code: subjectCode(subject),
-  raw: subject,
-});
 
 const mapYearOption = (year, index) => ({
   id: normalizeId(year),
@@ -450,6 +440,20 @@ const TeacherLibrary = () => {
     [subjectMap, yearMap]
   );
 
+  const selectedOffering =
+    subjectFilter !== "all"
+      ? assignedOfferings.find(
+          (offering) => offering.id === subjectFilter
+        ) ||
+        knownOfferings.find(
+          (offering) => offering.id === subjectFilter
+        )
+      : null;
+
+  const selectedSubjectId =
+    normalizeId(selectedOffering?.subjectId);
+
+
   const loadData = useCallback(
     async ({ silent = false } = {}) => {
       silent ? setRefreshing(true) : setLoading(true);
@@ -486,19 +490,6 @@ const TeacherLibrary = () => {
          * نحصل على subjectId من الـOffering المسند للمعلم.
          * لو لم نجده لأي سبب، نرجع للسلوك القديم الآمن بدل كسر الصفحة.
          */
-        const selectedOffering =
-          subjectFilter !== "all"
-            ? assignedOfferings.find(
-                (offering) => offering.id === subjectFilter
-              ) ||
-              knownOfferings.find(
-                (offering) => offering.id === subjectFilter
-              )
-            : null;
-
-        const selectedSubjectId =
-          normalizeId(selectedOffering?.subjectId);
-
         const libraryRequest =
           subjectFilter !== "all" && selectedSubjectId
             ? fetchLibraryBySubject(selectedSubjectId)
@@ -655,7 +646,7 @@ const TeacherLibrary = () => {
         setRefreshing(false);
       }
     },
-    [subjectFilter]
+    [subjectFilter, selectedSubjectId]
   );
 
   useEffect(() => {

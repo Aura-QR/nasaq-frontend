@@ -196,7 +196,7 @@ export default function AnnouncementCarousel({ compact = false, variant, onHasAn
     }).catch(() => { if (active) onHasAnnouncements?.(false); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, []);
+  }, [onHasAnnouncements]);
   const next = useCallback(() => { setPaused(false); setIndex(i => (i + 1) % items.length); }, [items.length]);
   const prev = () => { setPaused(false); setIndex(i => (i - 1 + items.length) % items.length); };
   useEffect(() => {

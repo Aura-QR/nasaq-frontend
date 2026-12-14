@@ -117,27 +117,11 @@ const extractPagination = (
 const useTeachers = (
   filters = {}
 ) => {
-  const normalizedFilters =
-    useMemo(
-      () =>
-        normalizeTeacherFilters(
-          filters
-        ),
-      [
-        JSON.stringify(
-          filters
-        ),
-      ]
-    );
-
-  const filtersKey =
-    useMemo(
-      () =>
-        JSON.stringify(
-          normalizedFilters
-        ),
-      [normalizedFilters]
-    );
+  const rawFiltersKey = JSON.stringify(filters);
+  const normalizedFilters = useMemo(
+    () => normalizeTeacherFilters(JSON.parse(rawFiltersKey)),
+    [rawFiltersKey]
+  );
 
   const [
     teachers,
@@ -214,7 +198,7 @@ const useTeachers = (
 
       return nextTeachers;
     },
-    [filtersKey]
+    [normalizedFilters]
   );
 
   useEffect(() => {
@@ -268,7 +252,7 @@ const useTeachers = (
     return () => {
       active = false;
     };
-  }, [filtersKey]);
+  }, [normalizedFilters]);
 
   return {
     teachers,

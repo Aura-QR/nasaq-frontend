@@ -87,37 +87,7 @@ const getTeacherName = (value) => {
   );
 };
 
-const getStudentName = (student) => {
-  if (!student) return "طالب";
 
-  return (
-    student?.name ||
-    [
-      student?.firstName,
-      student?.fatherName,
-      student?.familyName,
-    ]
-      .filter(Boolean)
-      .join(" ") ||
-    student?.schoolEmail ||
-    "طالب"
-  );
-};
-
-const getInitials = (student) => {
-  const name = getStudentName(student);
-
-  return (
-    name
-      .split(" ")
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) =>
-        part.charAt(0)
-      )
-      .join("") || "ط"
-  );
-};
 
 const getStatusInfo = (value) => {
   const normalized =

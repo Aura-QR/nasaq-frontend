@@ -8,7 +8,7 @@ import { EmptyState, FinancialHeader, SectionCard, StatCard, StatsGrid } from "@
 import { deleteDiscount } from "@/APIs/financials/discounts";
 import { useDiscounts } from "@/utils/hooks/apis/financials/useDiscounts";
 import usePermissions from "@/utils/hooks/usePermissions";
-import { discountLabel } from "./DiscountFields";
+import { discountLabel } from "./discountUtils";
 const headers=["اسم الخصم","قيمة الخصم","الحالة"],body=["name","percentage","isActive"];
 const DiscountsListPage=()=>{
  const {discounts=[],loading,setDiscounts}=useDiscounts(), permissions=usePermissions("financial");

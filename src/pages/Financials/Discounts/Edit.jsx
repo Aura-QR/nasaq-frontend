@@ -8,9 +8,11 @@ import { editDiscount } from "@/APIs/financials/discounts";
 import Back from "@/components/Back/Back";
 import Container from "@/components/Container/Container";
 import Loading from "@/components/Loading";
-import { FormActions, formFieldsSx, pageCardSx } from "@/components/financial/FinancialShell";
+import { FormActions } from "@/components/financial/FinancialShell";
+import { formFieldsSx, pageCardSx } from "@/components/financial/financialStyles";
 import { useDiscount } from "@/utils/hooks/apis/financials/useDiscount";
-import DiscountFields, { discountPayload } from "./DiscountFields";
+import DiscountFields from "./DiscountFields";
+import { discountPayload } from "./discountUtils";
 
 const DiscountsEditPage = () => {
   const { register, handleSubmit, watch, setValue, reset, formState: { errors, isDirty } } = useForm();

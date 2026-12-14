@@ -1,5 +1,5 @@
 import usePermissions from "@/utils/hooks/usePermissions";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Alert, Box, Button, Checkbox, Chip, CircularProgress, FormControlLabel, IconButton, Paper, Stack, TextField, Tooltip, Typography,
 } from "@mui/material";
@@ -67,7 +67,7 @@ export default function RemoteLearningAdmin() {
     }
   };
 
-  const load = async () => {
+  const load = useCallback(async () => {
     const [d, s, t] = await Promise.all([fetchRemoteDays(), permissions.add ? fetchStages() : null, fetchTeacherLinks()]);
     setDays(Array.isArray(d?.data) ? d.data : []);
     const st = s?.data?.items || s?.data || [];
@@ -76,10 +76,10 @@ export default function RemoteLearningAdmin() {
     setTeachers(tl);
     setLinks(Object.fromEntries(tl.map((x) => [x._id, x.meetingUrl || ""])));
     setLoading(false);
-  };
+  }, [permissions.add]);
   useEffect(() => {
     load();
-  }, []);
+  }, [load]);
 
   const missing = useMemo(() => teachers.filter((t) => !t.meetingUrl).length, [teachers]);
 

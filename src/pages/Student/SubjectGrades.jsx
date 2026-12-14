@@ -31,7 +31,6 @@ import {
 } from "react-router-dom";
 
 import Container from "@/components/Container/Container";
-import SUBJECT_PALETTES from "@/utils/constants/SubjectPalettes";
 
 import {
   useGradesCriteria,
@@ -199,25 +198,7 @@ const SubjectGrades = () => {
     [subjectsList, id]
   );
 
-  const subjectIndex = useMemo(
-    () =>
-      subjectsList.findIndex(
-        (subject) =>
-          String(
-            subject?._id ||
-              subject?.id ||
-              subject?.subjectOfferingId?._id ||
-              subject?.subjectOfferingId?.id ||
-              ""
-          ) === String(id)
-      ),
-    [subjectsList, id]
-  );
 
-  const palette =
-    subjectIndex >= 0
-      ? SUBJECT_PALETTES[subjectIndex % SUBJECT_PALETTES.length]
-      : SUBJECT_PALETTES[0];
 
   const subjectDetails = {
     subjectName: getSubjectName(grades, selectedSubject),
