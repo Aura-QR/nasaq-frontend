@@ -81,7 +81,7 @@ test("splitSuggestions, adminRoleLabel, formatLoadSummary, getHistoryTeacherName
   );
 
   assert.equal(adminRoleLabel("SUPERVISOR"), "مدير المدرسة");
-  assert.equal(adminRoleLabel("MANAGER"), "إداري/ة");
+  assert.equal(adminRoleLabel("MANAGER"), "مساعد إداري");
 
   assert.equal(
     formatLoadSummary({ periodsToday: 3, coversToday: 1, weeklyPeriods: 18 }),

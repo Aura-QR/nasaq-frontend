@@ -305,10 +305,10 @@ test('OWNER sidebar (ministry) swaps توزيع الدرجات for السجل ا
   );
 });
 
-test('SUPERVISOR sidebar excludes curriculum and delete-request, includes personal attendance and cover', () => {
+test('SUPERVISOR sidebar includes curriculum, personal attendance and cover, excludes delete-request', () => {
   const menu = renderSidebarMenu({ role: 'SUPERVISOR', gradingSystem: 'flexible' });
   const allPaths = menu.flatMap((c) => c.items.map((i) => i.to));
-  assert.ok(!allPaths.includes('/school/curriculum'));
+  assert.ok(allPaths.includes('/school/curriculum'));
   assert.ok(!allPaths.includes('/school/delete-request'));
   assert.ok(allPaths.includes('/school/managers'));
   assert.ok(allPaths.includes('/school/academic-years'));

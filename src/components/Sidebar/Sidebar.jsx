@@ -1,4 +1,4 @@
-import { ROLE_LABELS } from "@/shared/auth/roleLabels";
+import { ROLE_LABELS } from "../../shared/auth/roleLabels.js";
 import useGradingSystem from "@/utils/hooks/useGradingSystem";
 import "./Sidebar.scss";
 

@@ -118,10 +118,10 @@ test('name, id, role, verification, duration, and location helpers match existin
   assert.equal(getStaffName({}), 'إداري / مشرف');
   assert.equal(getStaffId({ staffId: { _id: 'u9' } }), 'u9');
 
-  assert.equal(roleLabel('SUPERVISOR'), 'مشرف');
+  assert.equal(roleLabel('SUPERVISOR'), 'مدير المدرسة');
   assert.equal(roleLabel('STAFF', 'حارس'), 'حارس');
   assert.equal(roleLabel('STAFF'), 'موظف خدمات');
-  assert.equal(roleLabel('MANAGER'), 'مدير / إداري');
+  assert.equal(roleLabel('MANAGER'), 'مساعد إداري');
 
   assert.equal(verificationLabel({ gps: true, network: true }), 'GPS + شبكة');
   assert.equal(verificationLabel({ gps: true, network: false }), 'GPS فقط');

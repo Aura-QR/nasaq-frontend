@@ -182,8 +182,8 @@ test('AppRouter declares every expected route with its exact guard chain and tar
     { path: '/school/managers/add', guards: ['AuthenticatedRoute(/login)', 'RoleRoute(OWNER,SUPERVISOR)'], element: 'LAZY:@/pages/SchoolManagers/Add' },
     { path: '/school/permissions', guards: ['AuthenticatedRoute(/login)', 'RoleRoute(OWNER,SUPERVISOR)'], element: 'LAZY:@/pages/SchoolPermissions/SchoolPermissions' },
 
-    // Curriculum (Owner / Manager)
-    { path: '/school/curriculum', guards: ['AuthenticatedRoute(/login)', 'RoleRoute(OWNER,MANAGER)'], element: 'LAZY:@/pages/School/Curriculum/CurriculumManagement' },
+    // Curriculum (Owner / Supervisor / Manager)
+    { path: '/school/curriculum', guards: ['AuthenticatedRoute(/login)', 'RoleRoute(OWNER,SUPERVISOR,MANAGER)'], element: 'LAZY:@/pages/School/Curriculum/CurriculumManagement' },
 
     // School administration (OWNER, SUPERVISOR, MANAGER)
     { path: '/school/announcements', guards: ['AuthenticatedRoute(/login)', 'RoleRoute(OWNER,SUPERVISOR,MANAGER)'], element: 'RequirePermission(announcements:read)->LAZY:@/pages/Announcements/AnnouncementsManagement' },

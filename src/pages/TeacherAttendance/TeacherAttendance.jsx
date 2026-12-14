@@ -543,6 +543,7 @@ const TeacherAttendance = () => {
   // The URL is initial navigation context, not an instruction to reselect a
   // lecture every time a date-dependent request finishes.
   const selectedLectureIdRef = useRef(searchParams.get("lectureId") || "");
+  const requestedClassIdRef = useRef(searchParams.get("classId") || "");
   const initialDateAlignmentDoneRef = useRef(false);
 
   const [sheet, setSheet] = useState(null);
@@ -661,7 +662,7 @@ const TeacherAttendance = () => {
 
 
       const requestedLectureId = selectedLectureIdRef.current;
-      const requestedClassId = searchParams.get("classId") || "";
+      const requestedClassId = requestedClassIdRef.current;
       const requestedLecture = list.find((item) => normalizeId(item) === requestedLectureId);
       const classMatches = requestedClassId
         ? list.filter((item) => getClassId(item) === requestedClassId)
@@ -694,7 +695,7 @@ const TeacherAttendance = () => {
 
     }
 
-  }, [teacherId, isCoverAdmin, selectedDate, searchParams]);
+  }, [teacherId, isCoverAdmin, selectedDate]);
 
 
 
@@ -792,7 +793,10 @@ const TeacherAttendance = () => {
 
       const classId = getClassId(selectedLecture);
 
-      if (classId) next.set("classId", classId);
+      if (classId) {
+        requestedClassIdRef.current = classId;
+        next.set("classId", classId);
+      }
 
     }
 
