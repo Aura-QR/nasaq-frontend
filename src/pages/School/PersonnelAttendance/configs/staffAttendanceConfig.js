@@ -47,9 +47,9 @@ export const staffAttendanceConfig = {
     pageSubtitle:
       "إعداد التسجيل الذاتي ومراجعة سجل حضور الموظفين والإدخالات اليدوية والتقارير.",
     todayChipLabel: "اليوم",
-    personLabel: "الإداري / المشرف",
-    personPlaceholder: "اختر الإداري / المشرف",
-    selectPersonError: "اختر الإداري / المشرف",
+    personLabel: "الموظف",
+    personPlaceholder: "اختر الموظف",
+    selectPersonError: "اختر الموظف",
     loadRecordsError: "تعذر تحميل سجل حضور الموظفين",
     loadSummaryError: "تعذر تحميل تقرير حضور الموظفين",
     loadDirectoryError: "تعذر تحميل قائمة الموظفين",

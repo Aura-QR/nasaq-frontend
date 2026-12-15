@@ -123,7 +123,7 @@ export default function StaffSummarySection({
 
           <TextField
             select
-            label="الإداري / المشرف"
+            label="الموظف"
             value={summaryRange.staffId}
             onChange={(event) =>
               setSummaryRange((current) => ({
@@ -242,7 +242,7 @@ export default function StaffSummarySection({
       </Box>
 
       <Alert severity="info" sx={{ borderRadius: "14px" }}>
-        {"\"غير مقاس\""} لا يعني أن الإداري / المشرف حضر أو انصرف في الموعد؛ بل يعني أن جدول
+        {"\"غير مقاس\""} لا يعني أن الموظف حضر أو انصرف في الموعد؛ بل يعني أن جدول
         المدرسة لم يكن يحتوي على وقت بداية أو نهاية يمكن القياس عليه في ذلك اليوم.
       </Alert>
 
