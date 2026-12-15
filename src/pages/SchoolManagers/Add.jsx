@@ -52,6 +52,7 @@ import {
   ROLES,
   normalizeRole,
 } from "@/shared/auth/roles";
+import { getRoleLabel } from "@/shared/auth/roleLabels";
 import { colorTokens } from "../../utils/theme/colorTokens.js";
 
 const EMAIL_PATTERN =
@@ -442,7 +443,7 @@ const SchoolManagerAdd = () => {
                             fontSize: 18,
                           }}
                         />
-                        مدير
+                        {getRoleLabel("MANAGER")}
                       </ToggleButton>
                     </ToggleButtonGroup>
 

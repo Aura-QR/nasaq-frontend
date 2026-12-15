@@ -293,7 +293,7 @@ export default function StaffSummarySection({
                     >
                       <TableCell align="right">
                         <Typography sx={{ color: "#122F4D", fontSize: 11, fontWeight: 900 }}>
-                          {row?.name || "إداري / مشرف"}
+                          {row?.name || "موظف"}
                         </Typography>
                       </TableCell>
 

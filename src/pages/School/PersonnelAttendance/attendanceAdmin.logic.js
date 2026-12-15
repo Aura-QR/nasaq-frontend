@@ -271,7 +271,7 @@ export const getStaffName = (recordOrStaff) =>
   recordOrStaff?.username ||
   recordOrStaff?.fullName ||
   recordOrStaff?.email ||
-  "إداري / مشرف";
+  "موظف";
 
 export const getStaffId = (item) =>
   normalizeId(item?.staffId || item?.staff || item?._id || item?.id || "");

@@ -42,7 +42,7 @@ export const fetchStaffAttendanceSettings = async () => {
   } catch (error) {
     return getErrorResult(
       error,
-      "تعذر تحميل إعدادات حضور الإداريين والمشرفين"
+      "تعذر تحميل إعدادات حضور الموظفين"
     );
   }
 };
@@ -100,7 +100,7 @@ export const updateStaffAttendanceSettings = async (data = {}) => {
   } catch (error) {
     return getErrorResult(
       error,
-      "تعذر حفظ إعدادات حضور الإداريين والمشرفين"
+      "تعذر حفظ إعدادات حضور الموظفين"
     );
   }
 };
@@ -172,7 +172,7 @@ export const fetchStaffDirectory = async (params = {}) => {
     });
     return response.data;
   } catch (error) {
-    return getErrorResult(error, "تعذر تحميل قائمة الإداريين والمشرفين");
+    return getErrorResult(error, "تعذر تحميل قائمة الموظفين");
   }
 };
 
@@ -183,7 +183,7 @@ export const fetchStaffAttendanceAdmin = async (params = {}) => {
     });
     return response.data;
   } catch (error) {
-    return getErrorResult(error, "تعذر تحميل سجل حضور الإداريين والمشرفين");
+    return getErrorResult(error, "تعذر تحميل سجل حضور الموظفين");
   }
 };
 
@@ -342,7 +342,7 @@ export const fetchStaffLateReasons = async ({
     const response = await api.get(`${ENDPOINT}/late-reasons`, { params });
     return response.data;
   } catch (error) {
-    return getErrorResult(error, "تعذر تحميل أعذار تأخير الإداريين والمشرفين");
+    return getErrorResult(error, "تعذر تحميل أعذار تأخير الموظفين");
   }
 };
 

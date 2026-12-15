@@ -115,7 +115,7 @@ test('name, id, role, verification, duration, and location helpers match existin
   assert.equal(getTeacherName({ teacherId: { firstName: 'أحمد', familyName: 'علي' } }), 'أحمد علي');
   assert.equal(getTeacherName({}), 'معلم');
   assert.equal(getStaffName({ username: 'guard01' }), 'guard01');
-  assert.equal(getStaffName({}), 'إداري / مشرف');
+  assert.equal(getStaffName({}), 'موظف');
   assert.equal(getStaffId({ staffId: { _id: 'u9' } }), 'u9');
 
   assert.equal(roleLabel('SUPERVISOR'), 'مدير المدرسة');
