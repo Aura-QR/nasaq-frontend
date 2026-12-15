@@ -130,7 +130,7 @@ const displayStaffName = (row) => {
       profile?.fullName ||
       profile?.username ||
       profile?.email ||
-      "إداري / مشرف"
+      "موظف"
     );
   }
 
@@ -151,7 +151,7 @@ const displayStaffName = (row) => {
     profile?.fullName ||
     profile?.username ||
     profile?.email ||
-    "إداري / مشرف"
+    "موظف"
   );
 };
 
@@ -203,7 +203,7 @@ const displayStaffRole = (row) => {
   if (role === "MANAGER") return "مساعد إداري";
   // A guard reads as «حارس» when the school entered one.
   if (role === "STAFF") return row?.jobLabel || row?._directoryProfile?.jobLabel || "موظف خدمات";
-  return "إداري / مشرف";
+  return "موظف";
 };
 
 const returnClock = (value) => (value ? new Date(value).toLocaleTimeString("ar-SA-u-ca-gregory", { hour: "2-digit", minute: "2-digit" }) : "");
@@ -265,7 +265,7 @@ const StaffLeaveRequests = ({ personal = false }) => {
           toast.error(
             staffResponse?.message ||
               managersResponse?.message ||
-              "تعذر تحميل قائمة الإداريين والمشرفين"
+              "تعذر تحميل قائمة الموظفين"
           );
         }
       }
@@ -359,7 +359,7 @@ const StaffLeaveRequests = ({ personal = false }) => {
       return;
     }
     if (canCreateForOthers && !createForm.staffId) {
-      toast.error("اختر الإداري / المشرف");
+      toast.error("اختر الموظف");
       return;
     }
 
@@ -447,7 +447,7 @@ const StaffLeaveRequests = ({ personal = false }) => {
               <Stack direction="row" alignItems="center" spacing={0.8}>
                 <EventBusyRounded sx={{ color: "#B78430" }} />
                 <Typography sx={{ fontSize: 20, fontWeight: 900, color: "#122F4D" }}>
-                  {personal ? "استئذاناتي" : "استئذانات الإداريين والمشرفين"}
+                  {personal ? "استئذاناتي" : "استئذانات الموظفين"}
                 </Typography>
               </Stack>
               <Typography sx={{ mt: 0.35, fontSize: 11, color: "#708198" }}>
@@ -508,7 +508,7 @@ const StaffLeaveRequests = ({ personal = false }) => {
               <TextField
                 select
                 size="small"
-                label="الإداري / المشرف"
+                label="الموظف"
                 value={staffId}
                 onChange={(event) => setStaffId(event.target.value)}
                 sx={{ minWidth: 220 }}
@@ -655,7 +655,7 @@ const StaffLeaveRequests = ({ personal = false }) => {
             {canCreateForOthers ? (
               <TextField
                 select
-                label="الإداري / المشرف"
+                label="الموظف"
                 value={createForm.staffId}
                 onChange={(event) => setCreateForm((current) => ({ ...current, staffId: event.target.value }))}
                 fullWidth

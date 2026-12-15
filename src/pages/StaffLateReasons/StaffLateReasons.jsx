@@ -36,6 +36,7 @@ import {
   reviewStaffLateReason,
 } from "@/APIs/school/staffAttendance";
 import { colorTokens } from "../../utils/theme/colorTokens.js";
+import { getRoleLabel } from "@/shared/auth/roleLabels";
 
 
 const STATUSES = [
@@ -127,7 +128,7 @@ const staffName = (item) => {
     profile?.fullName ||
     profile?.username ||
     profile?.email ||
-    "إداري / مشرف"
+    "موظف"
   );
 };
 
@@ -227,7 +228,7 @@ const StaffLateReasons = () => {
           toast.error(
             staffResponse?.message ||
               managersResponse?.message ||
-              "تعذر تحميل قائمة الإداريين والمشرفين"
+              "تعذر تحميل قائمة الموظفين"
           );
         }
       }
@@ -341,7 +342,7 @@ const StaffLateReasons = () => {
             <ScheduleRounded sx={{ color: `var(--color-navy, ${colorTokens.navy})` }} />
             <Box>
               <Typography sx={{ fontWeight: 900, fontSize: 18 }}>
-                أعذار تأخير الإداريين والمشرفين
+                أعذار تأخير الموظفين
               </Typography>
               <Typography sx={{ fontSize: 12, color: "text.secondary" }}>
                 مراجعة أسباب التأخير ومتابعة حالات التأخير التي لم يُكتب لها عذر بعد
@@ -383,7 +384,7 @@ const StaffLateReasons = () => {
             <TextField
               select
               size="small"
-              label="الإداري / المشرف"
+              label="الموظف"
               value={staffId}
               onChange={(event) => setStaffId(event.target.value)}
               sx={{ minWidth: 220 }}
@@ -459,11 +460,11 @@ const StaffLateReasons = () => {
                       useFlexGap
                     >
                       <Typography sx={{ fontWeight: 900, fontSize: 14 }}>
-                        {row.staffName || "إداري / مشرف"}
+                        {row.staffName || "موظف"}
                       </Typography>
                       <Chip
                         size="small"
-                        label={row.role === "SUPERVISOR" ? "مدير المدرسة" : row.role === "STAFF" ? "موظف خدمات" : "مساعد إداري"}
+                        label={getRoleLabel(row.role)}
                       />
                       <Chip size="small" label={row.date} />
                       <Chip
