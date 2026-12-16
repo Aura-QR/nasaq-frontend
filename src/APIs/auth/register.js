@@ -23,6 +23,14 @@ export const registerRequest = async (payload) => {
   try {
     const rawPhone = payload?.phone?.trim();
     const normalizedPhone = rawPhone ? normalizePhone(rawPhone) : undefined;
+    const normalizedCity = normalizeText(payload?.city);
+    const normalizedMessage = normalizeText(payload?.message);
+    const parsedExpectedStudents =
+      payload?.expectedStudents !== "" &&
+      payload?.expectedStudents !== null &&
+      payload?.expectedStudents !== undefined
+        ? Number.parseInt(String(payload.expectedStudents), 10)
+        : NaN;
 
     const requestBody = {
       schoolName: normalizeText(
@@ -39,6 +47,19 @@ export const registerRequest = async (payload) => {
 
       ...(normalizedPhone
         ? { phone: normalizedPhone }
+        : {}),
+
+      ...(normalizedCity
+        ? { city: normalizedCity }
+        : {}),
+
+      ...(Number.isFinite(parsedExpectedStudents) &&
+      parsedExpectedStudents > 0
+        ? { expectedStudents: parsedExpectedStudents }
+        : {}),
+
+      ...(normalizedMessage
+        ? { message: normalizedMessage }
         : {}),
 
       ownerName: normalizeText(

@@ -1,4 +1,5 @@
 import axios from "axios";
+import { isBlockedSchoolCode } from "@/utils/platform/subscriptionStatus";
 
 const getApiError = (
   error,
@@ -58,18 +59,28 @@ const getApiError = (
       fallbackMessage;
   }
 
+  const errorCode =
+    responseData?.code;
+
   return {
     status: false,
 
     /*
-     * 401 يعني أن الخروج جارٍ بالفعل. الشاشة على وشك أن تُستبدل بصفحة
-     * الدخول، فرسالة "غير مصرح" لا تضيف شيئًا.
+     * 401 يعني أن الخروج جارٍ بالفعل. وكذلك 403 برمز حظر مدرسة يعني
+     * إنهاء الجلسة والانتقال لصفحة الدخول، فرسالة التوست لا تضيف شيئًا.
      */
     silent:
       error?.response?.status ===
-      401,
+        401 ||
+      (error?.response?.status ===
+        403 &&
+        isBlockedSchoolCode(
+          errorCode
+        )),
 
     message,
+
+    code: errorCode,
 
     statusCode:
       error?.response?.status ||

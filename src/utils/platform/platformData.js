@@ -83,7 +83,8 @@ export const getSchoolStatus = (
   school
 ) => {
   const rawStatus = String(
-    school?.status ||
+    school?.subscriptionStatus ||
+      school?.status ||
       school?.tenantStatus ||
       school?.state ||
       ""
@@ -92,11 +93,23 @@ export const getSchoolStatus = (
     .toLowerCase();
 
   if (
+    [
+      "pending",
+      "trialing",
+      "active",
+      "expired",
+      "suspended",
+      "rejected",
+    ].includes(rawStatus)
+  ) {
+    return rawStatus;
+  }
+
+  if (
     school?.isActive === false ||
     school?.active === false ||
     school?.isSuspended === true ||
     [
-      "suspended",
       "inactive",
       "disabled",
       "blocked",
@@ -105,7 +118,7 @@ export const getSchoolStatus = (
     return "suspended";
   }
 
-  return "active";
+  return rawStatus || "active";
 };
 
 export const formatSchoolDate = (
@@ -200,19 +213,23 @@ export const normalizeDashboard = (
     data?.schools ||
     {};
 
+  const platformMetrics =
+    data?.platform ||
+    metrics?.platform ||
+    {};
+
   const sources = [
+    platformMetrics,
     metrics,
     schoolMetrics,
     data,
   ];
 
   const activeFromList =
-    schools.filter(
-      (school) =>
-        getSchoolStatus(
-          school
-        ) === "active"
-    ).length;
+    schools.filter((school) => {
+      const status = getSchoolStatus(school);
+      return status === "active" || status === "trialing";
+    }).length;
 
   const suspendedFromList =
     schools.filter(
@@ -221,6 +238,26 @@ export const normalizeDashboard = (
           school
         ) === "suspended"
     ).length;
+
+  const pendingFromList =
+    schools.filter(
+      (school) =>
+        getSchoolStatus(
+          school
+        ) === "pending"
+    ).length;
+
+  const expiringFromList =
+    schools.filter((school) => {
+      const status = getSchoolStatus(school);
+      return (
+        (status === "active" || status === "trialing") &&
+        school?.daysLeft !== null &&
+        school?.daysLeft !== undefined &&
+        Number(school.daysLeft) >= 0 &&
+        Number(school.daysLeft) <= 30
+      );
+    }).length;
 
   const now = new Date();
 
@@ -302,6 +339,28 @@ export const normalizeDashboard = (
           "monthlyRegistrations",
         ],
         newThisMonthFromList
+      ),
+
+    pendingRequests:
+      readNumber(
+        sources,
+        [
+          "pendingRequests",
+          "pendingSchools",
+          "pending",
+        ],
+        pendingFromList
+      ),
+
+    expiringSoon:
+      readNumber(
+        sources,
+        [
+          "expiringSoon",
+          "expiringSchools",
+          "expiring",
+        ],
+        expiringFromList
       ),
 
     recentSchools:

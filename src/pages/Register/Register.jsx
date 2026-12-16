@@ -4,9 +4,14 @@ import {
   ArrowBackRounded,
   BadgeOutlined,
   BusinessOutlined,
+  CheckCircleRounded,
   EmailOutlined,
+  GroupsOutlined,
+  HomeRounded,
   LinkRounded,
+  LocationCityOutlined,
   LockOutlined,
+  NotesOutlined,
   PhoneOutlined,
   VisibilityOffOutlined,
   VisibilityOutlined,
@@ -25,11 +30,9 @@ import {
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
-import { useSignIn } from "react-auth-kit";
 import { toast } from "react-toastify";
 
 import registerRequest from "@/APIs/auth/register";
-import { persistSessionMeta } from "@/shared/auth/session";
 
 import AuthLayout, { AuthField } from "../Auth/AuthLayout";
 import { authColors } from "../Auth/authColors";
@@ -73,10 +76,14 @@ const isSuccessfulResponse = (response) => {
 
 const Register = () => {
   const navigate = useNavigate();
-  const signIn = useSignIn();
 
   const [loading, setLoading] =
     useState(false);
+
+  const [
+    submittedSchoolName,
+    setSubmittedSchoolName,
+  ] = useState("");
 
   const [
     showOwnerPassword,
@@ -100,6 +107,9 @@ const Register = () => {
       slug: "",
       schoolEmail: "",
       phone: "",
+      city: "",
+      expectedStudents: "",
+      message: "",
 
       ownerName: "",
       ownerUsername: "",
@@ -130,6 +140,15 @@ const Register = () => {
         phone:
           data.phone.trim(),
 
+        city:
+          data.city.trim(),
+
+        expectedStudents:
+          data.expectedStudents,
+
+        message:
+          data.message.trim(),
+
         ownerName:
           data.ownerName.trim(),
 
@@ -156,82 +175,10 @@ const Register = () => {
         return;
       }
 
-      const token =
-        response?.accessToken;
-      const user =
-        response?.user;
-      const school =
-        response?.school;
-
-      if (token && user) {
-        const role =
-          user.role || "OWNER";
-
-        const schoolId =
-          school?.id ||
-          user.schoolId ||
-          "";
-
-        const permissions = [
-          "*",
-        ];
-
-        const signedIn = signIn({
-          token,
-
-          expiresIn:
-            60 * 24 * 30,
-
-          tokenType:
-            "Bearer",
-
-          authState: {
-            user,
-            role,
-            schoolId,
-            permissions,
-          },
-        });
-
-        if (signedIn) {
-          persistSessionMeta({
-            user,
-            role,
-            permissions,
-            schoolId,
-          });
-
-          toast.success(
-            response?.message ||
-              "تم إنشاء المدرسة وتسجيل الدخول بنجاح"
-          );
-
-          navigate(
-            "/users/students",
-            {
-              replace: true,
-            }
-          );
-
-          return;
-        }
-      }
-
-      toast.success(
-        response?.message ||
-          "تم إنشاء المدرسة وحساب المالك بنجاح"
+      setSubmittedSchoolName(
+        response?.school?.name ||
+          payload.schoolName
       );
-
-      navigate("/login", {
-        replace: true,
-
-        state: {
-          registered: true,
-
-          email:
-            payload.ownerEmail,
-        },
-      });
     } catch (error) {
       console.error(
         "School registration error:",
@@ -241,12 +188,122 @@ const Register = () => {
       toast.error(
         error?.response?.data?.message ||
           error?.message ||
-          "حدث خطأ أثناء إنشاء المدرسة"
+          "حدث خطأ أثناء إرسال طلب الاشتراك"
       );
     } finally {
       setLoading(false);
     }
   };
+
+  if (submittedSchoolName) {
+    return (
+      <AuthLayout
+        activeMode="register"
+        title="أنشئ مدرستك في نَسّق"
+        description="سجّل بيانات المدرسة وحساب المالك لبدء إدارة المنصة من مكان واحد."
+      >
+        <Box
+          sx={{
+            p: { xs: 2.5, sm: 3.5 },
+            textAlign: "center",
+            borderRadius: "20px",
+            backgroundColor: authColors.cream,
+            border: `1px solid ${authColors.border}`,
+            boxShadow: "0 14px 36px rgba(36,74,112,0.08)",
+          }}
+        >
+          <Box
+            sx={{
+              width: 72,
+              height: 72,
+              mx: "auto",
+              mb: 2,
+              display: "grid",
+              placeItems: "center",
+              borderRadius: "20px",
+              color: "#29734A",
+              backgroundColor: "rgba(116,201,154,0.18)",
+              border: "1px solid rgba(41,115,74,0.25)",
+              "& svg": {
+                fontSize: 38,
+              },
+            }}
+          >
+            <CheckCircleRounded />
+          </Box>
+
+          <Typography
+            sx={{
+              color: authColors.navyDeep,
+              fontSize: { xs: "19px", sm: "22px" },
+              fontWeight: 800,
+            }}
+          >
+            تم استلام طلب اشتراككم
+          </Typography>
+
+          <Box
+            sx={{
+              mt: 1.5,
+              px: 2,
+              py: 0.9,
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 0.8,
+              borderRadius: "999px",
+              color: authColors.navy,
+              backgroundColor: authColors.goldSoft,
+              border: `1px solid rgba(211,164,79,0.45)`,
+              fontSize: "13px",
+              fontWeight: 800,
+            }}
+          >
+            <BusinessOutlined sx={{ fontSize: 18, color: authColors.goldDark }} />
+            <span>{submittedSchoolName}</span>
+          </Box>
+
+          <Typography
+            sx={{
+              mt: 2,
+              color: authColors.text,
+              fontSize: "14px",
+              lineHeight: 1.9,
+            }}
+          >
+            شكرًا لاهتمامكم بمنصة نسق. سيتواصل معكم فريقنا خلال يوم عمل لإتمام الاشتراك وتفعيل حساب المدرسة.
+          </Typography>
+
+          <Button
+            fullWidth
+            type="button"
+            onClick={() => navigate("/")}
+            startIcon={<HomeRounded />}
+            sx={{
+              minHeight: 54,
+              mt: 3,
+              px: 2.5,
+              borderRadius: "15px",
+              color: authColors.goldSoft,
+              background: `linear-gradient(135deg, ${authColors.navyLight} 0%, ${authColors.navyDark} 100%)`,
+              boxShadow: "0 15px 32px rgba(7,22,41,0.22)",
+              fontSize: "14px",
+              fontWeight: 800,
+              textTransform: "none",
+              "& .MuiButton-startIcon": {
+                ml: 0.9,
+                mr: 0,
+              },
+              "&:hover": {
+                background: `linear-gradient(135deg, ${authColors.navy} 0%, ${authColors.navyDark} 100%)`,
+              },
+            }}
+          >
+            العودة إلى الصفحة الرئيسية
+          </Button>
+        </Box>
+      </AuthLayout>
+    );
+  }
 
   return (
     <AuthLayout
@@ -397,7 +454,62 @@ const Register = () => {
                 }
               )}
             />
+
+            <AuthField
+              label="المدينة"
+              type="text"
+              placeholder="مثال: الرياض"
+              autoComplete="address-level2"
+              maxLength={80}
+              icon={<LocationCityOutlined />}
+              error={errors.city?.message}
+              registration={register("city", {
+                maxLength: {
+                  value: 80,
+                  message: "اسم المدينة يجب ألا يتجاوز 80 حرفًا",
+                },
+              })}
+            />
+
+            <AuthField
+              label="العدد التقريبي للطلاب"
+              type="number"
+              placeholder="مثال: 350"
+              inputMode="numeric"
+              min={1}
+              max={20000}
+              icon={<GroupsOutlined />}
+              error={errors.expectedStudents?.message}
+              registration={register("expectedStudents", {
+                validate: (value) => {
+                  if (value === "" || value === null || value === undefined) {
+                    return true;
+                  }
+                  const numeric = Number(value);
+                  if (!Number.isInteger(numeric) || numeric < 1 || numeric > 20000) {
+                    return "أدخل عددًا صحيحًا بين 1 و 20000";
+                  }
+                  return true;
+                },
+              })}
+            />
           </Box>
+
+          <AuthField
+            label="ملاحظات أو استفسارات"
+            placeholder="اذكر أي تفاصيل أو استفسارات إضافية (اختياري)"
+            multiline
+            rows={3}
+            maxLength={1000}
+            icon={<NotesOutlined />}
+            error={errors.message?.message}
+            registration={register("message", {
+              maxLength: {
+                value: 1000,
+                message: "يجب ألا تتجاوز الملاحظات 1000 حرف",
+              },
+            })}
+          />
 
           <Divider
             sx={{

@@ -1,8 +1,10 @@
 import {
   ApartmentRounded,
   CheckCircleRounded,
+  MarkEmailUnreadRounded,
   PauseCircleRounded,
   RefreshRounded,
+  ScheduleRounded,
   TrendingUpRounded,
 } from "@mui/icons-material";
 
@@ -36,13 +38,20 @@ import {
   getPlatformSchools,
 } from "@/APIs/platform/schools";
 
+import SubscriptionStatusChip from "@/components/platform/SubscriptionStatusChip";
+
 import {
   extractSchools,
-  formatSchoolDate,
+  getSchoolId,
   getSchoolName,
   getSchoolStatus,
   normalizeDashboard,
+  unwrapPayload,
 } from "@/utils/platform/platformData";
+
+import {
+  formatGregorianDate,
+} from "@/utils/platform/subscriptionStatus";
 
 import { authColors } from "@/pages/Auth/authColors";
 
@@ -59,6 +68,9 @@ const PlatformDashboard = () => {
 
   const [schools, setSchools] =
     useState([]);
+
+  const [schoolCounts, setSchoolCounts] =
+    useState(null);
 
   const [error, setError] =
     useState("");
@@ -105,12 +117,24 @@ const PlatformDashboard = () => {
           : dashboardResponse?.data
       );
 
+      const unwrappedSchools =
+        schoolsFailed
+          ? null
+          : unwrapPayload(
+              schoolsResponse?.data
+            );
+
       setSchools(
         schoolsFailed
           ? []
           : extractSchools(
-              schoolsResponse?.data
+              unwrappedSchools
             )
+      );
+
+      setSchoolCounts(
+        unwrappedSchools?.counts ||
+          null
       );
 
       setLoading(false);
@@ -121,14 +145,48 @@ const PlatformDashboard = () => {
   }, [loadDashboard]);
 
   const dashboard =
-    useMemo(
-      () =>
+    useMemo(() => {
+      const normalized =
         normalizeDashboard(
           dashboardData,
           schools
-        ),
-      [dashboardData, schools]
-    );
+        );
+
+      return {
+        ...normalized,
+        pendingRequests:
+          normalized.pendingRequests ||
+          Number(schoolCounts?.pending ?? 0),
+        expiringSoon:
+          normalized.expiringSoon ||
+          Number(schoolCounts?.expiring ?? 0),
+      };
+    }, [dashboardData, schools, schoolCounts]);
+
+  const highlightCards = [
+    {
+      label: "طلبات اشتراك جديدة",
+      value: dashboard.pendingRequests,
+      helper: "طلبات بانتظار المراجعة والقبول",
+      icon: <MarkEmailUnreadRounded />,
+      to: "/platform/schools?status=pending",
+      accentColor: "#d3a44f",
+      accentText: "#8f6419",
+      accentBg: "rgba(211, 164, 79, 0.14)",
+      accentBorder: "rgba(211, 164, 79, 0.52)",
+    },
+    {
+      label: "اشتراكات تنتهي خلال 30 يومًا",
+      value: dashboard.expiringSoon,
+      helper: "مدارس مفعّلة أو تجريبية قاربت على الانتهاء",
+      icon: <ScheduleRounded />,
+      to: "/platform/schools?status=expiring",
+      accentColor: "#d97706",
+      accentText: "#b45309",
+      accentBg: "rgba(245, 158, 11, 0.13)",
+      accentBorder: "rgba(245, 158, 11, 0.45)",
+    },
+  ];
 
   const stats = [
     {
@@ -248,6 +306,102 @@ const PlatformDashboard = () => {
 
   return (
     <Box>
+      {/* Highlighted request & expiry cards */}
+      <Box
+        sx={{
+          mb: 1.5,
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "1fr",
+            md: "repeat(2, minmax(0, 1fr))",
+          },
+          gap: 1.35,
+        }}
+      >
+        {highlightCards.map((card) => (
+          <Box
+            key={card.label}
+            component="button"
+            type="button"
+            onClick={() => navigate(card.to)}
+            sx={{
+              width: "100%",
+              minHeight: 96,
+              px: 2,
+              py: 1.6,
+              display: "grid",
+              gridTemplateColumns: "48px minmax(0, 1fr) auto",
+              alignItems: "center",
+              columnGap: 1.4,
+              textAlign: "right",
+              cursor: "pointer",
+              borderRadius: "16px",
+              backgroundColor: authColors.white,
+              border: `1.5px solid ${card.accentBorder}`,
+              boxShadow: "0 10px 24px rgba(36,74,112,0.06)",
+              fontFamily: "Tajawal, Arial, sans-serif",
+              transition: "transform 0.2s ease, box-shadow 0.2s ease",
+              "&:hover": {
+                transform: "translateY(-2px)",
+                boxShadow: "0 14px 30px rgba(36,74,112,0.11)",
+              },
+            }}
+          >
+            <Box
+              sx={{
+                width: 48,
+                height: 48,
+                display: "grid",
+                placeItems: "center",
+                borderRadius: "14px",
+                color: card.accentText,
+                backgroundColor: card.accentBg,
+                "& svg": { fontSize: 24 },
+              }}
+            >
+              {card.icon}
+            </Box>
+
+            <Box sx={{ minWidth: 0 }}>
+              <Typography
+                sx={{
+                  color: authColors.navyDeep,
+                  fontSize: "14px",
+                  fontWeight: 800,
+                }}
+              >
+                {card.label}
+              </Typography>
+
+              <Typography
+                sx={{
+                  mt: 0.35,
+                  color: authColors.muted,
+                  fontSize: "10.5px",
+                }}
+              >
+                {card.helper}
+              </Typography>
+            </Box>
+
+            {loading ? (
+              <Skeleton width={38} height={38} />
+            ) : (
+              <Typography
+                sx={{
+                  color: card.accentText,
+                  fontSize: "28px",
+                  fontWeight: 900,
+                  lineHeight: 1,
+                }}
+              >
+                {card.value}
+              </Typography>
+            )}
+          </Box>
+        ))}
+      </Box>
+
       {/* Compact statistics */}
       <Box
         sx={{
@@ -535,19 +689,27 @@ const PlatformDashboard = () => {
                   .length ? (
                 dashboard.recentSchools.map(
                   (school, index) => {
-                    const active =
+                    const schoolId =
+                      getSchoolId(school);
+                    const status =
                       getSchoolStatus(
                         school
-                      ) === "active";
+                      );
 
                     return (
                       <Box
                         component="tr"
                         key={
-                          school?._id ||
-                          school?.id ||
+                          schoolId ||
                           index
                         }
+                        onClick={() =>
+                          schoolId &&
+                          navigate(
+                            `/platform/schools/${schoolId}`
+                          )
+                        }
+                        sx={{ cursor: "pointer" }}
                       >
                         <Box
                           component="td"
@@ -562,37 +724,17 @@ const PlatformDashboard = () => {
                         </Box>
 
                         <Box component="td">
-                          <Box
-                            component="span"
-                            sx={{
-                              px: 1,
-                              py: 0.42,
-                              display:
-                                "inline-flex",
-                              borderRadius:
-                                "999px",
-                              color: active
-                                ? "#29734A"
-                                : "#A44343",
-                              backgroundColor:
-                                active
-                                  ? "rgba(116,201,154,0.17)"
-                                  : "rgba(201,79,79,0.12)",
-                              fontSize:
-                                "8.5px",
-                              fontWeight:
-                                800,
-                            }}
-                          >
-                            {active
-                              ? "نشطة"
-                              : "موقوفة"}
-                          </Box>
+                          <SubscriptionStatusChip
+                            status={status}
+                            daysLeft={
+                              school?.daysLeft
+                            }
+                          />
                         </Box>
 
                         <Box component="td">
-                          {formatSchoolDate(
-                            school
+                          {formatGregorianDate(
+                            school?.createdAt
                           )}
                         </Box>
                       </Box>

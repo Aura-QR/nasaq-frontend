@@ -14,6 +14,12 @@ import {
 } from "@mui/material";
 
 import {
+  useCallback,
+  useEffect,
+  useState,
+} from "react";
+
+import {
   useAuthUser,
   useSignOut,
 } from "react-auth-kit";
@@ -25,8 +31,15 @@ import {
 } from "react-router-dom";
 
 import {
+  PLATFORM_SCHOOLS_UPDATED_EVENT,
+  getPlatformSchools,
+} from "@/APIs/platform/schools";
+
+import {
   clearAuthSession,
 } from "@/shared/auth/session";
+
+import { unwrapPayload } from "@/utils/platform/platformData";
 
 import { authColors } from "@/pages/Auth/authColors";
 
@@ -46,18 +59,21 @@ const NAV_ITEMS = [
 
   {
     label:
-      "المدارس",
+      "المدارس والطلبات",
 
     path:
       "/platform/schools",
 
     icon:
       <ApartmentRounded />,
+
+    showPendingBadge: true,
   },
 ];
 
 const SidebarContent = ({
   onNavigate,
+  pendingCount = 0,
 }) => {
   const location =
     useLocation();
@@ -346,7 +362,40 @@ const SidebarContent = ({
                   },
                 }}
               >
-                {item.label}
+                <Box
+                  component="span"
+                  sx={{
+                    flex: 1,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 1,
+                  }}
+                >
+                  <span>{item.label}</span>
+
+                  {item.showPendingBadge && pendingCount > 0 ? (
+                    <Box
+                      component="span"
+                      sx={{
+                        minWidth: 24,
+                        height: 22,
+                        px: 0.75,
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: "999px",
+                        backgroundColor: "#d3a44f",
+                        color: authColors.navyDeep,
+                        fontSize: "11px",
+                        fontWeight: 900,
+                        lineHeight: 1,
+                      }}
+                    >
+                      {pendingCount}
+                    </Box>
+                  ) : null}
+                </Box>
               </Button>
             );
           }
@@ -463,6 +512,56 @@ const PlatformSidebar = ({
   mobileOpen,
   onMobileClose,
 }) => {
+  const [pendingCount, setPendingCount] = useState(0);
+
+  const fetchPendingCount = useCallback(async () => {
+    const response = await getPlatformSchools({
+      status: "pending",
+      limit: 1,
+    });
+
+    if (response?.status === false) {
+      return;
+    }
+
+    const payload = unwrapPayload(response?.data) || {};
+    const count = Number(
+      payload?.counts?.pending ??
+        payload?.total ??
+        0
+    );
+
+    if (Number.isFinite(count)) {
+      setPendingCount(Math.max(0, count));
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchPendingCount();
+
+    const handleFocus = () => {
+      fetchPendingCount();
+    };
+
+    const handleUpdated = () => {
+      fetchPendingCount();
+    };
+
+    window.addEventListener("focus", handleFocus);
+    window.addEventListener(
+      PLATFORM_SCHOOLS_UPDATED_EVENT,
+      handleUpdated
+    );
+
+    return () => {
+      window.removeEventListener("focus", handleFocus);
+      window.removeEventListener(
+        PLATFORM_SCHOOLS_UPDATED_EVENT,
+        handleUpdated
+      );
+    };
+  }, [fetchPendingCount]);
+
   return (
     <>
       <Box
@@ -487,7 +586,7 @@ const PlatformSidebar = ({
             "-12px 0 35px rgba(20,50,80,0.12)",
         }}
       >
-        <SidebarContent />
+        <SidebarContent pendingCount={pendingCount} />
       </Box>
 
       <Drawer
@@ -519,6 +618,7 @@ const PlatformSidebar = ({
         }}
       >
         <SidebarContent
+          pendingCount={pendingCount}
           onNavigate={
             onMobileClose
           }

@@ -4,9 +4,11 @@ import {
   LockOutlined,
   VisibilityOffOutlined,
   VisibilityOutlined,
+  WarningAmberRounded,
 } from "@mui/icons-material";
 
 import {
+  Alert,
   Box,
   Button,
   Checkbox,
@@ -29,6 +31,7 @@ import {
 } from "react-auth-kit";
 
 import {
+  useLocation,
   useNavigate,
 } from "react-router-dom";
 
@@ -47,6 +50,13 @@ import {
 import {
   resetSessionGuard,
 } from "@/APIs/auth/login";
+
+import {
+  BLOCKED_SCHOOL_STORAGE_KEY,
+  isSessionExpiring,
+} from "@/shared/api/client";
+
+import { isBlockedSchoolCode } from "@/utils/platform/subscriptionStatus";
 
 import AuthLayout, { AuthField } from "../Auth/AuthLayout";
 import { authColors } from "../Auth/authColors";
@@ -606,6 +616,9 @@ const Login = () => {
   const navigate =
     useNavigate();
 
+  const location =
+    useLocation();
+
   const signIn =
     useSignIn();
 
@@ -617,6 +630,11 @@ const Login = () => {
 
   const [loading, setLoading] =
     useState(false);
+
+  const [
+    blockedWarning,
+    setBlockedWarning,
+  ] = useState("");
 
   const [
     showPassword,
@@ -668,6 +686,37 @@ const Login = () => {
     );
 
   useEffect(() => {
+    const stateMessage =
+      location.state?.blockedMessage ||
+      (isBlockedSchoolCode(location.state?.blockedCode)
+        ? location.state?.message
+        : "");
+
+    if (stateMessage) {
+      setBlockedWarning(stateMessage);
+      try {
+        sessionStorage.removeItem(BLOCKED_SCHOOL_STORAGE_KEY);
+      } catch {
+        // ignore storage errors
+      }
+      return;
+    }
+
+    try {
+      const storedNotice = sessionStorage.getItem(BLOCKED_SCHOOL_STORAGE_KEY);
+      if (storedNotice) {
+        sessionStorage.removeItem(BLOCKED_SCHOOL_STORAGE_KEY);
+        const parsed = JSON.parse(storedNotice);
+        if (parsed?.blockedMessage) {
+          setBlockedWarning(parsed.blockedMessage);
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [location.state]);
+
+  useEffect(() => {
     const authError =
       sessionStorage.getItem(
         "authError"
@@ -683,7 +732,10 @@ const Login = () => {
   }, []);
 
   useEffect(() => {
-    if (!isAuthenticated()) {
+    if (
+      isSessionExpiring() ||
+      !isAuthenticated()
+    ) {
       return;
     }
 
@@ -717,6 +769,7 @@ const Login = () => {
   ) => {
     try {
       setLoading(true);
+      setBlockedWarning("");
 
       const response =
         await loginRequest(
@@ -728,6 +781,18 @@ const Login = () => {
         response?.status ===
         false
       ) {
+        const errorCode =
+          response?.code ||
+          response?.raw?.code;
+
+        if (isBlockedSchoolCode(errorCode)) {
+          setBlockedWarning(
+            response?.message ||
+              "تعذر تسجيل الدخول، يرجى التواصل مع فريق نسق."
+          );
+          return;
+        }
+
         toast.error(
           response?.message ||
             "البيانات غير صحيحة، يرجى المحاولة مرة أخرى"
@@ -840,6 +905,17 @@ const Login = () => {
         error
       );
 
+      const responseCode =
+        error?.response?.data?.code;
+
+      if (isBlockedSchoolCode(responseCode)) {
+        setBlockedWarning(
+          error?.response?.data?.message ||
+            "تعذر تسجيل الدخول، يرجى التواصل مع فريق نسق."
+        );
+        return;
+      }
+
       toast.error(
         error?.response?.data
           ?.message ||
@@ -864,6 +940,31 @@ const Login = () => {
           onSubmit
         )}
       >
+        {blockedWarning && (
+          <Alert
+            severity="warning"
+            icon={<WarningAmberRounded />}
+            sx={{
+              mb: 2.2,
+              borderRadius: "14px",
+              alignItems: "flex-start",
+              border: "1px solid rgba(211,164,79,0.5)",
+              backgroundColor: "#FFF8E7",
+              color: "#7C4D12",
+              fontSize: "13px",
+              fontWeight: 700,
+              lineHeight: 1.8,
+              "& .MuiAlert-icon": {
+                color: authColors.goldDark,
+                ml: 1,
+                mr: 0,
+              },
+            }}
+          >
+            {blockedWarning}
+          </Alert>
+        )}
+
         <Stack spacing={2.2}>
           <AuthField
             label="البريد الإلكتروني أو اسم المستخدم"

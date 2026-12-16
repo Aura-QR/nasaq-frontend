@@ -42,6 +42,11 @@ export const AuthField = ({
   autoComplete,
   inputMode,
   endAdornment,
+  multiline = false,
+  rows = 3,
+  maxLength,
+  min,
+  max,
 }) => {
   return (
     <Box>
@@ -62,11 +67,12 @@ export const AuthField = ({
 
       <Box
         sx={{
-          minHeight: 56,
+          minHeight: multiline ? 96 : 56,
           px: 1.3,
+          py: multiline ? 1 : 0,
 
           display: "flex",
-          alignItems: "center",
+          alignItems: multiline ? "flex-start" : "center",
           gap: 0.8,
 
           direction: "rtl",
@@ -103,6 +109,7 @@ export const AuthField = ({
           sx={{
             width: 36,
             height: 36,
+            mt: multiline ? 0.35 : 0,
             flexShrink: 0,
 
             display: "grid",
@@ -127,8 +134,12 @@ export const AuthField = ({
         </Box>
 
         <Box
-          component="input"
-          type={type}
+          component={multiline ? "textarea" : "input"}
+          type={multiline ? undefined : type}
+          rows={multiline ? rows : undefined}
+          maxLength={maxLength}
+          min={multiline ? undefined : min}
+          max={multiline ? undefined : max}
           placeholder={placeholder}
           autoComplete={autoComplete}
           inputMode={inputMode}
@@ -137,10 +148,11 @@ export const AuthField = ({
             flex: 1,
             minWidth: 0,
 
-            py: 1.2,
+            py: multiline ? 0.6 : 1.2,
 
             border: 0,
             outline: 0,
+            resize: multiline ? "vertical" : "none",
 
             direction: "rtl",
             textAlign: "right",
@@ -150,6 +162,7 @@ export const AuthField = ({
 
             fontFamily: "Tajawal, Arial, sans-serif",
             fontSize: "14px",
+            lineHeight: multiline ? 1.7 : "normal",
 
             "&::placeholder": {
               color: "#A4A7AD",

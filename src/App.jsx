@@ -1,10 +1,18 @@
+import { useEffect } from "react";
+
 import {
   BrowserRouter,
+  useNavigate,
 } from "react-router-dom";
 
 import {
   AuthProvider,
+  useSignOut,
 } from "react-auth-kit";
+
+import {
+  registerSessionNavigator,
+} from "@/shared/api/client";
 
 import {
   ThemeProvider,
@@ -24,6 +32,27 @@ import {
 
 import "react-toastify/dist/ReactToastify.css";
 import "@/styles/toast.css";
+
+function SessionNavigationBridge() {
+  const navigate = useNavigate();
+  const signOut = useSignOut();
+
+  useEffect(() => {
+    registerSessionNavigator((path, state) => {
+      signOut();
+      navigate(path, {
+        replace: true,
+        state,
+      });
+    });
+
+    return () => {
+      registerSessionNavigator(null);
+    };
+  }, [navigate, signOut]);
+
+  return null;
+}
 
 function App() {
   return (
@@ -48,6 +77,7 @@ function App() {
               true,
           }}
         >
+          <SessionNavigationBridge />
           <AppRouter />
 
           {/*

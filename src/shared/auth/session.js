@@ -197,6 +197,15 @@ export const clearAuthSession =
         );
       }
     );
+
+    if (
+      typeof sessionStorage !==
+      "undefined"
+    ) {
+      sessionStorage.removeItem(
+        "nasaq_school_subscription_cache"
+      );
+    }
   };
 
 export {

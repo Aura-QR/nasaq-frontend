@@ -4,6 +4,10 @@ import {
   clearAuthSession,
   getAuthToken,
 } from "@/shared/auth/session";
+import { isBlockedSchoolCode } from "@/utils/platform/subscriptionStatus";
+
+export const BLOCKED_SCHOOL_STORAGE_KEY =
+  "nasaq_blocked_school_notice";
 
 const API_BASE_URL = String(
   import.meta.env.VITE_API ||
@@ -50,6 +54,13 @@ let sessionExpiryHandled = false;
  * إلى الخادم ليعود بـ 401 ويعيد الدورة.
  */
 let requestAbort = new AbortController();
+
+let sessionNavigator = null;
+
+/** يُسجَّل داخل Router لتمرير حالة التوجيه (router state) عند إنهاء الجلسة. */
+export const registerSessionNavigator = (navigatorFn) => {
+  sessionNavigator = typeof navigatorFn === "function" ? navigatorFn : null;
+};
 
 /** يُستدعى بعد تسجيل دخول ناجح ليعمل ما بعده بشكل طبيعي. */
 export const resetSessionGuard = () => {
@@ -203,8 +214,61 @@ api.interceptors.response.use(
       }
     }
 
+    const errorCode =
+      error?.response?.data?.code;
+
+    if (
+      status === 403 &&
+      !isPublicRequest(
+        requestUrl
+      ) &&
+      isBlockedSchoolCode(
+        errorCode
+      ) &&
+      !sessionExpiryHandled
+    ) {
+      sessionExpiryHandled = true;
+
+      clearAuthSession();
+      requestAbort.abort();
+
+      const blockedMessage =
+        error?.response?.data?.message ||
+        "تعذر الوصول إلى حساب المدرسة، يرجى التواصل مع فريق نسق.";
+
+      const routerState = {
+        blockedMessage,
+        blockedCode: errorCode,
+      };
+
+      if (sessionNavigator) {
+        sessionNavigator(
+          "/login",
+          routerState
+        );
+      } else {
+        try {
+          sessionStorage.setItem(
+            BLOCKED_SCHOOL_STORAGE_KEY,
+            JSON.stringify(routerState)
+          );
+        } catch {
+          // ignore storage errors
+        }
+
+        if (
+          window.location.pathname !==
+          "/login"
+        ) {
+          window.location.replace(
+            "/login"
+          );
+        }
+      }
+    }
+
     /*
-     * 403 لا يمسح الجلسة.
+     * 403 العادي (بدون رمز حظر مدرسة) لا يمسح الجلسة.
      * معناه أن المستخدم مسجل،
      * لكنه لا يملك الصلاحية أو
      * سياق المدرسة المطلوب.
