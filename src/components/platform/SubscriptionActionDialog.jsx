@@ -47,10 +47,16 @@ const SubscriptionActionDialog = ({
 
   const [type, setType] = useState("paid");
   const [plan, setPlan] = useState("pro");
+  const [planTouched, setPlanTouched] = useState(false);
   const [endsAt, setEndsAt] = useState("");
   const [amount, setAmount] = useState("");
   const [note, setNote] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
+
+  const paidDefaultPlan = useMemo(() => {
+    const trimmed = String(currentPlan || "").trim();
+    return trimmed && trimmed.toLowerCase() !== "trial" ? trimmed : "pro";
+  }, [currentPlan]);
 
   const todayYmd = useMemo(() => toRiyadhYmd(new Date()), []);
 
@@ -64,12 +70,20 @@ const SubscriptionActionDialog = ({
     if (!open) return;
 
     setType("paid");
-    setPlan(currentPlan || "pro");
+    setPlan(paidDefaultPlan);
+    setPlanTouched(false);
     setEndsAt("");
     setAmount("");
     setNote("");
     setFieldErrors({});
-  }, [open, currentPlan, mode]);
+  }, [open, paidDefaultPlan, mode]);
+
+  const handleTypeChange = (nextType) => {
+    setType(nextType);
+    if (!planTouched) {
+      setPlan(nextType === "trial" ? "trial" : paidDefaultPlan);
+    }
+  };
 
   const handleQuickPreset = (preset) => {
     const computed = calculateQuickEndDate({
@@ -105,9 +119,10 @@ const SubscriptionActionDialog = ({
       return;
     }
 
+    const defaultPlan = type === "trial" ? "trial" : "pro";
     const payload = {
       type,
-      plan: plan.trim() || "pro",
+      plan: plan.trim() || defaultPlan,
       endsAt,
     };
 
@@ -198,7 +213,7 @@ const SubscriptionActionDialog = ({
             <RadioGroup
               row
               value={type}
-              onChange={(event) => setType(event.target.value)}
+              onChange={(event) => handleTypeChange(event.target.value)}
               sx={{ gap: 1.5 }}
             >
               <FormControlLabel
@@ -221,9 +236,13 @@ const SubscriptionActionDialog = ({
             size="small"
             label="الباقة"
             value={plan}
-            onChange={(event) => setPlan(event.target.value)}
+            onChange={(event) => {
+              const nextValue = event.target.value;
+              setPlan(nextValue);
+              setPlanTouched(Boolean(nextValue.trim()));
+            }}
             disabled={loading}
-            placeholder="pro"
+            placeholder={type === "trial" ? "trial" : "pro"}
             sx={{
               "& .MuiOutlinedInput-root": {
                 borderRadius: "12px",
