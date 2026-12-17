@@ -283,7 +283,10 @@ export const mapTeachers = (data = []) =>
       subjects: subjectNames.length > 0 ? subjectNames.join(" - ") : "لا يوجد",
       subjectNames,
       status: teacher?.isActive ? "نشط" : "غير نشط",
-      serviceEnded: Boolean(teacher?.serviceEndedAt),
+      // Ended and still switched off, as the server reads it. A teacher who
+      // was switched back on after «إنهاء الخدمة» is working again, and her
+      // service must be endable a second time.
+      serviceEnded: Boolean(teacher?.serviceEndedAt) && teacher?.isActive === false,
     };
   });
 

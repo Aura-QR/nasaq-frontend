@@ -68,6 +68,15 @@ test("student mapping resolves latest enrollment, class gender label, stats, and
   assert.equal(extractEnrollmentItems({ data: { enrollments: [{ _id: "e1" }] } }).length, 1);
 });
 
+test("a teacher switched back on after her service ended can have it ended again", () => {
+  const [backAtWork, stillOff] = mapTeachers([
+    { _id: "t3", name: "غالية", isActive: true, serviceEndedAt: "2026-12-02T10:42:00.000Z" },
+    { _id: "t4", name: "منى", isActive: false, serviceEndedAt: "2026-12-02T10:42:00.000Z" },
+  ]);
+  assert.equal(backAtWork.serviceEnded, false);
+  assert.equal(stillOff.serviceEnded, true);
+});
+
 test("teacher mapping extracts direct subjects and offering subjects, stats, CSV, and roles", () => {
   const rows = mapTeachers([
     {
